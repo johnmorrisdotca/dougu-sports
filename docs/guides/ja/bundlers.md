@@ -1,5 +1,5 @@
 ---
-title: バンドラーで使う: Vite、webpack、ES モジュール
+title: "バンドラーで使う: Vite、webpack、ES モジュール"
 section: how-to
 order: 3
 description: パッケージを入れて、Vite か webpack のプロジェクトで要素や関数を import します。

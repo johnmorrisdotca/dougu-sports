@@ -1,5 +1,5 @@
 ---
-title: With a bundler: Vite, webpack and ES modules
+title: "With a bundler: Vite, webpack and ES modules"
 section: how-to
 order: 3
 description: Install the package and import the element, or just the functions, in a Vite or webpack project.
