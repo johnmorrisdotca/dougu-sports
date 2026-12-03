@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- **A revision for each emblem and brand mark.** Every emblem has a fixed drawing under its id, so `pnpm revisions` counts a revision from a fingerprint of the drawing `renderEmblem` gives for the id (and of `makerLogo` and `teamLogo` for the marks of `/brands`, as `maker:<id>` and `team:<id>`), kept in `scripts/revisions.json`: a redrawn emblem takes the next revision, and nothing else changes one. Every id starts at revision 1.
+- **`revisions.json`.** The package ships `@johnmorrisdotca/dougu-sports/revisions.json`: for every id its current revision, the version that revision first shipped in, and its history.
+- **Ids that never go.** An emblem id is never removed or renamed so that it stops working. `RENAMED_IDS` in `/emblems` lists the ids that were renamed (the era balls, which early versions published under their year), each reading as the emblem that replaced it, as `EMBLEM_ALIASES` already did. `pnpm revisions` stops if a released id is neither an emblem nor renamed.
+
 ## [0.33.0] - 2026-11-04
 
 "Put it in your page" is the family's embed panel (MODULES-351). No change to the package's drawings.

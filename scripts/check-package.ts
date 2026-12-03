@@ -84,6 +84,7 @@ const hurley = local.renderEmblem("gear:hurley", { style: "line" });
 // 4. Every entry in `exports`, by ESM and by require; a wildcard entry once for each module in its folder.
 const entries: string[] = [];
 for (const key of Object.keys(pkg.exports)) {
+  if (key.endsWith(".json")) continue;
   if (!key.includes("*")) {
     entries.push(key === "." ? pkg.name : `${pkg.name}/${key.slice(2)}`);
     continue;
@@ -99,6 +100,7 @@ if (!entries.includes(`${pkg.name}/ball/ball.soccer`) || !entries.includes(`${pk
 writeFileSync(
   join(project, "esm.mjs"),
   `${entries.map((entry, i) => `import * as m${i} from ${JSON.stringify(entry)};`).join("\n")}
+import revisions from ${JSON.stringify(`${pkg.name}/revisions.json`)} with { type: "json" };
 const all = [${entries.map((_, i) => `m${i}`).join(", ")}];
 const names = ${JSON.stringify(entries)};
 all.forEach((m, i) => { if (Object.keys(m).length === 0) throw new Error(names[i] + " exports nothing"); });
@@ -113,6 +115,14 @@ const byName = Object.fromEntries(names.map((name, i) => [name, all[i]]));
 if (byName[${JSON.stringify(`${pkg.name}/emblems`)}].renderEmblem !== renderEmblem) throw new Error("the emblems entry is another copy");
 if (byName[${JSON.stringify(`${pkg.name}/turn`)}].ballFrame !== ballFrame) throw new Error("the turn entry is another copy");
 if (byName[${JSON.stringify(`${pkg.name}/medal/gold`)}].MEDAL_GOLD !== MEDAL_GOLD) throw new Error("the medal module is another copy");
+const { EMBLEM_IDS, RENAMED_IDS } = byName[${JSON.stringify(`${pkg.name}/emblems`)}];
+const brands = byName[${JSON.stringify(`${pkg.name}/brands`)}];
+if (revisions.version !== ${JSON.stringify(pkg.version)} || Object.keys(revisions.items).length !== EMBLEM_IDS.length + brands.MAKER_IDS.length + brands.TEAM_IDS.length) throw new Error("revisions.json is wrong");
+for (const id of [...EMBLEM_IDS, ...brands.MAKER_IDS.map((one) => "maker:" + one), ...brands.TEAM_IDS.map((one) => "team:" + one)]) {
+  const one = revisions.items[id];
+  if (one === undefined || one.revision !== one.history.at(-1).revision || one.revisedIn !== one.history.at(-1).version) throw new Error("revisions.json does not hold " + id);
+}
+for (const [old, now] of Object.entries(RENAMED_IDS)) if (m0.renderEmblem(old) !== m0.renderEmblem(now)) throw new Error(old + " does not give " + now);
 console.log(names.length + " entries");
 `,
 );

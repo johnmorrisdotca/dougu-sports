@@ -420,8 +420,16 @@ export const EMBLEM_IDS: readonly EmblemId[] = Object.values(EMBLEM_GROUPS).flat
  */
 export const EMBLEM_FOLDERS = { award: "award", trophy: "trophy", medal: "medal", crest: "crest", ball: "ball", puck: "ball", gear: "gear", sport: "sport", pennant: "pennant" } as const satisfies Record<EmblemGroup, string>;
 
-/** The ids that early versions published for era balls, now under neutral names: each still reads as the ball that replaced it. */
-const RENAMED_BALLS = {
+/**
+ * The emblems that were renamed, each old id with the id it became: the era balls that early versions published under their year, now under neutral names. An id is never removed: each old id still reads as the emblem that
+ * replaced it, in `parseEmblem`, `renderEmblem` and every other call that takes an id or a short name. These are part of `EMBLEM_ALIASES`, which also holds the short names of the trophies and awards.
+ * @example
+ * ```ts
+ * import { RENAMED_IDS, renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";
+ * console.log(RENAMED_IDS["ball:soccer-1970-black-white"], renderEmblem("ball:soccer-1970-black-white") === renderEmblem("ball:soccer-retro-pentagons"));
+ * ```
+ */
+export const RENAMED_IDS = {
   "ball:soccer-1970-black-white": "ball:soccer-retro-pentagons",
   "ball:soccer-1978-triad": "ball:soccer-retro-leaves",
   "ball:soccer-1986-decorated-triad": "ball:soccer-retro-rosette",
@@ -442,4 +450,4 @@ const RENAMED_BALLS = {
  * console.log(Object.keys(EMBLEM_ALIASES).length);
  * ```
  */
-export const EMBLEM_ALIASES: Readonly<Record<string, EmblemId>> = { ...Object.fromEntries([...TROPHY_IDS, ...AWARD_IDS].map((id) => [id.slice(id.indexOf(":") + 1), id])), ...RENAMED_BALLS };
+export const EMBLEM_ALIASES: Readonly<Record<string, EmblemId>> = { ...Object.fromEntries([...TROPHY_IDS, ...AWARD_IDS].map((id) => [id.slice(id.indexOf(":") + 1), id])), ...RENAMED_IDS };

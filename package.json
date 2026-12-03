@@ -55,6 +55,7 @@
       "import": "./dist/emblems-entry.js",
       "default": "./dist/emblems-entry.js"
     },
+    "./revisions.json": "./dist/revisions.json",
     "./brands": {
       "types": "./dist/brands-entry.d.ts",
       "import": "./dist/brands-entry.js",
@@ -123,7 +124,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json && node scripts/write-revisions.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.demo.json",
     "test": "node --test test/*.test.ts",
@@ -133,6 +134,7 @@
     "prepublishOnly": "pnpm check",
     "family:readme": "node scripts/family-readme.mjs",
     "dev": "pnpm build && node scripts/dev.ts",
+    "revisions": "node scripts/make-revisions.ts",
     "gallery": "pnpm build && node scripts/make-gallery.ts",
     "flags": "node scripts/make-flags.mjs",
     "site": "pnpm build && node scripts/site.ts",
