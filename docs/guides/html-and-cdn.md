@@ -68,7 +68,7 @@ Change an attribute with script and the emblem is drawn again.
 
 ## Choosing a CDN version
 
-A CDN address without a version follows the latest release. Write an exact version (`@0.33.0`) in anything you publish, and read [upgrading](upgrading.md) before you move it.
+A CDN address without a version follows the latest release. Write an exact version (`@1.0.0`) in anything you publish, and read [upgrading](upgrading.md) before you move it.
 
 ## Content-Security-Policy
 

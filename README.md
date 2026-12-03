@@ -286,7 +286,7 @@ export function DouguEmblem({ emblem = "trophy:stanley-cup", size = 200 }: { emb
 ```html
 <span id="trophy"></span>
 <script type="module">
-  import { renderEmblem } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dougu-sports@0/emblems";
+  import { renderEmblem } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dougu-sports@1/emblems";
   document.getElementById("trophy").innerHTML = renderEmblem("trophy:hockey-cup", { size: 40 });
 </script>
 ```
