@@ -51,10 +51,26 @@ pnpm check          # lint, types, tests, the build and the packed package
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry, bundle one item
 pnpm test:demo      # build the demo and play it in a real browser at a phone's width and a desk's
 pnpm test:readme    # run the examples of the README and of docs/ against the built package
+pnpm revisions      # after pnpm build: keep the revision ledger (scripts/revisions.json) from each id's reference drawing
+pnpm revisions --release   # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 pnpm gallery        # rewrite docs/gallery.md and docs/gallery.ja.md from the built package
 pnpm screenshots    # the README's pictures, into docs/images
 pnpm dev            # the demo on http://127.0.0.1:7200/ (and /gallery.html)
 ```
+
+## Versions, revisions and ids
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- **Patch**: fixes that do not change any drawing.
+- **Minor**: new emblems and options, and emblems redrawn (always listed in `CHANGELOG.md` and in `revisions.json`).
+- **Major**: removing an emblem id or an export, or a breaking change to the API.
+
+Anyone who needs a frozen look pins an exact version. Old versions stay on npm and on the CDN, and old drawings are not kept inside the package.
+
+- **An emblem id is permanent.** Never remove one or rename one away. To rename an emblem, change its id and add the old id to `RENAMED_IDS` in `src/emblems/emblem.ids.ts` (old id, then new id): `parseEmblem` and so every call that takes an id then give the emblem it became, and `test/renamed.test.ts` holds it. The revisions move to the new id. `pnpm revisions` refuses a released id that is neither an emblem nor in that map. The same holds for the maker marks and team logos of `/brands`.
+- **Revisions are counted, not typed.** `pnpm revisions` draws each id's reference drawing from the built package (`renderEmblem` of the id with no options, and `makerLogo` or `teamLogo` for a brand mark, as `maker:<id>` and `team:<id>`) and fingerprints it: the first 16 digits of the SHA-256 of the text. A drawing carries no version, so a release that changes only the version changes no fingerprint. `scripts/revisions.json` is the ledger: for each id, a list of `{ revision, version, hash }`. When a fingerprint changes, `pnpm revisions` adds a revision marked `next`, and a drawing changed again before the release is still the one revision. Run `pnpm build` first, commit the ledger with the change, never edit it by hand, and list the redrawn emblems in the changelog. A change that leaves the reference drawing as it was (a doc, a word, an option's other values, the turn) changes no revision.
+- **At a release**, after the version is bumped and *Unreleased* is moved in `CHANGELOG.md`, run `pnpm build` and `pnpm revisions --release`: it stamps each revision marked `next` with the new version, and a test fails until it is done. `pnpm build` writes the ledger into the package as `revisions.json`, with each id's current revision, the version it first shipped in, and its history.
 
 ## A release that adds something to look at
 

@@ -2,10 +2,31 @@
 title: Upgrading
 section: upgrading
 order: 9
-description: "What changed between versions and what to do about it. The package is 0.x: read this before a minor version."
+description: "What changed between versions and what to do about it, and how the package is versioned from 1.0.0."
 ---
 
-The package is at 0.x, so a minor version (0.32 to 0.33) may change behaviour. Each release's notes are in the [changelog](../../CHANGELOG.md); this page lists what needs your action.
+From 1.0.0 the package follows semantic versioning (see [To 1.0](#to-10-versions-and-ids) below). Before it, at 0.x, a minor version (0.32 to 0.33) could change behaviour. Each release's notes are in the [changelog](../../CHANGELOG.md); this page lists what needs your action.
+
+## To 1.0: versions and ids
+
+Nothing you have breaks. From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- Patch (1.0.1): fixes that do not change any drawing.
+- Minor (1.1.0): new emblems and options, and emblems redrawn. A redrawn emblem is always named in the changelog.
+- Major (2.0.0): removing an emblem id or an export, or a breaking change to the API.
+
+An emblem id is a promise: it is never removed, and never renamed so that it stops working. If an emblem is renamed, the old id reads as the emblem it became wherever an id is taken, and `RENAMED_IDS` in `/emblems` lists them. The era balls that early versions published under their year are the ones renamed so far:
+
+```ts
+import { RENAMED_IDS, renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";
+
+const old = "ball:soccer-2022-speed-shell";
+console.log(RENAMED_IDS[old], renderEmblem(old) === renderEmblem(RENAMED_IDS[old]));
+```
+
+Each emblem, and each maker mark and team logo of `/brands`, has a `revision` that goes up each time its drawing changes. `@johnmorrisdotca/dougu-sports/revisions.json` lists, for every id, its `revision`, `revisedIn` (the version where the current drawing first shipped) and every revision before it. A change to a renderer that moves many emblems gives each of them a new revision.
+
+To keep an emblem looking exactly as it does now, pin one exact version of the package, not a range or `@1`. Old versions stay on npm and on the CDN, and the package does not carry old drawings.
 
 ## To 0.32: speed buttons in the demo
 

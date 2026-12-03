@@ -610,6 +610,28 @@ In the `metal` and `color` styles a trophy, a medal or a crest is edged by a dar
 
 The metals are `METALS` (gold `#d9a620`, silver `#aeb6c0`, bronze `#b8733a`); each is shaded with a dark edge, a bright band, the metal, a darker side and a faint light from the rim, which holds on both pages. The `line` style has no fill, so it takes only the ink. For a ball and a piece of gear, `color` is the same shaded drawing as `metal`.
 
+## Versions
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+| Version | What changes in it |
+| --- | --- |
+| Patch (1.0.**1**) | Fixes that do not change any drawing. |
+| Minor (1.**1**.0) | New emblems and options, and emblems redrawn. A redrawn emblem is always named in the [changelog](./CHANGELOG.md) and its `revision` goes up in `revisions.json`. |
+| Major (**2**.0.0) | Removing an emblem id or an export, or a breaking change to the API. |
+
+An emblem id is a promise: it is never removed, and never renamed so that it stops working. If an emblem is renamed, the old id reads as the emblem it became everywhere an id is taken, and `RENAMED_IDS` lists them (the era balls that early versions published under their year are the ones so far).
+
+Each emblem, and each fictional maker mark and team logo of `/brands`, has a `revision` (1, 2, 3 and on) that goes up when its drawing changes, and `revisedIn`, the version where the current drawing first shipped. `@johnmorrisdotca/dougu-sports/revisions.json` holds both for every id, with every revision before. A change to a renderer that moves many emblems gives each of them a new revision.
+
+```js no-run
+const address = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dougu-sports@1/dist/revisions.json";
+const file = await (await fetch(address)).json();
+console.log(file.items["trophy:hockey-cup"].revision, file.items["trophy:hockey-cup"].revisedIn);
+```
+
+If your pages need an emblem to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/dougu-sports": "1.0.0"`, or `dougu-sports@1.0.0` in a CDN address) rather than a range or `@1`. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
+
 ## Limits
 
 - A turn is drawn in plain SVG, not in 3D: a cup keeps its silhouette and moves its light, handles and seams; a medal is squeezed; a ball is projected from its own geometry, panel by panel, and has no grain while it turns. Gear, icons and pictograms flip like a coin, with the back as a mirror of the front and a thin rim; a pennant's back is its own drawing; one turn (`src/emblems/emblem.flip.ts`) does it for all of them.
