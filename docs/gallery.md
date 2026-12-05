@@ -20,12 +20,12 @@ The folders the art lives in are in [layout.md](layout.md).
 
 | Id | English | Kind | Source | Description |
 | --- | --- | --- | --- | --- |
-| `award:medal` | Medal | icon | ours |  |
-| `award:badge` | Badge | icon | ours |  |
-| `award:crown` | Crown | icon | ours |  |
-| `award:star` | Star | icon | ours |  |
-| `award:shield` | Shield | icon | ours |  |
-| `award:ribbon` | Ribbon | flat | ours |  |
+| `award:medal` | Medal | icon | ours | A gold star hanging from a notched red ribbon |
+| `award:badge` | Badge | icon | ours | A round seal with a star and two ribbon tails |
+| `award:crown` | Crown | icon | ours | A three-point crown with round tips and a jewelled band |
+| `award:star` | Star | icon | ours | A five-pointed gold star with bevelled edges |
+| `award:shield` | Shield | icon | ours | A plain silver shield with a bevelled inset |
+| `award:ribbon` | Ribbon | flat | ours | A gold band with two notched red ribbon tails |
 
 ## trophy
 
@@ -126,21 +126,21 @@ The folders the art lives in are in [layout.md](layout.md).
 
 | Id | English | Kind | Source | Description |
 | --- | --- | --- | --- | --- |
-| `medal:gold` | Gold medal | flat | ours |  |
-| `medal:silver` | Silver medal | flat | ours |  |
-| `medal:bronze` | Bronze medal | flat | ours |  |
-| `medal:place-1` | First place badge | flat | ours |  |
-| `medal:place-2` | Second place badge | flat | ours |  |
-| `medal:place-3` | Third place badge | flat | ours |  |
+| `medal:gold` | Gold medal | flat | ours | A gold disc with a raised star, hanging from a five-colour ribbon |
+| `medal:silver` | Silver medal | flat | ours | A silver disc with a raised star, hanging from a five-colour ribbon |
+| `medal:bronze` | Bronze medal | flat | ours | A bronze disc with a raised star, hanging from a five-colour ribbon |
+| `medal:place-1` | First place badge | flat | ours | A bevelled gold badge with the numeral 1 |
+| `medal:place-2` | Second place badge | flat | ours | A bevelled silver badge with the numeral 2 |
+| `medal:place-3` | Third place badge | flat | ours | A bevelled bronze badge with the numeral 3 |
 
 ## crest
 
 | Id | English | Kind | Source | Description |
 | --- | --- | --- | --- | --- |
-| `crest:shield` | Shield crest | flat | ours |  |
-| `crest:roundel` | Round crest | flat | ours |  |
-| `crest:diamond` | Diamond crest | flat | ours |  |
-| `crest:pennant` | Pennant crest | flat | ours |  |
+| `crest:shield` | Shield crest | flat | ours | A shield with a band across the top, with a star or initials |
+| `crest:roundel` | Round crest | flat | ours | A round crest with an inset ring and a star or initials |
+| `crest:diamond` | Diamond crest | flat | ours | A double-bordered diamond with a star or initials |
+| `crest:pennant` | Pennant crest | flat | ours | A triangular flag on a pole, with a star or initials |
 
 ## ball
 
@@ -408,4 +408,4 @@ The folders the art lives in are in [layout.md](layout.md).
 
 | Id | English | Kind | Source | Description |
 | --- | --- | --- | --- | --- |
-| `pennant:championship` | Championship pennant | flat | ours |  |
+| `pennant:championship` | Championship pennant | flat | ours | A felt pennant with a stitched edge and a wooden dowel, with space for words and a year |

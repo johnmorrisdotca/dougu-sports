@@ -1,6 +1,6 @@
 # Trophy audit: every major award of the five leagues, the WNBA, the PWHL and the NWSL
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](trophy-audit.ja.md) · English
 
 Made 2026-10-19 for [spxn.com](https://spxn.com), which holds 58 awards in its `api.awards` view (the award codes below are its own). For each award: the emblem that draws it, and what is missing. A named emblem is a close likeness drawn by the method in [likeness.md](likeness.md), with its references in [likeness-sources.md](likeness-sources.md) and its facts in `NAMED_TROPHIES`. **Photo** says whether a freely licensed photograph is on Wikimedia Commons (found by searching the trophy's name; the status of 2026-10-19). Where there is none the gap says what John must supply: a photograph of the whole trophy from the front, a little above its base, in even light, with a plain background, the whole object in the frame.
 

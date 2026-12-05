@@ -1,6 +1,6 @@
 # Made-up maker and team logos
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](brands.ja.md) · English
 
 > **Experimental and temporary: draft designs.** The `/brands` entry point and these logos are a first draft. The designs will change, and the entry point may be redone or removed, so do not depend on it yet.
 
@@ -48,7 +48,7 @@ console.log(chest.startsWith('<g transform="translate(70 60) scale(0.6)">')); //
 console.log(shirt.includes("<title>")); // false
 ```
 
-The package draws no shirt or cap of its own (the jerseys are another package's), so the placing is the caller's: the group is the same for any garment. The demo page draws a plain T-shirt shape of its own, to show a mark on a chest and a team logo on a sleeve.
+Use the group in your own garment SVG. The group takes the coordinates of that drawing. The demo page draws a plain T-shirt shape of its own, to show a mark on a chest and a team logo on a sleeve.
 
 ## On a ball
 

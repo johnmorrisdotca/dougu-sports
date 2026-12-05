@@ -1,6 +1,8 @@
 # Labels, images, sprites, equipment, podium and award case
 
-[Back to the README](../README.md). The emblems draw themselves; these functions put them to work in a page: an `<img>`, a sheet drawn once and used many times, a sport's equipment, a podium and a trophy shelf. All are pure functions of their arguments that return strings, with no DOM and no dependency. The [demo's compose page](https://johnmorrisdotca.github.io/dougu-sports/compose.html) draws each one, with the call and a button that copies it.
+[Back to the README](../README.md) · [日本語](compose.ja.md) · English
+
+The emblems draw themselves; these functions put them to work in a page: an `<img>`, a sheet drawn once and used many times, a sport's equipment, a podium and a trophy shelf. All are pure functions of their arguments that return strings, with no DOM and no dependency. The [demo's compose page](https://johnmorrisdotca.github.io/dougu-sports/compose.html) draws each one, with the call and a button that copies it.
 
 ## Labels: `locale` and `title`
 
@@ -97,8 +99,8 @@ const everything = [sportEquipment("tennis").ball, ...sportEquipment("tennis").g
 console.log(everything.length); // 3
 ```
 
-- `ball` is the ball or the implement that stands for one (the puck, the shuttlecock, the shot). Swimming, diving, artistic swimming, skating the five Japanese sports (sumo, kendo, judo, kyudo, karate) and the four combat sports (MMA, boxing, wrestling, professional wrestling) have none, so it is left out. `sportEquipment("sumo")` is the war fan, the mawashi and `trophy:sumo-cup`.
-- `gear` lists the pieces of gear the package has an emblem for, most telling first; it is empty for a sport with none yet (sepak takraw, teqball, netball).
+- `ball` is the ball or the implement that stands for one (the puck, the shuttlecock, the shot). Swimming, diving, artistic swimming, skating, the five Japanese sports (sumo, kendo, judo, kyudo, karate) and the four combat sports (MMA, boxing, wrestling, professional wrestling) have none, so it is left out. `sportEquipment("sumo")` is the war fan, the mawashi and `trophy:sumo-cup`.
+- `gear` lists the pieces of gear the package has an emblem for, most telling first; each id refers to an individual drawing.
 - `trophy` is the sport's own where the package draws one, and otherwise a plain `trophy:cup`, `trophy:bowl` or `trophy:laurel`. `medal` is `medal:gold` for a sport in the Games.
 - The arrays are new on every call, and an unknown sport is an error.
 

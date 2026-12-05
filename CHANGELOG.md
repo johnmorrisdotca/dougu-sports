@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Add Japanese reference pages and bilingual gallery descriptions for awards, medals, crests and the championship pennant.
+
 - Correct the catalogue counts, sport list, entry point examples and artwork credits.
 
 ## [1.0.0] - 2026-12-03

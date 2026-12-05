@@ -1,6 +1,6 @@
 # Drawing a trophy as a close likeness
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](likeness.ja.md) · English
 
 **The rule (John Morris, 2026-10-18).** Every cup, trophy and medal that stands for one real trophy is a very, very close likeness of the original. The package helps to keep the likeness of these historic trophies, so a person who knows the trophy knows the drawing at once: its bowl or barrel, its handles, its stem and base, its tiers and bands, its ribbons, in the proportions the real one has. A trophy that stands for no real one stays generic (`trophy:cup`, `trophy:hockey-cup`) and says so in its name.
 

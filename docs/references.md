@@ -1,5 +1,7 @@
 # References
 
+[Back to the README](../README.md) · [日本語](references.ja.md) · English
+
 What the emblems are drawn from, and where the figures were read. The notice is in [NOTICE.md](../NOTICE.md); nothing here is copied, so no third-party licence is kept in [LICENSES/](../LICENSES/).
 
 ## Trophies, medals and crests

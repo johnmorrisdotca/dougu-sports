@@ -48,6 +48,23 @@ function soccerColourways(): Partial<Record<EmblemId, EmblemDescription>> {
  * ```
  */
 export const EMBLEM_DESCRIPTIONS: Readonly<Partial<Record<EmblemId, EmblemDescription>>> = {
+  "award:medal": { en: "A gold star hanging from a notched red ribbon", ja: "先端に切り込みのある赤いリボンから下がる金色の星" },
+  "award:badge": { en: "A round seal with a star and two ribbon tails", ja: "中央に星があり、リボンの端が2本下がる丸いバッジ" },
+  "award:crown": { en: "A three-point crown with round tips and a jewelled band", ja: "丸い飾りの付いた3つの先端と、宝石付きの帯を持つ王冠" },
+  "award:star": { en: "A five-pointed gold star with bevelled edges", ja: "縁を面取りした金色の五芒星" },
+  "award:shield": { en: "A plain silver shield with a bevelled inset", ja: "縁を面取りした無地の銀色の盾" },
+  "award:ribbon": { en: "A gold band with two notched red ribbon tails", ja: "金色の帯の後ろから、先端に切り込みのある赤いリボンが2本下がる飾り" },
+  "medal:gold": { en: "A gold disc with a raised star, hanging from a five-colour ribbon", ja: "5色のリボンから下がる金色の円盤。表に浮き出た星がある" },
+  "medal:silver": { en: "A silver disc with a raised star, hanging from a five-colour ribbon", ja: "5色のリボンから下がる銀色の円盤。表に浮き出た星がある" },
+  "medal:bronze": { en: "A bronze disc with a raised star, hanging from a five-colour ribbon", ja: "5色のリボンから下がる銅色の円盤。表に浮き出た星がある" },
+  "medal:place-1": { en: "A bevelled gold badge with the numeral 1", ja: "縁を面取りし、数字の1を入れた金色の順位章" },
+  "medal:place-2": { en: "A bevelled silver badge with the numeral 2", ja: "縁を面取りし、数字の2を入れた銀色の順位章" },
+  "medal:place-3": { en: "A bevelled bronze badge with the numeral 3", ja: "縁を面取りし、数字の3を入れた銅色の順位章" },
+  "crest:shield": { en: "A shield with a band across the top, with a star or initials", ja: "上端に帯のある盾形の紋章。中央に星またはイニシャルが入る" },
+  "crest:roundel": { en: "A round crest with an inset ring and a star or initials", ja: "縁の内側に輪がある円形の紋章。中央に星またはイニシャルが入る" },
+  "crest:diamond": { en: "A double-bordered diamond with a star or initials", ja: "二重の縁取りがあるひし形の紋章。中央に星またはイニシャルが入る" },
+  "crest:pennant": { en: "A triangular flag on a pole, with a star or initials", ja: "棒に付けた三角旗の紋章。中央に星またはイニシャルが入る" },
+  "pennant:championship": { en: "A felt pennant with a stitched edge and a wooden dowel, with space for words and a year", ja: "縁を縫い合わせ、木の棒に付けたフェルトのペナント。文字と年を入れられる" },
   "trophy:hockey-cup": { en: "Tall banded silver cup", ja: "帯を何段も重ねた背の高い銀のカップ" },
   "trophy:basketball": { en: "Basketball trophy", ja: "バスケットボールのトロフィー" },
   "trophy:football": { en: "Football trophy", ja: "アメリカンフットボールのトロフィー" },

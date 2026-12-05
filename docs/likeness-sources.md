@@ -1,6 +1,6 @@
 # Sources of the named trophies
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](likeness-sources.ja.md) · English
 
 What each named trophy was measured on (see [likeness.md](likeness.md)). A photograph is only looked at and measured: it is never copied into the package, so no licence text for it is kept in `LICENSES/`. Its licence is recorded here so that the status of the reference is known. "Approximate" marks a drawing made from a description, or from a photograph too small to measure closely.
 

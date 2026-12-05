@@ -73,4 +73,4 @@ console.log(shelf.includes("×3")); // true
 
 ## 刻印、色、言語
 
-ここで紹介した関数のどれにも、同じオプションが使えます。色は `tint` と `accent`、面に刻む文字は `engrave`（または `label`、`year`、`rank`）、日本語のタイトルは `locale: "ja"` で指定します。オプションの一覧は[合成](../../compose.md)と[刻印](../../engraving.md)にあり（どちらも英語のみ）、デモの[ビルダー](https://johnmorrisdotca.github.io/dougu-sports/builder.html)では、選んだエンブレムのコードを書き出せます。
+色は `tint` と `accent`、面に刻む文字は `engrave`（または `label`、`year`、`rank`）、日本語のタイトルは `locale: "ja"` で指定します。対応するオプションは[合成](../../compose.ja.md)と[刻印](../../engraving.ja.md)にあります。デモの[ビルダー](https://johnmorrisdotca.github.io/dougu-sports/builder.html)では、選んだエンブレムのコードを書き出せます。

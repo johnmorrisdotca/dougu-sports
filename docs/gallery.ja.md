@@ -8,24 +8,24 @@ id は `<グループ>:<名前>` の形です。定数とインポートパス�
 
 - 定数は、id を大文字にし、`:` と `-` を `_` に置き換えたものです。`trophy:lidded-cup` → `TROPHY_LIDDED_CUP`。例外は 1 つだけで、`ball:squash` は `BALL_SQUASH_DOUBLE_YELLOW`（黄色い点が 2 つ付いたボール）です。
 - 1 つだけインポートするときは、`@johnmorrisdotca/dougu-sports/<グループ>/<名前>` を指定します。`trophy:lidded-cup` → `@johnmorrisdotca/dougu-sports/trophy/lidded-cup`。award、trophy、medal、crest、sport、pennant は、すべてこの形でインポートできます。
-- ball と gear は、ファミリーごとのモジュールにまとめてあり、1 つのファイルに複数のエンブレムが入っています。そのため、インポートのパスは `@johnmorrisdotca/dougu-sports/ball/ball.<ファイル>`（gear は `gear/gear.<ファイル>`）になります。ファミリーの名前は [layout.md](layout.md)（英語）に載っています（スカッシュのボールは `ball/ball.squash`）。上の定数は、パッケージのメインエントリからもインポートできます。
+- ball と gear は、ファミリーごとのモジュールにまとめてあり、1 つのファイルに複数のエンブレムが入っています。そのため、インポートのパスは `@johnmorrisdotca/dougu-sports/ball/ball.<ファイル>`（gear は `gear/gear.<ファイル>`）になります。[ソースの構成](layout.ja.md)を参照してください（スカッシュのボールは `ball/ball.squash`）。上の定数は、パッケージのメインエントリからもインポートできます。
 
 印刷パック（`puck:*`）は 1 つのファミリーモジュール `@johnmorrisdotca/dougu-sports/ball/ball.puck.print` にまとめてあり、`face` オプションを受け取ります（[pucks.ja.md](pucks.ja.md)）。
 
 野球のボール、ソフトボール、定番のサッカーボール（`ball:baseball`、`ball:softball`、`ball:soccer` と、そのオレンジ・イエロー・カラー版）は、`paint`、`decal`、`stamp`、`script`、`mark`、`spots` のオプションを受け取ります。単色またはツートンカラーの塗り分け、ボールに巻き付けて印刷するロゴ、スタンプの文字、筆記体の単語、小さなマークを指定できます（[custom-balls.ja.md](custom-balls.ja.md)）。
 
-エンブレムのソース（元の画像）が入っているフォルダーは、[layout.md](layout.md)（英語）にまとめてあります。
+エンブレムのソースコードが入っているフォルダーは、[ソースの構成](layout.ja.md)にまとめてあります。
 
 ## award
 
 | Id | 日本語 | 種類 | 出どころ | 説明 |
 | --- | --- | --- | --- | --- |
-| `award:medal` | メダル | icon | ours |  |
-| `award:badge` | バッジ | icon | ours |  |
-| `award:crown` | 王冠 | icon | ours |  |
-| `award:star` | 星 | icon | ours |  |
-| `award:shield` | 盾 | icon | ours |  |
-| `award:ribbon` | リボン | flat | ours |  |
+| `award:medal` | メダル | icon | ours | 先端に切り込みのある赤いリボンから下がる金色の星 |
+| `award:badge` | バッジ | icon | ours | 中央に星があり、リボンの端が2本下がる丸いバッジ |
+| `award:crown` | 王冠 | icon | ours | 丸い飾りの付いた3つの先端と、宝石付きの帯を持つ王冠 |
+| `award:star` | 星 | icon | ours | 縁を面取りした金色の五芒星 |
+| `award:shield` | 盾 | icon | ours | 縁を面取りした無地の銀色の盾 |
+| `award:ribbon` | リボン | flat | ours | 金色の帯の後ろから、先端に切り込みのある赤いリボンが2本下がる飾り |
 
 ## trophy
 
@@ -126,21 +126,21 @@ id は `<グループ>:<名前>` の形です。定数とインポートパス�
 
 | Id | 日本語 | 種類 | 出どころ | 説明 |
 | --- | --- | --- | --- | --- |
-| `medal:gold` | 金メダル | flat | ours |  |
-| `medal:silver` | 銀メダル | flat | ours |  |
-| `medal:bronze` | 銅メダル | flat | ours |  |
-| `medal:place-1` | 1位のバッジ | flat | ours |  |
-| `medal:place-2` | 2位のバッジ | flat | ours |  |
-| `medal:place-3` | 3位のバッジ | flat | ours |  |
+| `medal:gold` | 金メダル | flat | ours | 5色のリボンから下がる金色の円盤。表に浮き出た星がある |
+| `medal:silver` | 銀メダル | flat | ours | 5色のリボンから下がる銀色の円盤。表に浮き出た星がある |
+| `medal:bronze` | 銅メダル | flat | ours | 5色のリボンから下がる銅色の円盤。表に浮き出た星がある |
+| `medal:place-1` | 1位のバッジ | flat | ours | 縁を面取りし、数字の1を入れた金色の順位章 |
+| `medal:place-2` | 2位のバッジ | flat | ours | 縁を面取りし、数字の2を入れた銀色の順位章 |
+| `medal:place-3` | 3位のバッジ | flat | ours | 縁を面取りし、数字の3を入れた銅色の順位章 |
 
 ## crest
 
 | Id | 日本語 | 種類 | 出どころ | 説明 |
 | --- | --- | --- | --- | --- |
-| `crest:shield` | 盾形のエンブレム | flat | ours |  |
-| `crest:roundel` | 丸形のエンブレム | flat | ours |  |
-| `crest:diamond` | ひし形のエンブレム | flat | ours |  |
-| `crest:pennant` | ペナント形のエンブレム | flat | ours |  |
+| `crest:shield` | 盾形のエンブレム | flat | ours | 上端に帯のある盾形の紋章。中央に星またはイニシャルが入る |
+| `crest:roundel` | 丸形のエンブレム | flat | ours | 縁の内側に輪がある円形の紋章。中央に星またはイニシャルが入る |
+| `crest:diamond` | ひし形のエンブレム | flat | ours | 二重の縁取りがあるひし形の紋章。中央に星またはイニシャルが入る |
+| `crest:pennant` | ペナント形のエンブレム | flat | ours | 棒に付けた三角旗の紋章。中央に星またはイニシャルが入る |
 
 ## ball
 
@@ -408,4 +408,4 @@ id は `<グループ>:<名前>` の形です。定数とインポートパス�
 
 | Id | 日本語 | 種類 | 出どころ | 説明 |
 | --- | --- | --- | --- | --- |
-| `pennant:championship` | 優勝ペナント | flat | ours |  |
+| `pennant:championship` | 優勝ペナント | flat | ours | 縁を縫い合わせ、木の棒に付けたフェルトのペナント。文字と年を入れられる |

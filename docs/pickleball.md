@@ -1,6 +1,6 @@
 # Pickleballs
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](pickleball.ja.md) · English
 
 The package draws two pickleballs, `ball:pickleball-outdoor` (40 small holes, yellow) and `ball:pickleball-indoor` (26 large holes, white). Since 0.15.0 their holes are real: each one is cut through the shell, so a pixel seen through a hole is not a darker shade of the ball but whatever is behind it.
 
@@ -37,7 +37,7 @@ The centres are an even spread over the sphere (a Fibonacci spiral), 40 for the 
 
 ## How it is drawn
 
-In order, back to front: the inside of the ball (a disc with the far holes cut out of it, where each far hole is open only where its inner and its outer opening overlap), the wall of each near hole, then the shell under a mask with the near holes cut out of it, so that its shading, highlight and grain are cut too. The code is `src/emblems/ball/ball.holes.ts`; only the pickleballs take it, so every other ball's bundle is the size it was. A ball asks for it with `hollow` in `dottedBall`; the golf ball's dimples, the field hockey ball's and the squash ball's dots are drawn exactly as before.
+In order, back to front: the inside of the ball (a disc with the far holes cut out of it, where each far hole is open only where its inner and its outer opening overlap), the wall of each near hole, then the shell under a mask with the near holes cut out of it, so that its shading, highlight and grain are cut too. The code is `src/emblems/ball/ball.holes.ts`; the pickleballs and [slotted practice baseballs](slotted-ball.md) use it. A ball asks for it with `hollow` in `dottedBall`; the golf ball's dimples, the field hockey ball's and the squash ball's dots are drawn exactly as before.
 
 ## Try it
 

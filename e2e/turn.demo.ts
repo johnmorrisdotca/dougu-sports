@@ -260,8 +260,8 @@ test("the trophy case has the same speed buttons, kept as casepace: twice as fas
   const turnedFor = async (url: string, ms: number) => {
     const tab = await context.newPage();
     await tab.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
-    await tab.goto(url);
     await tab.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+    await tab.goto(url);
     const first = tab.locator("#case li").first();
     await first.getByTestId("case-play").click();
     await tab.clock.runFor(ms);

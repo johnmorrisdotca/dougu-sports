@@ -1,6 +1,6 @@
 # Famous trophies
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](famous-trophies.ja.md) · English
 
 A trophy that stands for one real trophy is drawn as a very close likeness of it, so that a person who knows the trophy knows the drawing at once: the Stanley Cup's ribbed bowl and its rings, the FIFA World Cup's two figures holding up the globe, the Venus Rosewater Dish, the Commissioner's Trophy's ring of flags. The drawing is the package's own vector, made from measurements of a photograph and never traced, and it carries no lettering, no logo and no league, team or sponsor mark. The rule, the method and the references are in [drawing a trophy as a close likeness](./likeness.md) and the [sources](./likeness-sources.md).
 

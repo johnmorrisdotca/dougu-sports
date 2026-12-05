@@ -1,6 +1,6 @@
 # Engrave an emblem
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](engraving.ja.md) · English
 
 ```js
 import { renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";

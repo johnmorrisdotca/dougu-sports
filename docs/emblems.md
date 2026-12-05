@@ -1,6 +1,8 @@
 # Emblems: how the art is drawn
 
-[Back to the README](../README.md). Every emblem has an **id** (`trophy:hockey-cup`, `medal:gold`, `crest:shield`, `sport:nhl`, `ball:rugby`, `gear:hurley`), a name in English and in Japanese, and three styles. [gallery.md](gallery.md) lists them all with their names, kind, source and the import that takes each alone; the [gallery page](https://johnmorrisdotca.github.io/dougu-sports/gallery.html) draws them, with a button that copies each id.
+[Back to the README](../README.md) · [日本語](emblems.ja.md) · English
+
+Every emblem has an **id** (`trophy:hockey-cup`, `medal:gold`, `crest:shield`, `sport:nhl`, `ball:rugby`, `gear:hurley`), a name in English and in Japanese, and three styles. [gallery.md](gallery.md) lists them all with their names, kind, source and the import that takes each alone; the [gallery page](https://johnmorrisdotca.github.io/dougu-sports/gallery.html) draws them, with a button that copies each id.
 
 ```js
 import { renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";

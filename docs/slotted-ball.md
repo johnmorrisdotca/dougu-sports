@@ -1,6 +1,6 @@
 # The slotted practice baseball
 
-[Back to the README](../README.md) · English
+[Back to the README](../README.md) · [日本語](slotted-ball.ja.md) · English
 
 `ball:plastic-baseball-slotted` ("Plastic baseball, slotted") is the hollow white plastic practice baseball with oblong slots on one half and the other half solid. It is drawn with the same real holes as the pickleballs ([pickleball.md](pickleball.md)): each near slot is cut out of the shell and shows the dark inside of the ball, and where a near slot and a far one line up, the page shows through. The package names no maker for it: it is a generic ball, and no brand is in its id, its names, its documents or its pictures.
 
