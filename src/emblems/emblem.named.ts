@@ -720,6 +720,36 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     first: "1927",
     reference: "File:Ryder Cup and Lombardi Trophy.jpg (JoeSchilp, Wikimedia Commons, CC BY-SA 4.0), with File:Ryder Cup - 2014 - Paul McGinley (15360203186).jpg (Scottish Government, CC BY 2.0)",
   },
+  {
+    id: "trophy:africa-cup-of-nations",
+    name: "Africa Cup of Nations Trophy",
+    sport: "soccer",
+    competition: "Africa Cup of Nations",
+    kind: "champion",
+    honours: "The winner of the Africa Cup of Nations, in the trophy design introduced in 2002.",
+    first: "2002",
+    reference: "File:Trophée CAN (1).jpg and File:Trophée CAN (8).jpg (Jeanpierrekepseu, Wikimedia Commons, CC BY-SA 4.0).",
+  },
+  {
+    id: "trophy:nwsl-championship-trophy",
+    name: "NWSL Championship Trophy",
+    sport: "soccer",
+    competition: "National Women's Soccer League",
+    kind: "champion",
+    honours: "The winner of the NWSL Championship, in the trophy design introduced in 2023.",
+    first: "2013",
+    reference: "File:KC Current NWSL Championship Trophy Lift 2026.jpg (Rh723, CC BY 4.0) and File:Gotham FC champions mayor ceremony 2025 (04).png (NYC Mayor's Office, CC BY 3.0), both on Wikimedia Commons.",
+  },
+  {
+    id: "trophy:walter-a-brown-trophy",
+    name: "Walter A. Brown Trophy",
+    sport: "basketball",
+    competition: "National Basketball Association",
+    kind: "champion",
+    honours: "The NBA and BAA champion from the 1946-47 through the 1976-77 season, named after the Boston Celtics' first owner.",
+    first: "1946-47",
+    reference: "File:Walter A Brown Trophy.jpg (Cmcnicoll, Wikimedia Commons, CC BY 3.0), on display at the Basketball Hall of Fame.",
+  },
 ];
 
 /**

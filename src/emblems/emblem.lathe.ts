@@ -111,7 +111,7 @@ export type BallKind = "plain" | "basket" | "soccer" | "base" | "globe" | "footb
 /**
  * A ball on the body: `cy` its centre, `r` its radius (and `ry` when it is longer than it is wide), `rot` the lean of a football in degrees. `fwd` sets the ball that far from the axis, toward the eye or, with `dir`, toward that angle (and so round the axis with the turn).
  * `nba` gives it the seams of a basketball as grooves, drawn by the model's `ballExtras` (`LATHE_BALL`): in the tone `seam` when given, the ball leaning by `lean` (degrees about the line of sight, then about the horizontal)
- * and, when `grain` is a number, that many specks of a grained finish.
+ * and, when `grain` is a number, that many specks of a grained finish. On a soccer ball, `seam` outlines the panels in that tone.
  * @example
  * ```ts
  * import type { Ball } from "@johnmorrisdotca/dougu-sports/emblems";
@@ -133,6 +133,8 @@ export interface Ball {
   seam?: string;
   lean?: readonly [number, number];
   grain?: number;
+  /** Draws a ball that sits partly inside its support behind the solid's front. */
+  under?: boolean;
 }
 
 /** What a drawer of `ballExtras` is given: the ball, where it is drawn, the turn and the eye's elevation, and the tones. */
@@ -301,7 +303,7 @@ export interface LatheModel {
   edgeWidth?: number;
   /** The highest elevation of the eye in degrees that a turn may reach (75 by default): a body that leans far from the axis swings its far end up the page by the sine of the elevation times its depth, so one that is tall and leaning stops short of a view from straight above. */
   maxElevation?: number;
-  /** Draws the seams and the grain of the balls that ask for them (`nba`); `LATHE_BALL` in `lathe.extras.ts`. */
+  /** Draws a ball's own details, such as the seams and grain of a basketball (`LATHE_BALL` in `lathe.extras.ts`). */
   ballExtras?: (c: BallCtx) => string;
 }
 
@@ -681,15 +683,18 @@ function draw(model: LatheModel, r: Resolved, o: EmblemOptions | undefined, yaw:
         default:
           break;
       }
-      if (ball.nba) parts.push(model.ballExtras?.({ ball, cx, cy, yaw, elevation, line, flat, tone }) ?? "");
-      if (patches !== "") parts.push(`<path d="${patches}" fill="${line ? "none" : t.deep}" stroke-width="1"/>`);
+      if (model.ballExtras !== undefined) parts.push(model.ballExtras({ ball, cx, cy, yaw, elevation, line, flat, tone }));
+      if (patches !== "") {
+        const seam = ball.seam === undefined || line ? "" : ` stroke="${tone(ball.seam).fill}"`;
+        parts.push(`<path d="${patches}" fill="${line || seam !== "" ? "none" : t.deep}" stroke-width="1"${seam}/>`);
+      }
       if (seams !== "") {
         if (ball.kind === "base") parts.push(`<path d="${seams}" stroke="${line ? "currentColor" : "#c0392b"}" stroke-width="${line ? 1.6 : 1.1}" stroke-dasharray="${line ? "none" : "1.4 1"}"/>`);
         else parts.push(`<path d="${seams}" stroke-width="${line ? 1.5 : ball.kind === "pine" ? 0.7 : 1}"${ball.kind === "basket" && !line ? ` stroke="${mix(t.rgb, -0.55)}"` : ""}/>`);
       }
       if (!line && !flat && ball.kind !== "pine") parts.push(`<ellipse cx="${f(cx - rx * 0.36)}" cy="${f(cy - ry * 0.4)}" rx="${f(rx * 0.3)}" ry="${f(ry * 0.2)}" fill="#fff" fill-opacity=".38" stroke="none" transform="rotate(-30 ${f(cx - rx * 0.36)} ${f(cy - ry * 0.4)})"/>`);
     }
-    mid.push(...parts);
+    (ball.under ? back : mid).push(...parts);
   }
 
   // Cut-outs and ribbons: the ones behind the bodies first, then the rest in front of them.

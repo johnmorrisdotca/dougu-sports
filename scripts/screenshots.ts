@@ -126,6 +126,8 @@ try {
     ["commissioners-trophy", "Commissioner's"], ["cy-young-award", "Cy Young"], ["gold-glove-award", "Gold Glove"], ["silver-slugger-award", "Silver Slugger"], ["mlb-mvp-award", "MLB MVP"], ["world-series-mvp-trophy", "World Series MVP"], ["wnba-championship-trophy", "WNBA"], ["lamar-hunt-trophy", "Lamar Hunt"],
     ["hart-trophy", "Hart"], ["vezina-trophy", "Vezina"], ["norris-trophy", "Norris"], ["calder-trophy", "Calder"], ["conn-smythe-trophy", "Conn Smythe"], ["art-ross-trophy", "Art Ross"], ["presidents-trophy", "Presidents'"], ["prince-of-wales-trophy", "Prince of Wales"], ["campbell-bowl", "Campbell Bowl"], ["rocket-richard-trophy", "Rocket Richard"], ["walter-cup", "Walter Cup"], ["calder-cup", "Calder Cup"], ["kelly-cup", "Kelly Cup"], ["mls-cup", "MLS Cup"]] as const)
     .map(([id, name]) => `<figure style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center">${D.renderEmblem(`trophy:${id}`, { size: 128 })}<figcaption style="margin-top:-2px;color:${ink.muted}">${name}</figcaption></figure>`).join("");
+  const championshipTrophies = (D: Dist) => [0, 45].flatMap((yaw) => ["trophy:africa-cup-of-nations", "trophy:nwsl-championship-trophy", "trophy:walter-a-brown-trophy"]
+    .map((id) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${D.emblemFrame(id, { yaw, size: 160, turnBox: false })}</figure>`)).join("");
   // Gear: forty of the pieces, including the four combat sports.
   const gear = (D: Dist) => ["gear:hockey-stick", "gear:hockey-skate", "gear:goalie-mask", "gear:field-hockey-stick", "gear:lacrosse-stick", "gear:hurley", "gear:cricket-bat", "gear:wicket", "gear:baseball-bat",
     "gear:baseball-glove", "gear:football-helmet", "gear:goalposts", "gear:basketball-hoop", "gear:volleyball-net", "gear:tennis-racket", "gear:badminton-racket", "gear:table-tennis-paddle", "gear:padel-racket",
@@ -157,6 +159,7 @@ try {
     await sheet(`vintage-desk-${scheme}`, { width: 1400, cols: 9, rows: [150, 150], scheme, preset: "sunburst" }, vintage);
     await sheet(`hero-desk-${scheme}`, { width: 1400, cols: 9, rows: [152, 152, 132, 160], scheme, preset: "royal", intensity: 0.9 }, trophies);
     await sheet(`famous-desk-${scheme}`, { width: 1400, cols: 10, rows: [160, 160, 160, 160], scheme, preset: "royal", intensity: 0.9 }, famous);
+    await sheet(`championship-trophies-${scheme}`, { width: 760, cols: 3, rows: [168, 168], scheme, preset: "royal", intensity: 0.9 }, championshipTrophies);
     await sheet(`gear-desk-${scheme}`, { width: 1400, cols: 10, rows: [150, 150, 150, 150], scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, gear);
     await sheet(`phone-${scheme}`, { width: 390, cols: 3, rows: [124, 124, 124, 124], gap: 4, phone: true, scheme, preset: "glow" }, phoneCells);
     await sheet(`judogi-${scheme}`, { width: 1000, cols: 4, rows: [260], gap: 10, pad: 20, scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, judogi);

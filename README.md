@@ -63,12 +63,19 @@ Trophies, medals, crests, sport icons, balls and gear, each one a function that 
 
 ## The best of it
 
-- **67 famous trophies**, each a close likeness measured on a photograph and carrying no lettering, logo or mark: the Stanley Cup, the FIFA World Cup, the Lombardi Trophy, the Larry O'Brien trophy, the Grey Cup and the rest ([famous trophies](./docs/famous-trophies.md)).
+- **70 famous trophies**, each a close likeness measured on a photograph and carrying no lettering, logo or mark: the Stanley Cup, the FIFA World Cup, the Lombardi Trophy, the Larry O'Brien trophy, the Grey Cup and the rest ([famous trophies](./docs/famous-trophies.md)).
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/dougu-sports/main/docs/images/trophies-turn-dark.webp">
 <img alt="A row of five famous trophies on royal purple, the Stanley Cup, the FIFA World Cup, the Lombardi Trophy, the Larry O'Brien trophy and the Webb Ellis Cup: the four outer ones stand still and only the Lombardi Trophy in the centre turns in 3D, keeping its outline while its light moves." src="https://raw.githubusercontent.com/johnmorrisdotca/dougu-sports/main/docs/images/trophies-turn-light.webp" width="760">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/dougu-sports/main/docs/images/championship-trophies-dark.webp">
+<img alt="Two views each of the Africa Cup of Nations trophy with its golden globe, the NWSL Championship Trophy with twisting ribbons and the Walter A. Brown Trophy with its wide silver bowl." src="https://raw.githubusercontent.com/johnmorrisdotca/dougu-sports/main/docs/images/championship-trophies-light.webp" width="760">
 </picture>
 </p>
 
@@ -119,7 +126,7 @@ Trophies, medals, crests, sport icons, balls and gear, each one a function that 
 
 - **On a phone**, and **turned by hand**: drag, arrow keys or the automatic turn ([turning](./docs/turning.md)).
 
-> **354 emblems** in nine groups: 91 trophies, 6 awards, 6 medals, 4 crests, a pictogram for each of the 42 sports, 121 balls and implements drawn in 3D, 8 printed pucks ([docs/pucks.md](./docs/pucks.md)), 75 pieces of gear (among them the Japanese sports and budo, [docs/japanese-sports.md](./docs/japanese-sports.md)) and a championship pennant; [docs/layout.md](./docs/layout.md) says where each goes. All of it is drawn for this package: no art is copied from another project.
+> **357 emblems** in nine groups: 94 trophies, 6 awards, 6 medals, 4 crests, a pictogram for each of the 42 sports, 121 balls and implements drawn in 3D, 8 printed pucks ([docs/pucks.md](./docs/pucks.md)), 75 pieces of gear (among them the Japanese sports and budo, [docs/japanese-sports.md](./docs/japanese-sports.md)) and a championship pennant; [docs/layout.md](./docs/layout.md) says where each goes. All of it is drawn for this package: no art is copied from another project.
 
 ## In 30 seconds
 
@@ -533,7 +540,7 @@ An emblem is a small object: `id`, `en` and `ja` names, a `source` (who drew it)
 | Group | What it holds | Folder |
 | --- | --- | --- |
 | `award` | Six awards including a medal, a badge, a crown, a star, a shield and a ribbon | `src/emblems/award/` |
-| `trophy` | 91 trophies, including 67 [named trophies](./docs/famous-trophies.md) and ten that stand for a league's cup in a generic form (a tall banded cup, a ring of pennants round a baseball, a football on a stand, a ball over a net, a wide two-handled bowl, a globe held up by spiral figures, a gilt dish, a lidded cup with a pineapple, an urn, a gilded cup), plain cups, bowls and dishes, a plaque, a belt, a wreath, a rosette, a championship ring, a rafter banner, a phoenix-handled sumo cup and a championship banner | `src/emblems/trophy/` |
+| `trophy` | 94 trophies, including 70 [named trophies](./docs/famous-trophies.md) and ten that stand for a league's cup in a generic form (a tall banded cup, a ring of pennants round a baseball, a football on a stand, a ball over a net, a wide two-handled bowl, a globe held up by spiral figures, a gilt dish, a lidded cup with a pineapple, an urn, a gilded cup), plain cups, bowls and dishes, a plaque, a belt, a wreath, a rosette, a championship ring, a rafter banner, a phoenix-handled sumo cup and a championship banner | `src/emblems/trophy/` |
 | `medal` | Gold, silver and bronze medals on a ribbon of five stripes, and a badge for each of the first three places | `src/emblems/medal/` |
 | `crest` | Four generic crests, tinted by a team's colours, with its letters | `src/emblems/crest/` |
 | `ball` | 121 balls and implements in 3D, each with a size reference: soccer (in 32, 26, 18, 14, 12 and 6 panels, in three colourways, with futsal and beach soccer; [docs/soccer-balls.md](./docs/soccer-balls.md); and vintage leather, era-style and patterned balls, [docs/vintage-balls.md](./docs/vintage-balls.md)), basketball, baseball, tennis, rugby, the footballs, golf, the puck, the curling stone and the rest | `src/emblems/ball/` |

@@ -76,6 +76,7 @@ const SEAMS: readonly (readonly [number, number, number])[] = [[0, 1, 0], [1, 0,
 
 /** Draws the seams of a basketball as grooves (each the front half of a great circle: one elliptical arc), and the specks of a grained finish. */
 export function LATHE_BALL(c: BallCtx): string {
+  if (!c.ball.nba) return "";
   const { ball, cx, cy } = c;
   const r = ball.r;
   const lz = ((ball.lean?.[0] ?? 0) * Math.PI) / 180;

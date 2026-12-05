@@ -36,7 +36,7 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 
 | Award code | Award | Emblem | Photo |
 | --- | --- | --- | --- |
-| `nba_larry_obrien` | Larry O'Brien Championship Trophy | `trophy:larry-obrien-trophy` for the redesign of 2022 (the 2021-22 season, the Finals of June 2022, on); `trophy:larry-obrien-trophy-1977` for the design given from 1977-78 to 2020-21 (a smooth gold ball, a net over the lower half of the vase, a square plinth). Choose by season. The Walter A. Brown Trophy of 1946-47 to 1976-77 is not drawn | the earlier design: one small press photograph of the row and John's before-and-after graphic (approximate); the 2022 design: John's photographs (2026-10-30) |
+| `nba_larry_obrien` | NBA Finals championship trophy | `trophy:larry-obrien-trophy` for the 2022 redesign, `trophy:larry-obrien-trophy-1977` for 1977-78 to 2020-21 and `trophy:walter-a-brown-trophy` for 1946-47 to 1976-77. Choose by season. | The [Hall of Fame display](https://commons.wikimedia.org/wiki/File:Walter_A_Brown_Trophy.jpg) shows the Walter A. Brown Trophy (CC BY 3.0). The original Larry O'Brien design was drawn from a small press photograph and John's before-and-after graphic. John provided photographs of the 2022 trophy. |
 | `nba_mvp` | Michael Jordan Trophy (Most Valuable Player; the old Maurice Podoloff trophy is now the best-record award) | gap (plain cup) | no on Commons; looked at in press photographs (2026-10-27): a sculpted gold figure, which the lathe cannot draw as a likeness, so it stays the plain cup |
 | `nba_finals_mvp` | Bill Russell NBA Finals Most Valuable Player Award | `trophy:bill-russell-trophy` (the 2022 design, redrawn 2026-10-30 from a clean press photograph and John's lineup; the award's trophy before 2022 was a different design and is not drawn) | no on Commons; measured on press photographs (looked at only) |
 | `nba_defensive_player` | Hakeem Olajuwon Trophy (Defensive Player of the Year) | gap (plain cup) | no on Commons; looked at in press photographs (2026-10-27): a cut-crystal vessel holding a small gold figure, which identifies it and which the lathe cannot draw, so it stays the plain cup |
@@ -47,7 +47,9 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | not held | Western Conference champions' trophy | `trophy:oscar-robertson-trophy` from the 2021-22 playoffs on (named in 2022); `trophy:nba-western-conference-2001` for 2001 to 2021 (the unnamed trophy, a grained ball and a black and polished silver base) | John's photographs of the 2022 pair (2026-10-30); the earlier design from a description (approximate) |
 | not held | Eastern Conference champions' trophy | `trophy:bob-cousy-trophy` from the 2021-22 playoffs on (named in 2022); `trophy:nba-eastern-conference-2001` for 2001 to 2021 (a frosted grained ball on three posts, a black and polished silver base) | John's photographs of the 2022 pair (2026-10-30); the earlier design from a description (approximate) |
 | not held | Conference finals MVP awards (given from 2022 only) | `trophy:magic-johnson-trophy` (Western), `trophy:larry-bird-trophy` (Eastern) | John's photographs (2026-10-30) |
-| not held | NBA Cup | gap | no: John to supply |
+| not held | NBA Cup | gap | The [NBA's original announcement](https://www.nba.com/news/nba-unveils-trophies-in-season-tournament) records a 23-inch trophy with eight prongs and 30 openings on the base. The 2025 tournament and 2026 New York parade collections did not yield clear measuring views of the whole trophy with a verified licence. |
+
+The [NBA's 2022 release](https://pr.nba.com/nba-introduces-new-lineup-of-postseason-hardware-featuring-an-evolution-of-the-larry-obrien-trophy/) dates the start of the conference trophies to 2001 and Tiffany's manufacture of the Finals MVP trophy to 2005. A [2021 White House photograph](https://commons.wikimedia.org/wiki/File:P20211108AS-1503_(51846495221).jpg) shows the outgoing Larry O'Brien design. The older conference and Finals MVP designs still need clear views.
 
 ## MLB
 
@@ -79,7 +81,7 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | Award code | Award | Emblem | Photo |
 | --- | --- | --- | --- |
 | `cfl_grey_cup` | Grey Cup | `trophy:grey-cup` | yes |
-| `cfl_most_outstanding_player`, `cfl_most_outstanding_defensive`, `cfl_most_outstanding_canadian`, `cfl_most_outstanding_lineman`, `cfl_most_outstanding_rookie`, `cfl_coach_of_the_year`, `cfl_special_teams`, `cfl_grey_cup_mvp` | The CFL's individual awards (the Schenley Awards, the Annis Stukus, the John Agro and the rest) | gap | no: John to supply |
+| `cfl_most_outstanding_player`, `cfl_most_outstanding_defensive`, `cfl_most_outstanding_canadian`, `cfl_most_outstanding_lineman`, `cfl_most_outstanding_rookie`, `cfl_coach_of_the_year`, `cfl_special_teams`, `cfl_grey_cup_mvp` | The CFL's individual awards (the Schenley Awards, the Annis Stukus, the John Agro and the rest) | gap | The [CFL media guide](https://static.cfl.ca/wp-content/uploads/sites/4/2026_CS_Media_Guide.pdf#page=154) and [Canadian Football Hall of Fame](https://cfhof.ca/members/annis-stukus/) document the awards. The media guide, hall catalogue and Commons did not yield a set of usable trophy views with verified licences. |
 
 ## The women's leagues
 
@@ -87,7 +89,7 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | --- | --- | --- | --- |
 | `wnba_championship` | WNBA Championship Trophy | `trophy:wnba-championship-trophy` (the 2023 design: a sphere on three leaning rods over a triangular plinth, drawn in 3D parts) | yes, carried and tilted; John sent a description from his photographs (2026-10-30) |
 | `pwhl_walter_cup` | Walter Cup | `trophy:walter-cup` (approximate) | yes, at a distance |
-| `nwsl_championship` | NWSL Championship trophy | gap (plain cup) | The [league confirms the redesign for 2023](https://www.nwslsoccer.com/news/nwsl-tiffany-co-expand-collaboration-with-refreshed-trophies-for-2024). The [2022 ceremony photograph](https://commons.wikimedia.org/wiki/File:2022_NWSL_Championship_77_-_trophy.jpg) is CC BY-SA 4.0 and shows the earlier design. The later design still needs a clear front and side view of the whole trophy. |
+| `nwsl_championship` | NWSL Championship trophy | `trophy:nwsl-championship-trophy` for the design introduced in 2023 | The [2026 lift and 2025 ceremony photographs](likeness-sources.md) show the current design. The [2022 ceremony photograph](https://commons.wikimedia.org/wiki/File:2022_NWSL_Championship_77_-_trophy.jpg) is CC BY-SA 4.0 and shows the earlier design. |
 
 ## The leagues added since the audit (the big-game cards, 2026-10-30)
 
@@ -126,5 +128,5 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | Webb Ellis Cup | `trophy:webb-ellis-cup` | yes |
 | UEFA Champions League trophy | `trophy:champions-league-trophy` | yes |
 | Stanley Cup, Lombardi Trophy, Commissioner's Trophy, Larry O'Brien Trophy | already named (see the tables above) | yes |
-| Africa Cup of Nations trophy | gap | [CAF dates the current design to 2002](https://www.cafonline.com/afcon2025/news/the-evolution-of-the-totalenergies-caf-afcon-trophy-a-definitive-history/). A [2015 ceremony photograph](https://commons.wikimedia.org/wiki/File:Yaya_Toure_ACON_trophy_2015.jpg) (CC BY 2.0) shows the globe and part of the base. The player's hands cover the stem, so a full view is still needed. |
+| Africa Cup of Nations trophy | `trophy:africa-cup-of-nations` for the design introduced in 2002 | [Display and presentation photographs](likeness-sources.md) from the 2021 final (CC BY-SA 4.0). |
 | Ryder Cup | `trophy:ryder-cup` | A display photograph (CC BY-SA 4.0) and a second view of the trophy held by the 2014 European captain (CC BY 2.0) |

@@ -127,6 +127,9 @@ export const TROPHY_IDS = [
   "trophy:willie-oree-award",
   "trophy:messier-leadership-award",
   "trophy:ryder-cup",
+  "trophy:africa-cup-of-nations",
+  "trophy:nwsl-championship-trophy",
+  "trophy:walter-a-brown-trophy",
 ] as const;
 /**
  * The id of a trophy.
