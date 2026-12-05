@@ -25,7 +25,7 @@ console.log(ballFrame("ball:soccer-14-panel-double-border", { yaw: 360 }) === ba
 | `ball:soccer-1950-12-panel` | 栗色の革の五角形 12 枚を 4 種類の色合いにする | 1950 年代の 12 枚貼りのボール |
 | `ball:soccer-1960-32-panel-leather` | 五角形 12 枚と六角形 20 枚の革のボール | 1960 年代の 32 枚貼りのボール |
 
-古い 4 つのボールは、1872 年以降の規則が定める円周（27〜28 インチ）で描いています。1960 年代のボールは現在と同じ大きさです（[soccer-balls.ja.md](soccer-balls.ja.md) を参照）。
+古い4つのボールは、[1903/04年版の競技規則](https://downloads.theifab.com/downloads/laws-of-the-game-1903-04?l=en#page=4)が定める円周27〜28インチを基準に描いています。1960年代のボールは[現在の規格](soccer-balls.ja.md)に合わせています。
 
 ## 年代風のサッカーボール（12 種類）
 
@@ -73,7 +73,7 @@ console.log(ballFrame("ball:soccer-14-panel-double-border", { yaw: 360 }) === ba
 | `ball:baseball-vintage-leather` | 擦れた古い革に、色あせた赤い糸の 8 の字のボール |
 | `ball:softball-11-optic` | 11 インチの蛍光イエローのソフトボール。赤い縫い目、円周 27.9 cm、重さ 166.5〜173.6 g（縫い目は 80 針。規則はフラットシームで 80 針以上） |
 
-赤と青、黒と赤の縫い糸は、1930 年代の選手の記憶にある両メジャーリーグのボールの縫い糸の見た目を記したもので、規則ではありません。レモンピール型の大きさは現在のものです。当時はボールを定める規則がなかったためです。
+[ノートルダム大学の野球ボール目録](https://rarebooks.library.nd.edu/exhibits/baseball/intro.html)によると、初期のアメリカンリーグでは赤と青、ナショナルリーグでは黒と赤の糸を使っていました。レモンピール型は、ほかの野球ボールと比較できるように現行規格の大きさで描いています。当時の寸法は[1857年の規則資料](https://baseballhall.org/rules-of-base-ball)で確認できます。
 
 ## 国の色のバレーボール（11 種類）
 

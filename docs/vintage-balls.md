@@ -32,7 +32,7 @@ Worn leather in tan, brown and chestnut, with scuffs and a stitch line along eve
 | `ball:soccer-1950-12-panel` | 12 pentagons in four tones of chestnut | The 12-panel ball of the 1950s |
 | `ball:soccer-1960-32-panel-leather` | 12 pentagons and 20 hexagons in leather | The 32-panel ball of the 1960s |
 
-The four older balls are drawn at the circumference the Laws have given since 1872 (27 to 28 inches); the 1960s ball is the size of today's (see [soccer-balls.md](soccer-balls.md)).
+The four older balls use the 27 to 28 inch circumference in the [1903/04 Laws](https://downloads.theifab.com/downloads/laws-of-the-game-1903-04?l=en#page=4) as their reference size. The 1960s ball uses [today's size](soccer-balls.md).
 
 ## Soccer balls in the style of an era (12)
 
@@ -80,7 +80,7 @@ The figure-8 seam is the same curve as `ball:baseball`'s (`x=(1-b)cos t + b cos 
 | `ball:baseball-vintage-leather` | The figure-8 ball in aged, scuffed leather with faded red thread |
 | `ball:softball-11-optic` | The 11 in softball in optic yellow with red stitching: 27.9 cm round, 166.5 to 173.6 g (80 stitches drawn; the rule asks for at least 80 on a flat-seam ball) |
 
-The red and blue and the black and red stitchings are a record of what the two major leagues' laces looked like to a player of the 1930s, not a rule; the size of the lemon-peel ball is today's, because no rule fixed the ball then.
+The two-colour seams use the early American League's red and blue and the early National League's black and red, documented in [Notre Dame's baseball catalogue](https://rarebooks.library.nd.edu/exhibits/baseball/intro.html). The lemon-peel drawing uses today's baseball size for comparison with the other baseballs. The [1857 rules](https://baseballhall.org/rules-of-base-ball) give a period reference.
 
 ## Volleyballs in national colours (11)
 

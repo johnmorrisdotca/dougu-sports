@@ -18,11 +18,10 @@
 | Id | `ball:plastic-baseball-slotted` |
 | Names | "Plastic baseball, slotted" (English); the Japanese name is in `emblemInfo` |
 | Size | the size of a regulation baseball: 73.8 mm across (Official Baseball Rules, Rule 3.01, the middle of the circumference range) |
-| Holes | eight oblong slots, each 19 mm long (0.75 inch), on one half only, in a ring round the pole of that half, each running along the line to the pole |
-| Shell | hollow plastic, a wall of no more than 3.2 mm (1/8 inch); the drawing uses 5 percent of the radius |
-| Mass | not stated: no source read gives one, so the package gives none |
+| Holes | eight oblong slots on one half, in a ring round its pole. The drawing uses 19 mm slots, each pointing towards the pole. |
+| Shell | hollow plastic. The drawing uses a wall 5 percent of the radius. |
 
-The figures are from the English Wikipedia article on the ball, read on 2026-10-21 (the article is titled with the maker's registered trademark, which this package does not use). It does not give the width of a slot, so a slot is drawn a third as wide as it is long, with half circles at its ends, and a ring of eight slots sits at 36 degrees from the pole. The article says the ball is about the size of a regulation baseball; a pickleball guide's chart of the same ball says 2.86 to 2.94 inches across, the range the baseball rule gives.
+The [inventor's family history](https://wiffle.com/history) identifies eight oblong slots on one hemisphere. The original [United States patent 2,776,139](https://patents.google.com/patent/US2776139A/en) describes a hollow shell about the size of a baseball and illustrates a different arrangement of openings. In this drawing, the ring sits at 36 degrees from the pole. Each slot is a third as wide as it is long, with round ends. These are drawing dimensions.
 
 ## Seen from every side
 
@@ -51,7 +50,7 @@ The other common hollow plastic practice baseball has slots on **both** halves, 
 | `ball:plastic-baseball-practice-white` | Practice ball, white | white |
 | `ball:plastic-baseball-practice-orange` | Practice ball, orange | orange |
 
-Each half has one ring of six large oval slots, each running toward the pole of that half; the two rings are turned half a step apart so that no slot lines up with another across the seam. A slot is about 22 mm long and 14 mm wide on a ball 73.8 mm across, a round-ended oval and not a slit: the one-sided ball above has the 19 mm slots the article gives, and the common all-over ball is drawn with larger, rounder ones as the photographs show. The count of slots and their layout are drawn from product photographs that were looked at and never copied, and no maker's name or mark is on the ball.
+The drawing places a ring of six large oval slots on each half, with each slot pointing toward its pole. The rings are staggered by half a slot spacing. The slots are drawn about 22 mm long and 14 mm wide on a ball 73.8 mm across.
 
 <p align="center">
 <picture>

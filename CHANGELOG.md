@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Cite primary sources for 3x3 basketball and vintage ball specifications, and distinguish the practice baseballs' illustrative slot dimensions from published measurements.
+
 ## [1.1.0] - 2026-12-06
 
 A minor version: it adds five emblems and changes no drawing that 1.0.0 gave.

@@ -1,6 +1,5 @@
-// The slotted plastic practice baseball: a hollow white plastic ball the size of a baseball, with eight oblong slots on one half and the other half solid. The figures are from the English Wikipedia
-// article on the ball (accessed 2026-10-21): hollow resilient plastic, a wall no more than 1/8 inch (3.2 mm) thick, eight oblong holes of 0.75 inch (19 mm), on one half only, about the size of a regulation
-// baseball. The holes are real, as a pickleball's are (ball.holes.ts): the near ones are cut out of the shell and show the inside of the ball, and where a near slot and a far one line up the page shows through.
+// A hollow white plastic practice baseball with eight oblong slots in one half, as described in the inventor's family history. The drawing uses regulation baseball diameter and an illustrative slot size.
+// The holes are real, as a pickleball's are (ball.holes.ts): the near ones are cut out of the shell and show the inside of the ball, and where a near slot and a far one line up the page shows through.
 // No maker's name is in this package: it is a generic ball.
 import { defineBall } from "./ball.engine.ts";
 import type { V3 } from "./ball.math.ts";
@@ -12,10 +11,10 @@ import type { BallSpec } from "./ball.engine.ts";
 
 /** The axis of the perforated half: its pole, the middle of the solid-free half's ring of slots. */
 const POLE: V3 = [0, 0, 1];
-/** Eight slots in a ring round the pole at 36 degrees from it (the ring is about half way out in a picture of the ball seen from its pole), each running along the line to the pole. */
+/** Eight slots in a ring 36 degrees from the pole in the drawing, each running along the line to the pole. */
 const COLATITUDE = (36 * Math.PI) / 180;
 const SLOTS = 8;
-/** A slot is 19 mm long on a ball 73.8 mm across (a radius of 36.9 mm): 0.515 radians, half of it 0.2575. Its width is not given; a third of its length is how it is drawn. */
+/** Draw each slot 19 mm long and a third as wide on a ball 73.8 mm across. */
 const HALF_LONG = 19 / 73.8;
 const HALF_WIDTH = HALF_LONG / 3;
 
@@ -37,7 +36,7 @@ export const BALL_PLASTIC_BASEBALL_SLOTTED = /* @__PURE__ */ defineBall({
   id: "ball:plastic-baseball-slotted",
   en: "Plastic baseball, slotted",
   ja: "野球の穴あき練習球",
-  size: { extentMm: 73.8, diameterMm: 73.8, rule: "English Wikipedia, the article on the perforated plastic practice ball (accessed 2026-10-21): hollow plastic, wall at most 3.2 mm, eight oblong holes of 19 mm on one half only; size taken from Official Baseball Rules, Rule 3.01 The Ball", note: "The article says only that the ball is about the size of a regulation baseball, so the diameter is a baseball's (the middle of the circumference range). No mass is stated by a source read; none is given. The slots' width is not given and is drawn at a third of their length." },
+  size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The eight oblong slots in one half are documented by the inventor's family. The slot dimensions and shell thickness are illustrative." },
   spec: {
     view: { yaw: -22, pitch: 22, roll: 0 },
     base: "#f4f4f0",
@@ -48,9 +47,8 @@ export const BALL_PLASTIC_BASEBALL_SLOTTED = /* @__PURE__ */ defineBall({
 });
 
 /**
- * The common hollow plastic practice baseball with slots all over it (the other, the one-sided ball above, is the first): one ring of five large oval slots on each half, running toward the pole, the two rings
- * turned half a step apart so that no slot faces another across the seam, and often two-tone, the halves split along the seam. A slot is about 22 mm long and 14 mm wide on a ball of the size of a baseball, an oval
- * and not a slit (larger than the 19 mm of the one-sided ball, as the photographs show); the other figures are the same facts as above, and the number and the layout of the slots are drawn from photographs looked at and never copied. No maker's name is in this package.
+ * The drawing has one ring of six large oval slots per hemisphere, running toward the pole. The rings are staggered by half a slot spacing, and the two-tone variant splits colour along the equator.
+ * Each slot is drawn about 22 mm long by 14 mm wide on the reference baseball diameter.
  */
 const PRACTICE_HALF_LONG = 0.3;
 const PRACTICE_HALF_WIDTH = 0.19;
@@ -74,7 +72,7 @@ function practice(id: string, en: string, ja: string, colours: { first: string; 
     id,
     en,
     ja,
-    size: { extentMm: 73.8, diameterMm: 73.8, rule: "English Wikipedia, the article on the perforated plastic practice ball (accessed 2026-10-21): hollow plastic, wall at most 3.2 mm; size taken from Official Baseball Rules, Rule 3.01 (the middle of the circumference range). The count and layout of the slots are drawn from photographs looked at, not copied.", note: "The size of a slot on this ball is not given by the article (19 mm is the one-sided ball's): it is drawn about 22 by 14 mm, an oval, to match the photographs. The mass is not stated. " },
+    size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The slot count, layout and dimensions describe the drawing." },
     spec: {
       view: { yaw: -22, pitch: 26, roll: 0 },
       base: colours.second ?? colours.first,

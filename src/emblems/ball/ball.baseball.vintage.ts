@@ -10,7 +10,7 @@ import { BALL_BASEBALL } from "./ball.baseball.ts";
 const SIZE = BALL_BASEBALL.size!;
 
 /**
- * The 1850s and 1860s: a cover of four pieces sewn along four seams that run from one point to the opposite one, like the peel of a lemon, in aged leather with a dark thread. No rule fixed the ball then, so it is drawn at the size of today's.
+ * The 1850s and 1860s: four seams run from one point to the opposite one, like the peel of a lemon, in aged leather with a dark thread. The drawing uses today's ball size.
  * @example
  * ```ts
  * import { BALL_BASEBALL_LEMON_PEEL } from "@johnmorrisdotca/dougu-sports";
@@ -21,7 +21,7 @@ export const BALL_BASEBALL_LEMON_PEEL = /* @__PURE__ */ defineBall({
   id: "ball:baseball-lemon-peel",
   en: "Baseball, lemon-peel",
   ja: "レモンピール型野球ボール",
-  size: { ...SIZE, rule: "Official Baseball Rules, Rule 3.01 The Ball (today's size; no rule fixed the ball in the 1850s and 1860s)", note: "Drawn at the size of today's ball. Diameter worked out from the middle of the circumference range." },
+  size: { ...SIZE, rule: "Official Baseball Rules, Rule 3.01 The Ball (today's size)", note: "Drawn at the size of today's ball. Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 18, pitch: 30, roll: -10 },
     base: "#e1cfa6",
@@ -43,7 +43,7 @@ const WHITE = "#f4f0e6";
 const common = { size: SIZE, base: WHITE, b: 0.4, view: { yaw: 18, pitch: 28, roll: -10 }, mat: { gloss: 0.3, shade: "#4a3a2a", grain: { f: 1.4, a: 0.12 } }, groove: "#8a7a62" } as const;
 
 /**
- * The figure-8 seam stitched with alternate red and blue stitches (the American League's laces, in the recollection of a 1930s player).
+ * The figure-8 seam stitched with alternate red and blue stitches, using the colours of early American League balls.
  * @example
  * ```ts
  * import { BALL_BASEBALL_RED_BLUE } from "@johnmorrisdotca/dougu-sports";
@@ -53,7 +53,7 @@ const common = { size: SIZE, base: WHITE, b: 0.4, view: { yaw: 18, pitch: 28, ro
 export const BALL_BASEBALL_RED_BLUE = /* @__PURE__ */ seamedBall({ ...common, id: "ball:baseball-red-blue", en: "Baseball, red and blue", ja: "赤青の縫い糸の野球ボール", stitch: { ...STITCH, colour: "#c4262e", colour2: "#2257a8" } });
 
 /**
- * The figure-8 seam stitched with alternate black and red stitches (the National League's laces, in the same recollection).
+ * The figure-8 seam stitched with alternate black and red stitches, using the colours of early National League balls.
  * @example
  * ```ts
  * import { BALL_BASEBALL_BLACK_RED } from "@johnmorrisdotca/dougu-sports";

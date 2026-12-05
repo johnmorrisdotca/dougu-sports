@@ -61,11 +61,11 @@ test("every new ball turns, draws as a well-formed document in both styles and d
   }
 });
 
-test("the soccer balls have the sizes of their rules: the vintage ones the 27 to 28 inches of the 1872 Laws, the others an 11-a-side ball's 68 to 70 cm", () => {
+test("the soccer balls have the sizes of their rules: the vintage ones the 27 to 28 inches of the 1903/04 Laws, the others an 11-a-side ball's 68 to 70 cm", () => {
   for (const id of VINTAGE.slice(0, 4)) {
     const size = D.emblemInfo(id).size!;
     assert.ok(size.circumferenceMm! >= 685.8 && size.circumferenceMm! <= 711.2, id);
-    assert.match(size.rule, /1872/, id);
+    assert.match(size.rule, /1903\/04/, id);
     assert.equal(size.massG, undefined, `${id} gives no mass, because the early figures were not confirmed`);
   }
   for (const id of [VINTAGE[4], ...ERA, ...STORE]) assert.deepEqual(D.emblemInfo(id as D.BallId).size, D.emblemInfo("ball:soccer").size, id);

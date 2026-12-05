@@ -10,13 +10,13 @@ import { truncatedIcosahedron } from "./ball.polyhedra.ts";
 import { dodecahedron, gorePoint, gores } from "./ball.tilings.ts";
 import { SOCCER_SIZE } from "./ball.soccer.size.ts";
 
-/** The ball the Laws describe from 1872: a sphere 27 to 28 inches (68.6 to 71.1 cm) round. The Laws' mass for the early years is left out, because the secondary sources read disagree on the figure and the year. */
+/** The four older drawings use the 27 to 28 inch circumference recorded in the 1903/04 Laws. */
 const OLD_SIZE = {
   extentMm: 698.5 / Math.PI,
   diameterMm: 698.5 / Math.PI,
   circumferenceMm: 698.5,
-  rule: "Laws of the Game of the Football Association, revised 1872: the ball is a sphere 27 to 28 inches round",
-  note: "Before 1872 there was no rule. Diameter worked out from the middle of the circumference range. No mass is given, because the early figures could not be confirmed in a primary text.",
+  rule: "IFAB Laws of the Game 1903/04, Law 1: circumference 27 to 28 inches",
+  note: "The four drawings share this historical size as a reference. Diameter worked out from the middle of the circumference range.",
 };
 
 const LEATHER = { gloss: 0.22, shade: "#2b1608", grain: { f: 2.1, a: 0.34 } } as const;
