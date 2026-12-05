@@ -21,7 +21,7 @@
 | Holes | eight oblong slots on one half, in a ring round its pole. The drawing uses 19 mm slots, each pointing towards the pole. |
 | Shell | hollow plastic. The drawing uses a wall 5 percent of the radius. |
 
-The [inventor's family history](https://wiffle.com/history) identifies eight oblong slots on one hemisphere. The original [United States patent 2,776,139](https://patents.google.com/patent/US2776139A/en) describes a hollow shell about the size of a baseball and illustrates a different arrangement of openings. In this drawing, the ring sits at 36 degrees from the pole. Each slot is a third as wide as it is long, with round ends. These are drawing dimensions.
+The original [United States patent 2,776,139](https://patents.google.com/patent/US2776139A/en) describes a hollow shell about the size of a baseball with apertures of two sizes and illustrates an arrangement of openings that differs from this drawing. No primary source confirms eight oblong slots on one half. In this drawing, the ring sits at 36 degrees from the pole. Each slot is a third as wide as it is long, with round ends. These are drawing dimensions.
 
 ## Seen from every side
 

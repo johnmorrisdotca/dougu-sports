@@ -1,4 +1,4 @@
-// A hollow white plastic practice baseball with eight oblong slots in one half, as described in the inventor's family history. The drawing uses regulation baseball diameter and an illustrative slot size.
+// A hollow white plastic practice baseball with eight oblong slots in one half. The drawing uses regulation baseball diameter and an illustrative slot size.
 // The holes are real, as a pickleball's are (ball.holes.ts): the near ones are cut out of the shell and show the inside of the ball, and where a near slot and a far one line up the page shows through.
 // No maker's name is in this package: it is a generic ball.
 import { defineBall } from "./ball.engine.ts";
@@ -36,7 +36,7 @@ export const BALL_PLASTIC_BASEBALL_SLOTTED = /* @__PURE__ */ defineBall({
   id: "ball:plastic-baseball-slotted",
   en: "Plastic baseball, slotted",
   ja: "野球の穴あき練習球",
-  size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The eight oblong slots in one half are documented by the inventor's family. The slot dimensions and shell thickness are illustrative." },
+  size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The eight oblong slots in one half, their dimensions and the shell thickness are drawing choices." },
   spec: {
     view: { yaw: -22, pitch: 22, roll: 0 },
     base: "#f4f4f0",

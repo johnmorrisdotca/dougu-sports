@@ -73,7 +73,7 @@ console.log(ballFrame("ball:soccer-14-panel-double-border", { yaw: 360 }) === ba
 | `ball:baseball-vintage-leather` | 擦れた古い革に、色あせた赤い糸の 8 の字のボール |
 | `ball:softball-11-optic` | 11 インチの蛍光イエローのソフトボール。赤い縫い目、円周 27.9 cm、重さ 166.5〜173.6 g（縫い目は 80 針。規則はフラットシームで 80 針以上） |
 
-[ノートルダム大学の野球ボール目録](https://rarebooks.library.nd.edu/exhibits/baseball/intro.html)によると、初期のアメリカンリーグでは赤と青、ナショナルリーグでは黒と赤の糸を使っていました。レモンピール型は、ほかの野球ボールと比較できるように現行規格の大きさで描いています。当時の寸法は[1857年の規則資料](https://baseballhall.org/rules-of-base-ball)で確認できます。
+[インディアナポリス子ども博物館](https://www.childrensmuseum.org/stories/why-baseball-red-stitching)によると、1900年代初めのアメリカンリーグでは青と赤、ナショナルリーグでは黒と赤の糸を使っていました。レモンピール型は、ほかの野球ボールと比較できるように現行規格の大きさで描いています。1857年の球の大きさ、重さ、材料の提案は[米国議会図書館](https://www.loc.gov/lcm/pdf/LCM_2018_0708.pdf#page=15)に掲載されています。
 
 ## 国の色のバレーボール（11 種類）
 

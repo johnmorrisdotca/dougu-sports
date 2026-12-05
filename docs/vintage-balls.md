@@ -80,7 +80,7 @@ The figure-8 seam is the same curve as `ball:baseball`'s (`x=(1-b)cos t + b cos 
 | `ball:baseball-vintage-leather` | The figure-8 ball in aged, scuffed leather with faded red thread |
 | `ball:softball-11-optic` | The 11 in softball in optic yellow with red stitching: 27.9 cm round, 166.5 to 173.6 g (80 stitches drawn; the rule asks for at least 80 on a flat-seam ball) |
 
-The two-colour seams use the early American League's red and blue and the early National League's black and red, documented in [Notre Dame's baseball catalogue](https://rarebooks.library.nd.edu/exhibits/baseball/intro.html). The lemon-peel drawing uses today's baseball size for comparison with the other baseballs. The [1857 rules](https://baseballhall.org/rules-of-base-ball) give a period reference.
+The two-colour seams use the early American League's red and blue and the early National League's black and red, as the [Children's Museum of Indianapolis](https://www.childrensmuseum.org/stories/why-baseball-red-stitching) describes them. The lemon-peel drawing uses today's baseball size for comparison with the other baseballs. The [Library of Congress](https://www.loc.gov/lcm/pdf/LCM_2018_0708.pdf#page=15) reproduces the 1857 proposal for the ball's size, weight and materials.
 
 ## Volleyballs in national colours (11)
 

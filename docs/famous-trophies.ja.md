@@ -28,9 +28,9 @@ console.log(facts.name, facts.sport, facts.first); // Stanley Cup hockey 1893
 
 ## 優勝トロフィー
 
-2002年型のアフリカネイションズカップは `trophy:africa-cup-of-nations`、2023年型のNWSL優勝トロフィーは `trophy:nwsl-championship-trophy` です。1976–77シーズンまでNBAの優勝チームに贈られたウォルター・A・ブラウン・トロフィーは `trophy:walter-a-brown-trophy` です。3点とも回転でき、台座に文字を刻めます。
+2002年型のアフリカネイションズカップは `trophy:africa-cup-of-nations` です。1976–77シーズンまでNBAの優勝チームに贈られたウォルター・A・ブラウン・トロフィーは `trophy:walter-a-brown-trophy` です。2点とも回転でき、台座に文字を刻めます。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/championship-trophies-dark.webp">
-<img alt="アフリカネイションズカップ、NWSL優勝トロフィー、ウォルター・A・ブラウン・トロフィーを、それぞれ2方向から見た図。" src="images/championship-trophies-light.webp">
+<img alt="アフリカネイションズカップとウォルター・A・ブラウン・トロフィーを、それぞれ2方向から見た図。" src="images/championship-trophies-light.webp">
 </picture>

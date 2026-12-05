@@ -81,7 +81,6 @@ import { TROPHY_WOODLAWN_VASE } from "./trophy/woodlawn-vase.ts";
 import { TROPHY_DFB_POKAL } from "./trophy/dfb-pokal.ts";
 import { TROPHY_RYDER_CUP } from "./trophy/ryder-cup.ts";
 import { TROPHY_AFRICA_CUP_OF_NATIONS } from "./trophy/africa-cup-of-nations.ts";
-import { TROPHY_NWSL_CHAMPIONSHIP_TROPHY } from "./trophy/nwsl-championship-trophy.ts";
 import { TROPHY_WALTER_A_BROWN_TROPHY } from "./trophy/walter-a-brown-trophy.ts";
 import { TROPHY_CHAMPIONS_LEAGUE_TROPHY } from "./trophy/champions-league-trophy.ts";
 import { TROPHY_JACKIE_ROBINSON_AWARD } from "./trophy/jackie-robinson-award.ts";
@@ -203,7 +202,6 @@ const OWN: Readonly<Record<Exclude<EmblemId, `ball:${string}` | `puck:${string}`
   "trophy:webb-ellis-cup": TROPHY_WEBB_ELLIS_CUP,
   "trophy:ryder-cup": TROPHY_RYDER_CUP,
   "trophy:africa-cup-of-nations": TROPHY_AFRICA_CUP_OF_NATIONS,
-  "trophy:nwsl-championship-trophy": TROPHY_NWSL_CHAMPIONSHIP_TROPHY,
   "trophy:walter-a-brown-trophy": TROPHY_WALTER_A_BROWN_TROPHY,
   "trophy:champions-league-trophy": TROPHY_CHAMPIONS_LEAGUE_TROPHY,
   "trophy:calder-cup": TROPHY_CALDER_CUP,

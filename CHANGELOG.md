@@ -6,7 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-- Add three turnable championship trophies: the 2002 Africa Cup of Nations trophy, the 2023 NWSL Championship trophy and the original Walter A. Brown Trophy.
+- Add two turnable championship trophies: the 2002 Africa Cup of Nations trophy and the original Walter A. Brown Trophy.
 - Cite primary sources for 3x3 basketball and vintage ball specifications, and distinguish the practice baseballs' illustrative slot dimensions from published measurements.
 
 ## [1.1.0] - 2026-12-06

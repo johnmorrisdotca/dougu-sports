@@ -89,7 +89,7 @@ The [NBA's 2022 release](https://pr.nba.com/nba-introduces-new-lineup-of-postsea
 | --- | --- | --- | --- |
 | `wnba_championship` | WNBA Championship Trophy | `trophy:wnba-championship-trophy` (the 2023 design: a sphere on three leaning rods over a triangular plinth, drawn in 3D parts) | yes, carried and tilted; John sent a description from his photographs (2026-10-30) |
 | `pwhl_walter_cup` | Walter Cup | `trophy:walter-cup` (approximate) | yes, at a distance |
-| `nwsl_championship` | NWSL Championship trophy | `trophy:nwsl-championship-trophy` for the design introduced in 2023 | The [2026 lift and 2025 ceremony photographs](likeness-sources.md) show the current design. The [2022 ceremony photograph](https://commons.wikimedia.org/wiki/File:2022_NWSL_Championship_77_-_trophy.jpg) is CC BY-SA 4.0 and shows the earlier design. |
+| `nwsl_championship` | NWSL Championship trophy | gap (plain cup) | The [league confirms the redesign for 2023](https://www.nwslsoccer.com/news/nwsl-tiffany-co-expand-collaboration-with-refreshed-trophies-for-2024). The [2022 ceremony photograph](https://commons.wikimedia.org/wiki/File:2022_NWSL_Championship_77_-_trophy.jpg) is CC BY-SA 4.0 and shows the earlier design. The later design still needs a clear front and side view of the whole trophy. |
 
 ## The leagues added since the audit (the big-game cards, 2026-10-30)
 

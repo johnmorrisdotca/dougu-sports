@@ -30,11 +30,11 @@ console.log(facts.name, facts.sport, facts.first); // Stanley Cup hockey 1893
 
 ## Championship trophy designs
 
-The 2002 Africa Cup of Nations trophy is `trophy:africa-cup-of-nations`. The 2023 NWSL Championship trophy is `trophy:nwsl-championship-trophy`. For the original NBA Finals trophy through 1976–77, use `trophy:walter-a-brown-trophy`. All three turn and take an engraving on the base.
+The 2002 Africa Cup of Nations trophy is `trophy:africa-cup-of-nations`. For the original NBA Finals trophy through 1976–77, use `trophy:walter-a-brown-trophy`. Both turn and take an engraving on the base.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/championship-trophies-dark.webp">
-<img alt="Two views each of the golden Africa Cup of Nations trophy, the silver and gold NWSL Championship Trophy and the broad silver Walter A. Brown Trophy." src="images/championship-trophies-light.webp">
+<img alt="Two views each of the golden Africa Cup of Nations trophy and the broad silver Walter A. Brown Trophy." src="images/championship-trophies-light.webp">
 </picture>
 
 ## What is drawn
