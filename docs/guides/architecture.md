@@ -36,7 +36,7 @@ console.log(emblemInfo("trophy:hockey-cup").kind, emblemInfo("medal:gold").kind)
 ## Five rules
 
 1. **Pure and deterministic.** The same arguments give the same string: no clock, no random number, no network, no font and no image. That is what lets a server draw an emblem, a test compare it and a page cache it.
-2. **Names cost nothing, drawings cost what they hold.** The ids are in a file of their own; a drawing is in a module of its own (`trophy/hockey-cup`); the registry is the only file that imports them all. A page that names one emblem pays for one emblem and the small renderer it needs (a cup 7.1 kB gzipped, a medal or a crest 4.6 kB, a ball 7.6 kB), held by `test/size.test.ts`, which bundles one item with esbuild.
+2. **Names cost nothing, drawings cost what they hold.** The ids are in a file of their own; a drawing is in a module of its own (`trophy/hockey-cup`); the registry is the only file that imports them all. A page that names one emblem pays for one emblem and the small renderer it needs (a cup 7.5 KiB gzipped, a medal or a crest 5.8 KiB, a ball 7.6 KiB), held by `test/size.test.ts`, which bundles one item with esbuild.
 3. **Everything from outside is made safe.** A tint is `#rgb`, `#rrggbb` or `rgb()`, and anything else is ignored. Titles and engraved text are escaped. A flag or logo you pass to a podium is drawn as an image, so it cannot run anything. An id from outside goes through `parseEmblem` or `isEmblemId`, which say no.
 4. **One document for one picture.** A drawing is one SVG with ids of its own for its gradients and clips, so that several can share a page; `emblemSprite` and `podium` take a document apart (`emblem.compose.ts`) and put the pieces together again inside another.
 5. **Likeness is cited.** A trophy drawn to look like a real one is measured on a photograph and says so in [likeness](../likeness.md); the sources and the licences of what a drawing was made from are in [likeness sources](../likeness-sources.md). A made-up maker mark or team logo (`/brands`) is original and marked as such.
@@ -61,7 +61,7 @@ A still emblem is drawn once. A turning one is redrawn when its angle changes, a
 | Check | What it holds |
 | --- | --- |
 | `pnpm check` | lint, types, the unit tests (every id draws, every size limit, hostile input, the trophy audit), the build and the packed package |
-| `pnpm test:readme` | every example in the README, the docs and the guides, run against the built package |
+| `pnpm test:readme` | runnable JavaScript examples in the README and the top-level docs, checked against the built package |
 | `pnpm test:usage` | every way of using the package that the guides show, built or run as npm packs it |
 | `pnpm test:demo` | the demo in a real browser at a phone's width and a desk's |
 | `pnpm docs:check` | every export has a doc comment and a running example; every guide has its front matter and its links lead somewhere |

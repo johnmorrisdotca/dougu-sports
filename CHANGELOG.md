@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Correct the catalogue counts, sport list, entry point examples and artwork credits.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds emblems and options and redraws emblems (always listed here and in `revisions.json`), and a major removes an id or an export or breaks the API. An emblem id is never removed. To keep an emblem looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN.

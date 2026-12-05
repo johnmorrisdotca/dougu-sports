@@ -22,7 +22,7 @@ The other options are `size`, `tint` (the main colour: the metal of a trophy, a 
 
 ## The trophies
 
-A trophy is a body of revolution (kind `lathe`): a profile, which says the radius at each height, with what stands on it. One model draws the still emblem and the turned one. The profile is cut into pieces at its corners and its steps, and each piece is shaded across its own width, so a stack of bands widening one below another reads as a stack. The things that stand on the profile are:
+Many trophies use a body of revolution (kind `lathe`): a profile, which says the radius at each height, with what stands on it. One model draws the still emblem and the turned one. The profile is cut into pieces at its corners and its steps, and each piece is shaded across its own width, so a stack of bands widening one below another reads as a stack. The things that stand on the profile are:
 
 | Part | What it is | Used by |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Ten of them stand for the cup of a league or a sport, in a generic form that a r
 | `trophy:cricket-urn` | A small terracotta urn with square handles, on a wooden base |
 | `trophy:rugby-cup` | A gilded two-handled cup with a lid and a tall finial |
 
-The rest are the plain `trophy:lidded-cup`, `trophy:bowl`, `trophy:salver`, `trophy:globe` and `trophy:soccer-ball`, the plain two-handled cup `trophy:cup`, and the flat `trophy:plaque`, `trophy:belt`, `trophy:laurel` and `trophy:rosette`. The two Japanese ones, `trophy:sumo-cup` and `trophy:championship-banner`, are in [japanese-sports.md](japanese-sports.md).
+The other generic trophies include the plain `trophy:lidded-cup`, `trophy:bowl`, `trophy:salver`, `trophy:globe` and `trophy:soccer-ball`, the plain two-handled cup `trophy:cup`, and the flat `trophy:plaque`, `trophy:belt`, `trophy:laurel` and `trophy:rosette`. The two Japanese ones, `trophy:sumo-cup` and `trophy:championship-banner`, are in [japanese-sports.md](japanese-sports.md).
 
 ## Medals, crests and pictograms
 
@@ -65,15 +65,15 @@ console.log(shield.includes(">JPN<"), gold.includes("<title>Gold medal</title>")
 ```
 
 - **Pictograms** (`sport:*`) are one for each of the forty-two sports, all drawn here, each as the equipment (a stone, a shuttlecock, a racket, a net, a stick, an oval ball, and for the Japanese sports a war fan, a helmet, a suit, a bow, a fist, and for the combat sports a glove, a cage, two wrestlers and a ring). They are drawn in the page's ink, and the metal style gives them a grey sheet when they are tinted.
-- **Awards** (`award:*`) are a medal on a ribbon, a badge, a crown, a star and a shield, drawn here and painted with the metal gradient, a bevel and an edge of the metal's own darker tone in the metal style, in flat fills in `color` and as one outline in `line`.
+- **Awards** (`award:*`) are a medal on a ribbon, a badge, a crown, a star, a shield and a ribbon, drawn here and painted with the metal gradient, a bevel and an edge of the metal's own darker tone in the metal style, in flat fills in `color` and as one outline in `line`.
 
 ## Balls and gear
 
-`ball:*` (118 balls and implements), `puck:*` (8 printed pucks, [pucks.md](pucks.md)) and `gear:*` (71 pieces of equipment) come from their own engines, described in [src/emblems/README.md](../src/emblems/README.md): a ball is drawn in true 3D (a rotation, a projection, panels cut at the limb, shading and a grain that stays where it is while the ball turns), and carries the official size of the rulebook it is from, which `lineup` draws at (a puck beside a basketball looks right). Gear is a flat drawing in layers, all of it drawn here: in `metal` each part is edged in a darker tone of itself and shaded across and along, in `color` the fills are flat, and in `line` it is one outline in the page's ink. A piece of gear flips like a coin when it is turned. A prolate ball (a football, a rugby ball) is drawn to a point at its ends.
+`ball:*` (121 balls and implements), `puck:*` (8 printed pucks, [pucks.md](pucks.md)) and `gear:*` (71 pieces of equipment) come from their own engines, described in [src/emblems/README.md](../src/emblems/README.md): a ball is drawn in true 3D (a rotation, a projection, panels cut at the limb, shading and a grain that stays where it is while the ball turns), and carries a size and its reference, which `lineup` uses (a puck beside a basketball looks right). Gear is a flat drawing in layers, all of it drawn here: in `metal` each part is edged in a darker tone of itself and shaded across and along, in `color` the fills are flat, and in `line` it is one outline in the page's ink. A piece of gear flips like a coin when it is turned. A prolate ball (a football, a rugby ball) is drawn to a point at its ends.
 
-![The 118 balls and implements, in colour at three sizes and as line drawings, on a light page.](pieces/balls-light.webp)
+![A contact sheet of balls and implements, in colour at three sizes and as line drawings, on a light page.](pieces/balls-light.webp)
 
-![The 67 pieces of gear, in colour at three sizes and as line drawings, on a light page.](pieces/gear-light.webp)
+![A contact sheet of gear, in colour at three sizes and as line drawings, on a light page.](pieces/gear-light.webp)
 
 ```js
 import { emblemInfo, lineup } from "@johnmorrisdotca/dougu-sports/emblems";

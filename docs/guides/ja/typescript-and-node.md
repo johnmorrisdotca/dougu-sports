@@ -48,3 +48,12 @@ import { TROPHY_HOCKEY_CUP } from "@johnmorrisdotca/dougu-sports/trophy/hockey-c
 
 console.log(TROPHY_HOCKEY_CUP.id, TROPHY_HOCKEY_CUP.svg({ size: 24 }).includes('width="24"'));
 ```
+
+ボールや用具を1点だけ使うには、種類ごとのモジュールから、必要な定数をインポートします。
+
+```ts
+import { BALL_SOCCER } from "@johnmorrisdotca/dougu-sports/ball/ball.soccer";
+import { GEAR_HURLEY } from "@johnmorrisdotca/dougu-sports/gear/gear.sticks";
+
+console.log(BALL_SOCCER.id, GEAR_HURLEY.id);
+```

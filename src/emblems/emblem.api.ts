@@ -1,5 +1,5 @@
 // The emblem library's functions: draw one by id, turn one, read a string that may be an emblem's id. This file imports every drawing through the registry; a consumer that wants one drawing
-// and nothing else imports that drawing's own module (`dougu-sports/ball/soccer`) and calls its `svg`.
+// and nothing else imports that drawing's own module (`dougu-sports/ball/ball.soccer`) and calls its `svg`.
 import type { Emblem, EmblemLocale, EmblemOptions, EmblemStyle, EmblemTheme, FrameOptions } from "./emblem.core.ts";
 import { EMBLEM_STYLES } from "./emblem.core.ts";
 import { BALL_IDS, CREST_SHAPES, EMBLEM_ALIASES, EMBLEM_IDS, PUCK_IDS, type BallId, type PuckId, type CrestShape, type EmblemId, type MedalKind, type SportName } from "./emblem.ids.ts";
