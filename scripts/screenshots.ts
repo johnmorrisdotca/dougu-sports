@@ -84,16 +84,18 @@ try {
     const page = await context.newPage();
     await page.goto(`http://127.0.0.1:${port}/`);
     await page.waitForSelector("#stage svg");
-    await page.evaluate(async ({ source, cols, rows, gap, pad, width, picture, ink }) => {
+    await page.evaluate(async ({ name, source, cols, rows, gap, pad, width, picture, ink }) => {
       const dist = "/dist/index.js";
       const D = await import(dist);
       const box = document.createElement("div");
       box.id = "sheet";
       box.style.cssText = `position:relative;display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:${rows.map((h: number) => `${h}px`).join(" ")};gap:${gap}px;padding:${pad}px;width:${width}px;box-sizing:border-box;color:${ink.text};font:600 11px system-ui,sans-serif`;
       box.innerHTML = picture + new Function("D", "ink", `return (${source})(D, ink)`)(D, ink);
-      for (const cell of box.children) if (cell.tagName === "FIGURE") (cell as HTMLElement).style.cssText += ";position:relative;z-index:1";
+      const cells = box.querySelectorAll<HTMLElement>(":scope > figure");
+      if (cells.length !== cols * rows.length) throw new Error(`${name}: expected ${cols * rows.length} cells, got ${cells.length}`);
+      for (const cell of cells) cell.style.cssText += ";position:relative;z-index:1";
       document.body.replaceChildren(box);
-    }, { source: make.toString(), cols, rows, gap, pad, width, picture, ink: background.ink });
+    }, { name, source: make.toString(), cols, rows, gap, pad, width, picture, ink: background.ink });
     await webp(await page.locator("#sheet").screenshot({ type: "png" }), `${out}/${name}.webp`);
     await context.close();
   };
@@ -119,17 +121,18 @@ try {
     "ball:soccer-retro-pentagons", "ball:soccer-retro-leaves", "ball:soccer-retro-rosette", "ball:soccer-retro-star", "ball:soccer-retro-pinwheel", "ball:soccer-retro-kites", "ball:soccer-14-panel-double-border", "ball:soccer-8-panel-plain", "ball:soccer-6-panel-bands"]
     .map((id) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${D.renderEmblem(id, { size: 146 })}</figure>`).join("");
   // The famous trophies, each a likeness measured on a photograph (docs/likeness.md), with its name: the world's thirteen, the leagues' own and the NHL's main ones. Forty, four rows of ten.
-  const famous = (D: Dist, ink: Ink) => ([["fifa-world-cup", "FIFA World Cup"], ["stanley-cup", "Stanley Cup"], ["lombardi-trophy", "Lombardi Trophy"], ["larry-obrien-trophy", "Larry O'Brien"], ["grey-cup", "Grey Cup"], ["fa-cup", "FA Cup"], ["americas-cup", "America's Cup"], ["borg-warner-trophy", "Borg-Warner"], ["wimbledon-gentlemens-trophy", "Wimbledon"],
+  const famous = (D: Dist, ink: Ink) => ([["fifa-world-cup", "FIFA World Cup"], ["stanley-cup", "Stanley Cup"], ["lombardi-trophy", "Lombardi Trophy"], ["larry-obrien-trophy", "Larry O'Brien"], ["grey-cup", "Grey Cup"], ["fa-cup", "FA Cup"], ["americas-cup", "America's Cup"], ["ryder-cup", "Ryder Cup"], ["borg-warner-trophy", "Borg-Warner"], ["wimbledon-gentlemens-trophy", "Wimbledon"],
     ["venus-rosewater-dish", "Rosewater Dish"], ["ballon-dor", "Ballon d'Or"], ["champions-league-trophy", "Champions League"], ["webb-ellis-cup", "Webb Ellis Cup"], ["ashes-urn", "The Ashes urn"], ["cricket-world-cup", "Cricket World Cup"], ["woodlawn-vase", "Woodlawn Vase"], ["dfb-pokal", "DFB-Pokal"],
-    ["commissioners-trophy", "Commissioner's"], ["cy-young-award", "Cy Young"], ["gold-glove-award", "Gold Glove"], ["silver-slugger-award", "Silver Slugger"], ["mlb-mvp-award", "MLB MVP"], ["world-series-mvp-trophy", "World Series MVP"], ["wnba-championship-trophy", "WNBA"], ["lamar-hunt-trophy", "Lamar Hunt"], ["george-halas-trophy", "George Halas"],
-    ["hart-trophy", "Hart"], ["vezina-trophy", "Vezina"], ["norris-trophy", "Norris"], ["calder-trophy", "Calder"], ["conn-smythe-trophy", "Conn Smythe"], ["art-ross-trophy", "Art Ross"], ["presidents-trophy", "Presidents'"], ["prince-of-wales-trophy", "Prince of Wales"], ["campbell-bowl", "Campbell Bowl"], ["rocket-richard-trophy", "Rocket Richard"], ["walter-cup", "Walter Cup"], ["calder-cup", "Calder Cup"], ["kelly-cup", "Kelly Cup"], ["mls-cup", "MLS Cup"], ["cfp-trophy", "CFP Trophy"]] as const)
+    ["commissioners-trophy", "Commissioner's"], ["cy-young-award", "Cy Young"], ["gold-glove-award", "Gold Glove"], ["silver-slugger-award", "Silver Slugger"], ["mlb-mvp-award", "MLB MVP"], ["world-series-mvp-trophy", "World Series MVP"], ["wnba-championship-trophy", "WNBA"], ["lamar-hunt-trophy", "Lamar Hunt"],
+    ["hart-trophy", "Hart"], ["vezina-trophy", "Vezina"], ["norris-trophy", "Norris"], ["calder-trophy", "Calder"], ["conn-smythe-trophy", "Conn Smythe"], ["art-ross-trophy", "Art Ross"], ["presidents-trophy", "Presidents'"], ["prince-of-wales-trophy", "Prince of Wales"], ["campbell-bowl", "Campbell Bowl"], ["rocket-richard-trophy", "Rocket Richard"], ["walter-cup", "Walter Cup"], ["calder-cup", "Calder Cup"], ["kelly-cup", "Kelly Cup"], ["mls-cup", "MLS Cup"]] as const)
     .map(([id, name]) => `<figure style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center">${D.renderEmblem(`trophy:${id}`, { size: 128 })}<figcaption style="margin-top:-2px;color:${ink.muted}">${name}</figcaption></figure>`).join("");
-  // Gear: thirty-six of the pieces.
+  // Gear: forty of the pieces, including the four combat sports.
   const gear = (D: Dist) => ["gear:hockey-stick", "gear:hockey-skate", "gear:goalie-mask", "gear:field-hockey-stick", "gear:lacrosse-stick", "gear:hurley", "gear:cricket-bat", "gear:wicket", "gear:baseball-bat",
     "gear:baseball-glove", "gear:football-helmet", "gear:goalposts", "gear:basketball-hoop", "gear:volleyball-net", "gear:tennis-racket", "gear:badminton-racket", "gear:table-tennis-paddle", "gear:padel-racket",
     "gear:pickleball-paddle", "gear:curling-broom", "gear:figure-skate", "gear:speed-skate", "gear:swim-goggles", "gear:starting-blocks", "gear:relay-baton", "gear:javelin", "gear:hurdles",
-    "gear:kendo-men", "gear:shinai", "gear:gunbai", "gear:mawashi", "gear:judogi", "gear:obi", "gear:yumi", "gear:ya", "gear:karate-gi"]
-    .map((id) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${D.renderEmblem(id, { size: 146 })}</figure>`).join("");
+    "gear:kendo-men", "gear:shinai", "gear:gunbai", "gear:mawashi", "gear:judogi", "gear:obi", "gear:yumi", "gear:ya", "gear:karate-gi",
+    "gear:boxing-glove", "gear:mma-glove", "gear:wrestling-mat", "gear:wrestling-ring"]
+    .map((id) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${D.renderEmblem(id, { size: 132 })}</figure>`).join("");
   // Three columns by four rows on a phone: cups, a medal, balls, gear.
   const phoneCells = (D: Dist) => ["trophy:hockey-cup", "trophy:baseball", "trophy:soccer-globe", "trophy:tennis-cup", "medal:gold", "crest:shield", "ball:soccer", "ball:basketball", "ball:curling-stone", "gear:hockey-skate", "gear:baseball-glove", "gear:tennis-racket"].map((id) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${D.renderEmblem(id, { size: 120 })}</figure>`).join("");
   // Four rows of seven turns: a cup, a medal flipping, a ball rolling and a flat banner.
@@ -154,7 +157,7 @@ try {
     await sheet(`vintage-desk-${scheme}`, { width: 1400, cols: 9, rows: [150, 150], scheme, preset: "sunburst" }, vintage);
     await sheet(`hero-desk-${scheme}`, { width: 1400, cols: 9, rows: [152, 152, 132, 160], scheme, preset: "royal", intensity: 0.9 }, trophies);
     await sheet(`famous-desk-${scheme}`, { width: 1400, cols: 10, rows: [160, 160, 160, 160], scheme, preset: "royal", intensity: 0.9 }, famous);
-    await sheet(`gear-desk-${scheme}`, { width: 1400, cols: 9, rows: [150, 150, 150, 150], scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, gear);
+    await sheet(`gear-desk-${scheme}`, { width: 1400, cols: 10, rows: [150, 150, 150, 150], scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, gear);
     await sheet(`phone-${scheme}`, { width: 390, cols: 3, rows: [124, 124, 124, 124], gap: 4, phone: true, scheme, preset: "glow" }, phoneCells);
     await sheet(`judogi-${scheme}`, { width: 1000, cols: 4, rows: [260], gap: 10, pad: 20, scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, judogi);
     await sheet(`obi-steps-${scheme}`, { width: 780, cols: 3, rows: [260, 260], gap: 10, pad: 20, scheme, preset: scheme === "dark" ? "carbon" : "hardwood", intensity: scheme === "dark" ? 1 : 0.9 }, obiSteps);

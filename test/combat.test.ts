@@ -43,11 +43,20 @@ test("the combat sports carry no promotion's name or mark", () => {
   for (const real of [/octagon/i, /\bufc\b/i, /\bwwe\b/i, /\bwwf\b/i, /\baew\b/i, /bellator/i, /\bone championship\b/i, /\bpfl\b/i, /\bwba\b|\bwbc\b|\bibf\b|\bwbo\b/i, /\buww\b|\bfila\b/i]) assert.doesNotMatch(text, real);
 });
 
-test("the combat sports have equipment: a trophy, no ball, no gear yet, and a gold medal for the Games' two", () => {
+test("the combat sports have a piece of gear, a trophy and a medal where applicable", () => {
+  const gear = {
+    mma: "gear:mma-glove",
+    boxing: "gear:boxing-glove",
+    wrestling: "gear:wrestling-mat",
+    prowrestling: "gear:wrestling-ring",
+  } as const;
   for (const sport of COMBAT) {
     const e = D.sportEquipment(sport);
     assert.equal(e.ball, undefined, sport);
-    assert.deepEqual(e.gear, [], sport);
+    assert.deepEqual(e.gear, [gear[sport]], sport);
+    const info = D.emblemInfo(gear[sport]);
+    assert.equal(info.kind, "gear", sport);
+    assert.ok(info.description?.en && info.description?.ja, sport);
     assert.ok(D.TROPHY_IDS.includes(e.trophy), sport);
   }
   assert.equal(D.sportEquipment("boxing").medal, "medal:gold");

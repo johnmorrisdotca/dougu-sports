@@ -37,6 +37,7 @@ export class DouguEmblem extends Base {
   #stage: HTMLElement | undefined;
   #turner: TurnController | undefined;
   #watch: IntersectionObserver | undefined;
+  #visible = true;
   #resume = false;
   #queued = false;
 
@@ -50,11 +51,11 @@ export class DouguEmblem extends Base {
     this.#draw();
     if (typeof IntersectionObserver === "function") {
       this.#watch = new IntersectionObserver((seen) => {
-        const visible = seen[seen.length - 1]?.isIntersecting !== false;
-        if (!visible && this.#turner?.playing) {
+        this.#visible = seen[seen.length - 1]?.isIntersecting !== false;
+        if (!this.#visible && this.#turner?.playing) {
           this.#turner.pause();
           this.#resume = true;
-        } else if (visible && this.#resume) {
+        } else if (this.#visible && this.#resume) {
           this.#resume = false;
           this.#turner?.play();
         }
@@ -66,6 +67,7 @@ export class DouguEmblem extends Base {
   disconnectedCallback(): void {
     this.#watch?.disconnect();
     this.#watch = undefined;
+    this.#visible = true;
     this.#resume = false;
     this.#turner?.destroy();
     this.#turner = undefined;
@@ -132,25 +134,32 @@ export class DouguEmblem extends Base {
     if (!ref) {
       this.#turner?.destroy();
       this.#turner = undefined;
+      this.#resume = false;
       stage.innerHTML = "";
       return;
     }
     const options = this.#options();
+    const autoplay = flag(this.getAttribute("autoplay"));
     try {
-      if (flag(this.getAttribute("turnable")) || flag(this.getAttribute("autoplay"))) {
+      if (flag(this.getAttribute("turnable")) || autoplay) {
         const { yaw, pitch, roll, ...rest } = options;
         const angles = { ...(yaw === undefined ? {} : { yaw }), ...(pitch === undefined ? {} : { pitch }), ...(roll === undefined ? {} : { roll }) };
+        const wantsAutoPlay = autoplay && globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches !== true;
+        const start = wantsAutoPlay && this.#visible;
+        if (!autoplay) this.#resume = false;
+        else if (wantsAutoPlay && !this.#visible) this.#resume = true;
         if (this.#turner) {
           this.#turner.update(ref, rest);
           if (Object.keys(angles).length > 0) this.#turner.setAngles(angles);
-          if (flag(this.getAttribute("autoplay")) && !this.#turner.playing) this.#turner.play();
-          else if (!flag(this.getAttribute("autoplay")) && this.#turner.playing) this.#turner.pause();
-        } else this.#turner = bindTurn(stage, ref, { ...rest, ...angles, autoPlay: flag(this.getAttribute("autoplay")) });
+          if (start && !this.#turner.playing) this.#turner.play();
+          else if (!autoplay && this.#turner.playing) this.#turner.pause();
+        } else this.#turner = bindTurn(stage, ref, { ...rest, ...angles, autoPlay: start });
         this.dataset["state"] = "live";
         return;
       }
       this.#turner?.destroy();
       this.#turner = undefined;
+      this.#resume = false;
       const turned = options.yaw !== undefined || options.pitch !== undefined || options.roll !== undefined;
       stage.innerHTML = turned ? emblemFrame(ref, options) : renderEmblem(ref, options);
       this.dataset["state"] = "still";

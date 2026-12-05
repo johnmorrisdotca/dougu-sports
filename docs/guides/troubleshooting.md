@@ -14,7 +14,7 @@ description: Why nothing appears, and the errors people meet with CDNs, framewor
 
 ## It does not turn
 
-- Not every emblem turns: a flat icon (a sport's pictogram) has no other side. `turner` on the element is `undefined` for one that is drawn still.
+- Add `turnable` to enable dragging and the keyboard controls. A still element has an undefined `turner`.
 - `autoplay` does nothing for a reader who has asked their device for reduced motion. A drag still turns it.
 - It waits while it is scrolled out of sight, and while the tab is hidden.
 

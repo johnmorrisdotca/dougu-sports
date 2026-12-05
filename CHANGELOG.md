@@ -6,6 +6,9 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Add `trophy:ryder-cup` and four pieces of combat-sport gear: `gear:boxing-glove`, `gear:mma-glove`, `gear:wrestling-mat` and `gear:wrestling-ring`. The four sports now return their gear from `sportEquipment`.
+- Keep autoplay paused on `<dougu-emblem>` attribute changes when the element is out of view or the reader prefers reduced motion.
+
 - Add Japanese reference pages and bilingual gallery descriptions for awards, medals, crests and the championship pennant.
 
 - Correct the catalogue counts, sport list, entry point examples and artwork credits.

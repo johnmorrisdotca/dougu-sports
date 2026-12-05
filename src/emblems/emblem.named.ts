@@ -710,6 +710,16 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     first: "1947",
     reference: "Photographs of the plaques of 1989 and 1992, a close photograph of the bronze relief and one of the nameplate and emblem, supplied by John (looked at and measured only; not copied; a Getty photograph and a 1940s plaque looked at only, not used). No freely licensed photograph on Wikimedia Commons.",
   },
+  {
+    id: "trophy:ryder-cup",
+    name: "Ryder Cup",
+    sport: "golf",
+    competition: "Ryder Cup",
+    kind: "champion",
+    honours: "The winner of the international team golf competition first played by the United States and Great Britain in 1927.",
+    first: "1927",
+    reference: "File:Ryder Cup and Lombardi Trophy.jpg (JoeSchilp, Wikimedia Commons, CC BY-SA 4.0), with File:Ryder Cup - 2014 - Paul McGinley (15360203186).jpg (Scottish Government, CC BY 2.0)",
+  },
 ];
 
 /**

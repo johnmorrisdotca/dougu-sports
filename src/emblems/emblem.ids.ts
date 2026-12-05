@@ -126,6 +126,7 @@ export const TROPHY_IDS = [
   "trophy:foundation-player-award",
   "trophy:willie-oree-award",
   "trophy:messier-leadership-award",
+  "trophy:ryder-cup",
 ] as const;
 /**
  * The id of a trophy.
@@ -278,7 +279,8 @@ export const GEAR_IDS = [
   "gear:curling-broom", "gear:figure-skate", "gear:speed-skate", "gear:diving-board", "gear:swim-goggles", "gear:starting-blocks", "gear:relay-baton", "gear:javelin", "gear:hurdles",
   "gear:gunbai", "gear:mawashi", "gear:shinai", "gear:kendo-men", "gear:judogi", "gear:judogi-blue", "gear:judogi-folded", "gear:judogi-blue-folded", "gear:judogi-back", "gear:judogi-blue-back",
   "gear:obi", "gear:obi-white", "gear:obi-yellow", "gear:obi-orange", "gear:obi-green", "gear:obi-blue", "gear:obi-brown", "gear:obi-kohaku", "gear:obi-red", "gear:obi-women", "gear:obi-white-yellow", "gear:obi-yellow-orange", "gear:obi-orange-green", "gear:obi-green-blue", "gear:obi-blue-brown", "gear:obi-step-1", "gear:obi-step-2", "gear:obi-step-3", "gear:obi-step-4", "gear:obi-step-5", "gear:obi-step-6",
-  "gear:yumi", "gear:ya", "gear:karate-gi"
+  "gear:yumi", "gear:ya", "gear:karate-gi",
+  "gear:boxing-glove", "gear:mma-glove", "gear:wrestling-mat", "gear:wrestling-ring",
 ] as const;
 /**
  * The id of a piece of gear.

@@ -17,8 +17,8 @@ function balanced(svg: string): boolean {
 
 describe("the gear", () => {
   it("has seventy-one ids, each once, in the form gear:name", () => {
-    expect(GEARS.length).toBe(71);
-    expect(new Set(GEAR_IDS).size).toBe(71);
+    expect(GEARS.length).toBe(75);
+    expect(new Set(GEAR_IDS).size).toBe(75);
     for (const id of GEAR_IDS) expect(id).toMatch(/^gear:[a-z0-9]+(?:-[a-z0-9]+)*$/);
   });
 

@@ -6,7 +6,7 @@
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/famous-desk-dark.webp">
-<img alt="サッカーのワールドカップ優勝杯、スタンレー・カップ、ロンバルディ・トロフィーなど、名前付きのトロフィーが紫色の背景に並ぶ。" src="images/famous-desk-light.webp">
+<img alt="サッカーのワールドカップ優勝杯、スタンレー・カップ、ロンバルディ・トロフィー、ライダーカップなど、名前付きのトロフィーが紫色の背景に並ぶ。" src="images/famous-desk-light.webp">
 </picture>
 
 ## 描画と詳細の取得

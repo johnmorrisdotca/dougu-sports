@@ -2,6 +2,7 @@
 // the way the pointer goes, and the page that is put in an iframe fetches nothing but its own files.
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import type { DouguEmblem } from "../src/element.ts";
 
 const html = (page: Page) => page.locator("dougu-emblem").evaluate((el) => el.shadowRoot?.innerHTML ?? "");
 const angles = (page: Page) => page.locator("dougu-emblem").evaluate((el) => (el as unknown as { turner: { angles: { yaw: number; pitch: number } } }).turner.angles);
@@ -66,6 +67,18 @@ test("a drag turns it the way the pointer goes: right turns right, up lifts the 
   expect((await angles(page)).pitch).toBeLessThan(-10);
 });
 
+test("changing an autoplay emblem keeps it still under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/embed.html?emblem=ball:soccer&autoplay=1&size=160");
+  const emblem = page.locator("dougu-emblem");
+  const playing = () => emblem.evaluate((el) => (el as DouguEmblem).turner?.playing);
+  await expect(emblem.locator("svg")).toHaveAttribute("width", "160");
+  expect(await playing()).toBe(false);
+  await emblem.evaluate((el) => el.setAttribute("size", "120"));
+  await expect(emblem.locator("svg")).toHaveAttribute("width", "120");
+  expect(await playing()).toBe(false);
+});
+
 test.describe("turning by itself", () => {
   test.use({ reducedMotion: "no-preference" });
 
@@ -96,6 +109,8 @@ test.describe("turning by itself", () => {
       (el as HTMLElement).style.top = "3000px";
     });
     await page.waitForTimeout(300);
+    await page.locator("dougu-emblem").evaluate((el) => el.setAttribute("size", "120"));
+    await expect(page.locator("dougu-emblem svg")).toHaveAttribute("width", "120");
     const away = await html(page);
     await page.waitForTimeout(800);
     expect(await html(page)).toBe(away);

@@ -68,7 +68,7 @@ export function renderBall(name: string, options?: PieceOptions): string {
  * of a turntable. The grain stays out of a turning ball. Every ball is drawn in true 3D: the seams, panels and marks are on the sphere and turn with it.
  * @example
  * ```ts
- * import { ballFrame } from "@johnmorrisdotca/kyogijo-stadiums/balls";
+ * import { ballFrame } from "@johnmorrisdotca/dougu-sports/ball/ball.index";
  * const frames = [0, 60, 120, 180, 240, 300].map((yaw) => ballFrame("soccer", { yaw, size: 48 }));
  * console.log(frames.length, frames[0].startsWith("<svg"));
  * // 6 true

@@ -79,6 +79,7 @@ import { TROPHY_GOLD_GLOVE_AWARD } from "./trophy/gold-glove-award.ts";
 import { TROPHY_FIFA_WORLD_CUP } from "./trophy/fifa-world-cup.ts";
 import { TROPHY_WOODLAWN_VASE } from "./trophy/woodlawn-vase.ts";
 import { TROPHY_DFB_POKAL } from "./trophy/dfb-pokal.ts";
+import { TROPHY_RYDER_CUP } from "./trophy/ryder-cup.ts";
 import { TROPHY_CHAMPIONS_LEAGUE_TROPHY } from "./trophy/champions-league-trophy.ts";
 import { TROPHY_JACKIE_ROBINSON_AWARD } from "./trophy/jackie-robinson-award.ts";
 import { TROPHY_CALDER_CUP } from "./trophy/calder-cup.ts";
@@ -197,6 +198,7 @@ const OWN: Readonly<Record<Exclude<EmblemId, `ball:${string}` | `puck:${string}`
   "trophy:cricket-world-cup": TROPHY_CRICKET_WORLD_CUP,
   "trophy:fa-cup": TROPHY_FA_CUP,
   "trophy:webb-ellis-cup": TROPHY_WEBB_ELLIS_CUP,
+  "trophy:ryder-cup": TROPHY_RYDER_CUP,
   "trophy:champions-league-trophy": TROPHY_CHAMPIONS_LEAGUE_TROPHY,
   "trophy:calder-cup": TROPHY_CALDER_CUP,
   "trophy:jackie-robinson-award": TROPHY_JACKIE_ROBINSON_AWARD,

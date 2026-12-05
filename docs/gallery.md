@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md) · [日本語](gallery.ja.md) · English
 
-Every emblem in the package, by group: 349 of them. The pictures are on the demo's gallery page; this list is the text of it, made by `scripts/make-gallery.ts` from the built package (`pnpm gallery`).
+Every emblem in the package, by group: 354 of them. The pictures are on the demo's gallery page; this list is the text of it, made by `scripts/make-gallery.ts` from the built package (`pnpm gallery`).
 
 Ids are `<group>:<name>`. The constant and the import follow from the id, so they are not repeated in every row:
 
@@ -121,6 +121,7 @@ The folders the art lives in are in [layout.md](layout.md).
 | `trophy:foundation-player-award` | Foundation Player Award | lathe | ours | The NHL Foundation Player Award: a tall block of clear crystal, a little more than twice as tall as it is wide, with two long V-cut facets from the top corners down to a point near the bottom centre. |
 | `trophy:willie-oree-award` | Willie O'Ree Award | lathe | ours | The Willie O'Ree Community Hero Award: a gold fedora with a band and a small bow, on three twisting gold ribbons that rise and cross from a round stepped gold base with black plates. |
 | `trophy:messier-leadership-award` | Messier Leadership Award | lathe | ours | The Mark Messier NHL Leadership Award: a polished silver cut-out of a skater in a skating stance with his stick low to the right, more of the same cut-out stacked behind it and stepping back, on a black two-tier base with a silver nameplate and rows of small silver jerseys. |
+| `trophy:ryder-cup` | Ryder Cup | lathe | ours | A gold lidded cup with scroll handles, a golfer finial and a tall stepped base |
 
 ## medal
 
@@ -356,6 +357,10 @@ The folders the art lives in are in [layout.md](layout.md).
 | `gear:yumi` | Long bow | gear | drawn | The long asymmetric bow, held a third of the way up, with its string and wrapped grip |
 | `gear:ya` | Arrow | gear | drawn | A kyudo arrow with feather fletching, a nock and a steel point |
 | `gear:karate-gi` | Karate suit | gear | drawn | The white karate suit laid flat: a lighter jacket with three-quarter sleeves, a wide V of plain lapels and tie strings, straight trousers, and a red belt in a flat knot |
+| `gear:boxing-glove` | Boxing glove | gear | drawn | A padded red glove with an attached thumb and a dark wrist cuff |
+| `gear:mma-glove` | MMA glove | gear | drawn | A blue open-finger glove with a padded knuckle panel and wrist strap |
+| `gear:wrestling-mat` | Wrestling mat | gear | drawn | A square mat in perspective, with an orange band around the competition area |
+| `gear:wrestling-ring` | Pro wrestling ring | gear | drawn | A square raised ring with three ropes and padded corner posts |
 
 ## sport
 

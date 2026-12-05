@@ -31,7 +31,7 @@ console.log(ballFrame("ball:plastic-baseball-slotted", { yaw: 202, pitch: -22 })
 | `ball:plastic-baseball-practice-white` | 白 |
 | `ball:plastic-baseball-practice-orange` | オレンジ |
 
-各半球に大きな楕円形の穴が6つあり、左右の列は半間隔ずれています。直径73.8 mmの球に対し、穴は絵の中で長さ約22 mm、幅約14 mmです。ツートンカラーの球では `tint` で片側の色を変えられます。
+各半球に大きな楕円形の穴が6つあり、2つの列は半間隔ずれています。直径73.8 mmの球に対し、穴は絵の中で長さ約22 mm、幅約14 mmです。ツートンカラーの球では `tint` で片側の色を変えられます。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/practice-dark.webp">

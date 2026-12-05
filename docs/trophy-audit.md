@@ -87,7 +87,7 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | --- | --- | --- | --- |
 | `wnba_championship` | WNBA Championship Trophy | `trophy:wnba-championship-trophy` (the 2023 design: a sphere on three leaning rods over a triangular plinth, drawn in 3D parts) | yes, carried and tilted; John sent a description from his photographs (2026-10-30) |
 | `pwhl_walter_cup` | Walter Cup | `trophy:walter-cup` (approximate) | yes, at a distance |
-| `nwsl_championship` | NWSL Championship trophy | gap (plain cup) | no: the only photographs on Commons (checked 2026-10-30) show it far off on a stage, and one from 2025 shows a silver ball on twisted strands that is not the object in the 2022 photographs, so no drawing was made; John to supply a clear photograph of the whole trophy from the front |
+| `nwsl_championship` | NWSL Championship trophy | gap (plain cup) | The [league confirms the redesign for 2023](https://www.nwslsoccer.com/news/nwsl-tiffany-co-expand-collaboration-with-refreshed-trophies-for-2024). The [2022 ceremony photograph](https://commons.wikimedia.org/wiki/File:2022_NWSL_Championship_77_-_trophy.jpg) is CC BY-SA 4.0 and shows the earlier design. The later design still needs a clear front and side view of the whole trophy. |
 
 ## The leagues added since the audit (the big-game cards, 2026-10-30)
 
@@ -126,5 +126,5 @@ How to read **Emblem**: `trophy:x` is the named emblem; a generic emblem (`troph
 | Webb Ellis Cup | `trophy:webb-ellis-cup` | yes |
 | UEFA Champions League trophy | `trophy:champions-league-trophy` | yes |
 | Stanley Cup, Lombardi Trophy, Commissioner's Trophy, Larry O'Brien Trophy | already named (see the tables above) | yes |
-| Africa Cup of Nations trophy | gap | only small photographs of it held aloft: John to supply |
-| Ryder Cup | gap | only a small photograph in a display case: John to supply |
+| Africa Cup of Nations trophy | gap | [CAF dates the current design to 2002](https://www.cafonline.com/afcon2025/news/the-evolution-of-the-totalenergies-caf-afcon-trophy-a-definitive-history/). A [2015 ceremony photograph](https://commons.wikimedia.org/wiki/File:Yaya_Toure_ACON_trophy_2015.jpg) (CC BY 2.0) shows the globe and part of the base. The player's hands cover the stem, so a full view is still needed. |
+| Ryder Cup | `trophy:ryder-cup` | A display photograph (CC BY-SA 4.0) and a second view of the trophy held by the 2014 European captain (CC BY 2.0) |
