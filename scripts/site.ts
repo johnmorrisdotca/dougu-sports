@@ -18,7 +18,7 @@ cpSync("dist", "site/dist", { recursive: true, filter: (from) => !/\.d\.ts$/.tes
 // The shared parts (a dev dependency, used only by the demo) are served beside the pages.
 cpSync("node_modules/@johnmorrisdotca/kazoku-ui/dist", "site/kazoku-ui", { recursive: true, dereference: true, filter: (from) => !/\.d\.ts$/.test(from) });
 // The documentation site's header has the family's language picker and theme switch: one small module for its pages.
-writeFileSync("site/kazoku-parts.src.js", `import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n`);
+writeFileSync("site/kazoku-parts.src.js", `import "@johnmorrisdotca/kazoku-ui/menu/define";\nimport "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n`);
 await build({ entryPoints: ["site/kazoku-parts.src.js"], outfile: "site/kazoku-parts.js", bundle: true, format: "esm", minify: true, logLevel: "silent", absWorkingDir: process.cwd() });
 rmSync("site/kazoku-parts.src.js");
 // The demo's page carries the family's card in its <head> (og:image, twitter:image, the icon); the three pictures are published beside it.

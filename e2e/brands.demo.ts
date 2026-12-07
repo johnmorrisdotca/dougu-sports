@@ -48,7 +48,7 @@ test("a card's call is copied", async ({ page }) => {
 test("no card holds a fold: one panel shows the call of the maker or team chosen", async ({ page }) => {
   await page.goto("/brands.html");
   await expect(page.getByTestId("maker-ostrel")).toBeVisible();
-  expect(await page.locator("details, summary, [aria-expanded]").count()).toBe(0);
+  expect(await page.locator("details, summary, [aria-expanded]:not(.opener)").count()).toBe(0);
   const panel = page.getByTestId("call-panel");
   await expect(panel).toBeHidden();
   await page.getByTestId("maker-ostrel").getByRole("button", { name: /Show the call/ }).click();

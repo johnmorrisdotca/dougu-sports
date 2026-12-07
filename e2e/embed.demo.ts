@@ -155,6 +155,7 @@ test.describe("Put it in your page", () => {
     await page.goto("/?id=medal:gold&embed=iframe&eturn=turnable");
     await expect(page.locator(`${PANEL} [part="code"]`)).toContainText("turnable=1");
     await expect(tab(page, "iframe")).toHaveAttribute("aria-selected", "true");
+    await page.locator("kazoku-menu.fam-menu button.opener").click();
     await page.locator('kazoku-language-picker [data-v="ja"]').click();
     await expect(page.locator("#embed-h")).toHaveText("ページに入れる");
     await page.goto("/?id=medal:gold&embed=img");
