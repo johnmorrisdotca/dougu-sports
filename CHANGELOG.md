@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 - Add two turnable championship trophies: the 2002 Africa Cup of Nations trophy and the original Walter A. Brown Trophy.
 - Cite primary sources for 3x3 basketball and vintage ball specifications, and distinguish the practice baseballs' illustrative slot dimensions from published measurements.
+- Run the demo's flag generator as TypeScript with Node's built-in type stripping.
 
 ## [1.1.0] - 2026-12-06
 
