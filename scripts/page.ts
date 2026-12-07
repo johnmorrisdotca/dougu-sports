@@ -65,7 +65,7 @@ function withFamily(html: string, { title, description }: { title: string; descr
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module">import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
+      (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module">import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
     );
 }
 

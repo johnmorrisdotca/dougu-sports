@@ -236,6 +236,7 @@ test("the background is off by default, and a chosen one is a picture behind the
 test("the header's language picker and theme switch answer, and keep their choice in the address", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("#unreviewed")).toBeVisible();
@@ -246,6 +247,7 @@ test("the header's language picker and theme switch answer, and keep their choic
   await page.goto(page.url());
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#unreviewed")).toBeHidden();

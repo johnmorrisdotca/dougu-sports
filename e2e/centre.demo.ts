@@ -13,9 +13,11 @@ const dragFar = async (page: Page, dx: number, dy: number) => {
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
+  await page.keyboard.down("Control");
   await page.mouse.down();
   for (let i = 1; i <= 8; i++) await page.mouse.move(x + (dx * i) / 8, y + (dy * i) / 8);
   await page.mouse.up();
+  await page.keyboard.up("Control");
 };
 /** How much of the emblem's picture is inside the stage, as a share of its width and of its height, and where the picture's middle is against the stage's middle. */
 const where = (page: Page) =>
@@ -48,7 +50,7 @@ test("Centre is hidden at Fit, comes in once the view is moved, and puts the emb
 test("a drag far off cannot lose the emblem: a quarter of it stays in view, then Centre and the Home key bring it back", async ({ page }) => {
   await page.goto("/?id=ball:soccer&size=32");
   const zoomIn = page.locator('#view-bar [data-b="in"]');
-  while (await zoomIn.isEnabled()) await zoomIn.click();
+  await page.locator("#view-bar").evaluate((el) => (el as unknown as { set(state: { zoom: number }): void }).set({ zoom: 5 }));
   for (const [dx, dy] of [[3000, 0], [-6000, 0], [0, 3000], [0, -6000], [4000, 4000]] as const) {
     await dragFar(page, dx, dy);
     await page.waitForTimeout(150);
