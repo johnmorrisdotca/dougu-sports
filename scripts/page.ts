@@ -75,7 +75,7 @@ export function renderIndex() {
 }
 
 /**
- * The gallery: every emblem with its id, in each style, turned, with buttons that copy its id and the call that draws it. The page is a shell: demo/gallery.js draws the cards from the built package in the
+ * The gallery: every emblem with its id, in each style, turned, with buttons that copy its id and the call that draws it. The page is a shell: demo/gallery.ts draws the cards from the built package in the
  * browser, so the page stays light and cannot fall behind the package. A reader without script has docs/gallery.md, the same list as text. Needs `pnpm build` first, as the page imports ./dist.
  */
 export async function renderGallery() {
