@@ -1,4 +1,4 @@
-// A tiny static server for the demo: ./demo at the root, ./dist at /dist. Port 7200 is this package's own (this package's port block, 7200 to 7299);
+// A tiny static server for the demo: ./demo at the root, ./dist at /dist. Port 7200 is this package's own (John's port table, 7200 to 7299);
 // PORT overrides it, and a worktree or a test server takes 7201 and up. `pnpm dev` builds first.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";

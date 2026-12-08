@@ -253,7 +253,7 @@ test("the header's language picker and theme switch answer, and keep their choic
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
 
-// Decided 2026-11-02 (MODULES-112): the playground opened three folds of code before the next demo. Each demo has one fold beside it, closed.
+// John, 2026-11-02 (MODULES-112): the playground opened three folds of code before the next demo. Each demo has one fold beside it, closed.
 test("the playground page has one closed fold for the call beside each demo, and none open", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#stage-view > svg")).toBeVisible();
