@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md) · [日本語](likeness.ja.md) · English
 
-**The rule (John Morris, 2026-10-18).** Every cup, trophy and medal that stands for one real trophy is a very, very close likeness of the original. The package helps to keep the likeness of these historic trophies, so a person who knows the trophy knows the drawing at once: its bowl or barrel, its handles, its stem and base, its tiers and bands, its ribbons, in the proportions the real one has. A trophy that stands for no real one stays generic (`trophy:cup`, `trophy:hockey-cup`) and says so in its name.
+**The rule (decided 2026-10-18).** Every cup, trophy and medal that stands for one real trophy is a very, very close likeness of the original. The package helps to keep the likeness of these historic trophies, so a person who knows the trophy knows the drawing at once: its bowl or barrel, its handles, its stem and base, its tiers and bands, its ribbons, in the proportions the real one has. A trophy that stands for no real one stays generic (`trophy:cup`, `trophy:hockey-cup`) and says so in its name.
 
 Close does not mean copied. The drawing is our own vector, made in the lathe's numbers (`src/emblems/emblem.lathe.ts`); the photograph is looked at and measured and then put away.
 

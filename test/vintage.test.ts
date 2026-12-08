@@ -274,7 +274,7 @@ test("the 2010-style ball has an accent that reads on a light page and on a dark
   for (const theme of ["light", "dark"] as const) for (const yaw of [0, 90, 180, 270]) assert.equal(wellFormed(D.ballFrame("ball:soccer-8-panel-plain", { yaw, theme, size: 16 })), null, `${theme} ${yaw}`);
 });
 
-test("the era balls John asked to change: a double border, plain white panels, diamonds at the poles, a solid centre on the pinwheel, a second 1980s ball", () => {
+test("the era balls that were asked to change: a double border, plain white panels, diamonds at the poles, a solid centre on the pinwheel, a second 1980s ball", () => {
   const colour = (id: string): string => D.renderEmblem(id as D.BallId, { style: "color", grain: false });
   const count = (svg: string, re: RegExp): number => (svg.match(re) ?? []).length;
   // 2006: two red lines inside each propeller (two strokes per propeller on the near side) and a black seam with a gap of ground drawn over it.

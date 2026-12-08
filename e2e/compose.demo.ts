@@ -134,7 +134,7 @@ test("a sprite draws what the inline emblem draws, and costs a fraction of the n
   for (const [a, b] of [[useBall, inlineBall], [useMedal, inlineMedal]]) expect(Math.abs(a.length - b.length)).toBeLessThan(a.length * 0.08);
 });
 
-// John, 2026-11-02 (MODULES-112): no fold in every card. One panel shows the call of the card whose button was pressed.
+// Decided 2026-11-02 (MODULES-112): no fold in every card. One panel shows the call of the card whose button was pressed.
 test("no card holds a fold: one panel shows the call of the card chosen, follows a change, and closes", async ({ page }) => {
   await page.goto("/compose.html");
   await expect(page.getByTestId("podium")).toBeVisible();
