@@ -46,7 +46,7 @@ if (spawnSync("img2webp", ["-version"], { stdio: "ignore" }).status === null) th
 mkdirSync(out, { recursive: true });
 
 // The figures of each scene at one angle, as the page builds them from the built package (each function is sent to the page as text, so each carries what it uses).
-// Only the centre figure of a row turns; the others stand still at their own resting angle (`rest`, in degrees of yaw), so the eye has one thing to follow (John, 2026-10-21).
+// Only the centre figure of a row turns; the others stand still at their own resting angle (`rest`, in degrees of yaw), so the eye has one thing to follow (decided 2026-10-21).
 const trophies = (D: Dist, yaw: number) => {
   const f = (svg: string) => `<figure style="margin:0;display:flex;align-items:center;justify-content:center">${svg}</figure>`;
   const rest = [-18, 14, 0, -14, 18];

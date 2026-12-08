@@ -1,6 +1,6 @@
 // The drawing the George Halas Trophy and the Lamar Hunt Trophy share: an open football of polished silver standing on its tip on a round flared base with a black foot. The football is three parts of one football-shaped
 // surface turned about the upright axis: a front plate (the ribbon) that follows the ball's front, with seven slots cut through where the laces are, a narrower neck below them and a satin point on its face; and two
-// curved bands, the left and right sides of the ball's outline, that meet the plate at the tip and the top. Drawn for this package from John's photographs of the trophy (docs/likeness.md): the heights, the half
+// curved bands, the left and right sides of the ball's outline, that meet the plate at the tip and the top. Drawn for this package from the supplied photographs of the trophy (docs/likeness.md): the heights, the half
 // widths of the ring and of the plate, the slots and the base were read off the front photograph, the depth and the way the bands come round off the three-quarter ones. The marks on the plate and on the base
 // (the shield, the conference letters, the engraving) are left out.
 import { type Gradient, type Rgb, hexOf, mix, readColour } from "./emblem.core.ts";

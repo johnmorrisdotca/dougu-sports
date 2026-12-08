@@ -268,7 +268,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The winner of the NBA Finals, in the design redrawn for 2022 (the earlier design is trophy:larry-obrien-trophy-1977).",
     first: "1977-78",
-    reference: "File:P20211108AS-1503 (51846495221).jpg (Wikimedia Commons, public domain) for the earlier design, and photographs of the 2022 design supplied by John Morris, looked at and measured only; not copied.",
+    reference: "File:P20211108AS-1503 (51846495221).jpg (Wikimedia Commons, public domain) for the earlier design, and photographs of the 2022 design supplied by the maintainer, looked at and measured only; not copied.",
   },
   {
     id: "trophy:commissioners-trophy",
@@ -328,7 +328,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The winner of the WNBA Finals.",
     first: "1997",
-    reference: "File:Jaylyn Sharrrod.jpg and File:Sloot Trophy.png (Wikimedia Commons, CC BY-SA 4.0), with a description sent by John Morris (2026-10-30); looked at and measured only, not copied",
+    reference: "File:Jaylyn Sharrrod.jpg and File:Sloot Trophy.png (Wikimedia Commons, CC BY-SA 4.0), with a description sent by the maintainer (2026-10-30); looked at and measured only, not copied",
   },
   {
     id: "trophy:lamar-hunt-trophy",
@@ -338,7 +338,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "team",
     honours: "The champion of the American Football Conference.",
     first: "1970",
-    reference: "Photographs supplied by John Morris (2026-10-30) of the George Halas Trophy, which is the same design; looked at and measured only, not copied",
+    reference: "Photographs supplied by the maintainer (2026-10-30) of the George Halas Trophy, which is the same design; looked at and measured only, not copied",
   },
   {
     id: "trophy:george-halas-trophy",
@@ -348,7 +348,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "team",
     honours: "The champion of the National Football Conference.",
     first: "1970",
-    reference: "Photographs supplied by John Morris (2026-10-30), three-quarter and front; looked at and measured only, not copied",
+    reference: "Photographs supplied by the maintainer (2026-10-30), three-quarter and front; looked at and measured only, not copied",
   },
   {
     id: "trophy:silver-slugger-award",
@@ -538,7 +538,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The most valuable player of the championship series.",
     first: "1969",
-    reference: "A press photograph of the 2022 design standing beside the championship trophy (cbssports.com, 12 May 2022) and the 2022 photographs supplied by John Morris, looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
+    reference: "A press photograph of the 2022 design standing beside the championship trophy (cbssports.com, 12 May 2022) and the 2022 photographs supplied by the maintainer, looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
   },
   {
     id: "trophy:nba-eastern-conference-2001",
@@ -548,7 +548,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The Eastern Conference champions, in the design given from 2001 to 2021 (the 2022 redesign is trophy:bob-cousy-trophy).",
     first: "2001",
-    reference: "The published description of the trophy before 2022 (a frosted grained ball, a black and polished silver base) set against the 2022 photographs supplied by John Morris, looked at and measured only; not copied.",
+    reference: "The published description of the trophy before 2022 (a frosted grained ball, a black and polished silver base) set against the 2022 photographs supplied by the maintainer, looked at and measured only; not copied.",
   },
   {
     id: "trophy:nba-western-conference-2001",
@@ -558,7 +558,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The Western Conference champions, in the design given from 2001 to 2021 (the 2022 redesign is trophy:oscar-robertson-trophy).",
     first: "2001",
-    reference: "The published description of the trophy before 2022 (a grained ball, a black and polished silver base) set against the 2022 photographs supplied by John Morris, looked at and measured only; not copied.",
+    reference: "The published description of the trophy before 2022 (a grained ball, a black and polished silver base) set against the 2022 photographs supplied by the maintainer, looked at and measured only; not copied.",
   },
   {
     id: "trophy:larry-obrien-trophy-1977",
@@ -568,7 +568,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The winner of the NBA Finals, in the design given from 1977-78 to 2020-21 (the 2022 redesign is trophy:larry-obrien-trophy).",
     first: "1977",
-    reference: "The published description of the trophy before 2022 (a smooth gold ball, a net over the lower half of the vase, a square plinth) set against the 2022 photographs supplied by John Morris, looked at and measured only; not copied.",
+    reference: "The published description of the trophy before 2022 (a smooth gold ball, a net over the lower half of the vase, a square plinth) set against the 2022 photographs supplied by the maintainer, looked at and measured only; not copied.",
   },
   {
     id: "trophy:larry-bird-trophy",
@@ -578,7 +578,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The most valuable player of the Eastern Conference finals.",
     first: "2022",
-    reference: "Photographs of the 2022 postseason trophies supplied by John Morris (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
+    reference: "Photographs of the 2022 postseason trophies supplied by the maintainer (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
   },
   {
     id: "trophy:magic-johnson-trophy",
@@ -588,7 +588,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The most valuable player of the Western Conference finals.",
     first: "2022",
-    reference: "Photographs of the 2022 postseason trophies supplied by John Morris (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
+    reference: "Photographs of the 2022 postseason trophies supplied by the maintainer (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
   },
   {
     id: "trophy:bob-cousy-trophy",
@@ -598,7 +598,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The Eastern Conference champions; named for Bob Cousy in 2022 (given since 2001).",
     first: "2022",
-    reference: "Photographs of the 2022 postseason trophies supplied by John Morris (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
+    reference: "Photographs of the 2022 postseason trophies supplied by the maintainer (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
   },
   {
     id: "trophy:oscar-robertson-trophy",
@@ -608,7 +608,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "champion",
     honours: "The Western Conference champions; named for Oscar Robertson in 2022 (given since 2001).",
     first: "2022",
-    reference: "Photographs of the 2022 postseason trophies supplied by John Morris (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
+    reference: "Photographs of the 2022 postseason trophies supplied by the maintainer (two views of the conference trophies and a lineup of all of them), looked at and measured only; not copied. No freely licensed photograph on Wikimedia Commons (searched 2026-10-30).",
   },
   {
     id: "trophy:hank-aaron-award",
@@ -678,7 +678,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The player who best applies hockey's core values of commitment, perseverance and teamwork to enrich the lives of people in his community.",
     first: "2003-04",
-    reference: "Photographs of the 2022 and 2020 award on a dark ground, supplied by John Morris (Dropbox /Projects/Resources/dougu-sports/nhl-foundation-player/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
+    reference: "Photographs of the 2022 and 2020 award on a dark ground, supplied by the maintainer (Dropbox /Projects/Resources/dougu-sports/nhl-foundation-player/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
   },
   {
     id: "trophy:messier-leadership-award",
@@ -688,7 +688,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The player who best exemplifies leadership on and off the ice, including his charitable and community work.",
     first: "2006-07",
-    reference: "Five photographs of the award (front, three-quarter and dark-ground views, and a render), supplied by John Morris (Dropbox /Projects/Resources/dougu-sports/nhl-mark-messier-leadership/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
+    reference: "Five photographs of the award (front, three-quarter and dark-ground views, and a render), supplied by the maintainer (Dropbox /Projects/Resources/dougu-sports/nhl-mark-messier-leadership/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
   },
   {
     id: "trophy:willie-oree-award",
@@ -698,7 +698,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "other",
     honours: "A person who, through the game of hockey, has positively impacted his or her community, culture or society.",
     first: "2017-18",
-    reference: "Six photographs of the award (two front views on white and on a dark ground, a large clear front view, a three-quarter view on a table and a display case, which carries a sponsor's branding and was looked at only), supplied by John Morris (Dropbox /Projects/Resources/dougu-sports/nhl-willie-oree/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
+    reference: "Six photographs of the award (two front views on white and on a dark ground, a large clear front view, a three-quarter view on a table and a display case, which carries a sponsor's branding and was looked at only), supplied by the maintainer (Dropbox /Projects/Resources/dougu-sports/nhl-willie-oree/), looked at and measured only; never copied or committed; not ours to licence. No photograph on Wikimedia Commons.",
   },
   {
     id: "trophy:jackie-robinson-award",
@@ -708,7 +708,7 @@ export const NAMED_TROPHIES: readonly NamedTrophy[] = [
     kind: "player",
     honours: "The best rookie of each league (the Rookie of the Year Award, named for Jackie Robinson, with this plaque since at least 1989).",
     first: "1947",
-    reference: "Photographs of the plaques of 1989 and 1992, a close photograph of the bronze relief and one of the nameplate and emblem, supplied by John (looked at and measured only; not copied; a Getty photograph and a 1940s plaque looked at only, not used). No freely licensed photograph on Wikimedia Commons.",
+    reference: "Photographs of the plaques of 1989 and 1992, a close photograph of the bronze relief and one of the nameplate and emblem, supplied by the maintainer (looked at and measured only; not copied; a Getty photograph and a 1940s plaque looked at only, not used). No freely licensed photograph on Wikimedia Commons.",
   },
   {
     id: "trophy:ryder-cup",
