@@ -79,6 +79,6 @@ New visual feature (a trophy, a ball series, a uniform or gear, a style)? Update
 ## Releasing
 
 Maintainers update `package.json` and `src/version.ts`, move *Unreleased* under the dated version in `CHANGELOG.md`, and
-stamp the revision ledger as described above. After the release commit is on `main` and CI passes, the maintainer starts **Release**
+stamp the revision ledger as described above. After the release commit is on `main` and CI passes, John starts **Release**
 from the repository's Actions tab. The workflow checks and builds the package, creates the matching `vX.Y.Z` tag,
 attaches the tarball to the GitHub release and publishes to npm through trusted publishing. It skips versions already on npm.
