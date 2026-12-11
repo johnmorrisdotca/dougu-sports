@@ -1,7 +1,7 @@
 // The ball renderer: one procedural engine for every sphere and every prolate ball. A ball is drawn in true 3D: a rotation, an orthographic projection, back faces dropped, panels cut at the limb
 // along the limb itself, then radial-gradient shading and a grain that stays where it is while the ball turns. A ball is a `BallSpec`: its shape (the semi-axes of an ellipsoid), its
 // view, its material and a `draw` function that lays panels, seams and dots on the unit sphere; the engine does the rest.
-import { type BallFrameOptions, type Piece, grainDef, hasPrint, type PieceOptions, type PieceSize, type PrintOptions, type PrintRenderer, type ResolvedOptions, type ResolvedPaint, blend, escape, hashOf, labelled, mix, num, radians, resolveOptions, wrapPiece } from "./ball.core.ts";
+import { type BallFrameOptions, type Piece, grainDef, hasPrint, type PieceOptions, type PieceSize, type PrintOptions, type PrintRenderer, type ResolvedOptions, type ResolvedPaint, blend, escapeXml, hashOf, labelled, mix, num, radians, resolveOptions, wrapPiece } from "./ball.core.ts";
 import type { HoleLayers } from "./ball.holes.ts";
 import { type M3, type V3, add, apply, basis, cross, dot, ellipseOf, len, mul, norm, rotation, sampleRing, sub } from "./ball.math.ts";
 
@@ -541,7 +541,7 @@ export function defineBall(def: BallDef): Piece<BallSpec> {
   const render = (o: BallFrameOptions | undefined, turning: boolean): string => {
     const opts = resolveOptions(o);
     const view = hasPrint(opts.print) && opts.printer !== undefined && opts.style !== "line" && def.spec.home !== undefined ? def.spec.home.view : def.spec.view;
-    return drawBall(escape(def.en), def.id, def.spec, opts, { yaw: radians(view.yaw + finite(o?.yaw), 0), pitch: radians(view.pitch + finite(o?.pitch), 0), roll: radians(view.roll + finite(o?.roll), 0) }, turning);
+    return drawBall(escapeXml(def.en), def.id, def.spec, opts, { yaw: radians(view.yaw + finite(o?.yaw), 0), pitch: radians(view.pitch + finite(o?.pitch), 0), roll: radians(view.roll + finite(o?.roll), 0) }, turning);
   };
   return {
     id: def.id,

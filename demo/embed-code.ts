@@ -12,12 +12,12 @@ export const KINDS = ["html", "module", "react", "vue", "angular", "svelte", "if
 export const BUILDER_KINDS = ["html", "element", "module", "react", "vue", "angular", "svelte", "iframe", "image", "svg"] as const;
 export type Kind = (typeof BUILDER_KINDS)[number];
 
-const unescape = (text: string): string => text.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const unescapeXml = (text: string): string => text.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 /** The attributes of the `<dougu-emblem>` tag `emblemEmbedCode` wrote, in order; a bare one (`turnable`) has the value "". */
 export function attrsOf(element: string): [string, string][] {
   const inside = /^<dougu-emblem([^>]*)>/.exec(element)?.[1] ?? "";
-  return [...inside.matchAll(/\s([\w-]+)(?:="([^"]*)")?/g)].map((one) => [one[1]!, unescape(one[2] ?? "")]);
+  return [...inside.matchAll(/\s([\w-]+)(?:="([^"]*)")?/g)].map((one) => [one[1]!, unescapeXml(one[2] ?? "")]);
 }
 
 /** The text for one tab. `options.site` is where the embed page is (the package's own site when left out). */

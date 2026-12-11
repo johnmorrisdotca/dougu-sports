@@ -2,7 +2,7 @@
 // the small renderer it needs, and nothing else, so a page that wants one ball does not pay for every emblem.
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { build } from "esbuild";
 

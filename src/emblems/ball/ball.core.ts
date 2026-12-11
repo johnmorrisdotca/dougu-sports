@@ -164,7 +164,7 @@ export function blend(a: string, b: string, t: number): string {
 }
 
 /** Text made safe to write between tags and inside a double-quoted attribute. */
-export const escape = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const escapeXml = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** A number written short: at most `digits` decimals, no trailing zeros, no `-0`. */
 export const num = (value: number, digits = 1): string => {
@@ -284,7 +284,7 @@ export function wrapPiece(o: { title: string; size: number; theme: PieceTheme; d
   const auto = o.theme === "auto" ? `<style>@media(prefers-color-scheme:dark){svg{color:${PIECE_INK.dark}}}</style>` : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.box ?? "0 0 100 100"}" width="${o.size}" height="${o.size}" role="img"${colour === "" ? "" : ` color="${colour}"`}>` +
-    `<title>${escape(o.title)}</title>${o.desc === undefined ? "" : `<desc>${escape(o.desc)}</desc>`}${auto}${o.defs === undefined || o.defs === "" ? "" : `<defs>${o.defs}</defs>`}${o.body}</svg>`
+    `<title>${escapeXml(o.title)}</title>${o.desc === undefined ? "" : `<desc>${escapeXml(o.desc)}</desc>`}${auto}${o.defs === undefined || o.defs === "" ? "" : `<defs>${o.defs}</defs>`}${o.body}</svg>`
   );
 }
 
@@ -298,7 +298,7 @@ export const labelled =
     if (title === false) return svg.replace(/<title>[^<]*<\/title>/, "").replace(' role="img"', ' aria-hidden="true"');
     if (!custom && options?.locale !== "ja") return svg;
     const text = custom ? title.trim().slice(0, 300) : ja;
-    const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(text)}</title>`);
+    const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeXml(text)}</title>`);
     return custom ? titled : titled.replace(' role="img"', ' role="img" lang="ja"');
   };
 

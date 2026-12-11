@@ -2,7 +2,7 @@
 // the tag and the framework tabs give the element only attributes it reads.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { parseTemplate } from "@angular/compiler";
 import { build } from "esbuild";
 import { compile } from "svelte/compiler";

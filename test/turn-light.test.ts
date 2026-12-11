@@ -1,6 +1,6 @@
 // The light `bindTurn` of `./turn`: it takes an emblem object and needs nothing else, and loads the registry on demand for an id. A small fake element, no DOM.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { TROPHY_HOCKEY_CUP } from "../src/emblems/trophy/hockey-cup.ts";
 import { TROPHY_TENNIS_CUP } from "../src/emblems/trophy/tennis-cup.ts";
@@ -31,7 +31,7 @@ class Fake implements TurnContainer {
     this.attributes.delete(name);
   }
   key(key: string): void {
-    this.listeners.get("keydown")?.({ key, preventDefault() {} });
+    this.listeners.get("keydown")?.({ key, preventDefault() { /* A fake event has no default action. */ } });
   }
 }
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "./vitest-shim.ts";
+import { describe, expect, it } from "vitest";
 import { GEAR_IDS, GEARS, gearOf, isGearId, renderGear } from "../src/emblems/gear/gear.index.ts";
 import { GEAR_BASEBALL_GLOVE } from "../src/emblems/gear/gear.baseballglove.ts";
 import { GEAR_SQUASH_RACKET } from "../src/emblems/gear/gear.rackets.ts";

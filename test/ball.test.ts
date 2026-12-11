@@ -1,4 +1,4 @@
-import { describe, expect, it } from "./vitest-shim.ts";
+import { describe, expect, it } from "vitest";
 import { BALL_IDS, BALLS, ballFrame, ballOf, ballSize, isBallId, lineup, renderBall } from "../src/emblems/ball/ball.index.ts";
 import { BALL_BASKETBALL, basketballChannel } from "../src/emblems/ball/ball.basketball.ts";
 import { BALL_SOCCER } from "../src/emblems/ball/ball.soccer.ts";
@@ -268,7 +268,11 @@ describe("the soccer balls' panel constructions", () => {
     const t = dodecahedron();
     expect(t.panels.every((p) => p.length === 5)).toBe(true);
     expect(graphOf(t.panels)).toEqual({ v: 20, e: 30, f: 12 });
-    t.centres.forEach((a, i) => t.centres.forEach((b, j) => i < j && Math.abs(dot(a, b) - 1 / Math.sqrt(5)) < 1e-6 && expect(t.colour[i]).not.toBe(t.colour[j])));
+    for (const [i, a] of t.centres.entries()) {
+      for (const [j, b] of t.centres.entries()) {
+        if (i < j && Math.abs(dot(a, b) - 1 / Math.sqrt(5)) < 1e-6) expect(t.colour[i]).not.toBe(t.colour[j]);
+      }
+    }
   });
 
   it("14 panels: a truncated cube has 8 triangles and 6 propellers, and the seams are the 24 triangle edges and 12 S curves", () => {

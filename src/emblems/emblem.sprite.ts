@@ -1,5 +1,5 @@
 // A sheet of symbols: each emblem drawn once, then used as many times as a page wants it with a `<use>` that costs a few nodes and a few dozen bytes.
-import { EMBLEM_INK, escape, resolve, type EmblemLocale, type EmblemOptions } from "./emblem.core.ts";
+import { EMBLEM_INK, escapeXml, resolve, type EmblemLocale, type EmblemOptions } from "./emblem.core.ts";
 import { emblemOf, parseEmblem, renderEmblem, type EmblemRef } from "./emblem.api.ts";
 import { IdSpace, partsOf } from "./emblem.compose.ts";
 
@@ -98,7 +98,7 @@ export function emblemSprite(ids: readonly EmblemRef[], options?: SpriteOptions)
     const parts = partsOf(svg);
     const name = `${prefix}-${key.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
     symbolOf.set(key, name);
-    symbols.push(`<symbol id="${name}" viewBox="${escape(parts.box)}">${space.add(parts)}</symbol>`);
+    symbols.push(`<symbol id="${name}" viewBox="${escapeXml(parts.box)}">${space.add(parts)}</symbol>`);
   }
   const rule = theme === "auto" ? `<style>@media(prefers-color-scheme:dark){svg.${prefix}{color:${EMBLEM_INK.dark}}}</style>` : "";
   const sheet =
@@ -115,8 +115,8 @@ export function emblemSprite(ids: readonly EmblemRef[], options?: SpriteOptions)
     const title = o?.title === false ? false : typeof o?.title === "string" && o.title.trim() !== "" ? o.title.trim().slice(0, 300) : o?.locale === "ja" ? emblem.ja : emblem.en;
     const lang = o?.locale === "ja" && typeof o?.title !== "string" ? ' lang="ja"' : "";
     return (
-      `<svg width="${size}" height="${size}"${title === false ? ' aria-hidden="true"' : ` role="img"${lang}`}${classes === "" ? "" : ` class="${escape(classes)}"`}${color === "" ? "" : ` color="${color}"`}>` +
-      `${title === false ? "" : `<title>${escape(title)}</title>`}<use href="#${symbol}"/></svg>`
+      `<svg width="${size}" height="${size}"${title === false ? ' aria-hidden="true"' : ` role="img"${lang}`}${classes === "" ? "" : ` class="${escapeXml(classes)}"`}${color === "" ? "" : ` color="${color}"`}>` +
+      `${title === false ? "" : `<title>${escapeXml(title)}</title>`}<use href="#${symbol}"/></svg>`
     );
   };
   return { sheet, use };

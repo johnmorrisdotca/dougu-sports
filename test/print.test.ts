@@ -1,7 +1,7 @@
 // Printed and painted balls: a logo wrapped onto the sphere (it turns with the ball, goes round the limb and is gone when its side turns away), stamped text, our own cursive script, a mark of the caller's own,
 // solid and two-tone colours with stitches that still show, and nothing the caller gives can break out of the markup. A drawing is a pure function of its options.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { BALL_BASEBALL as PLAIN_BASEBALL } from "../src/emblems/ball/ball.baseball.ts";

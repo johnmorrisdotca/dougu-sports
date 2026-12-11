@@ -1,6 +1,6 @@
 // Draws the fictional logos: a maker's mark, its wordmark or both, and a team's logo, as an SVG document or as a group to place inside another drawing. A pure function of its options: the same id and options give the same
 // string, there are no ids, no gradients and no filters, and a colour that is not `#rgb`, `#rrggbb` or `rgb()` is ignored.
-import { escape, hexOf, readColour } from "../emblems/emblem.core.ts";
+import { escapeXml, hexOf, readColour } from "../emblems/emblem.core.ts";
 import { LETTER_HEIGHT, lettering } from "./brand.letters.ts";
 import { MAKERS, TEAMS, type LogoPart, type MakerData, type MakerId, type TeamData, type TeamId } from "./brand.data.ts";
 
@@ -131,7 +131,7 @@ function document(built: Built, name: string, o: LogoOptions | undefined): strin
   const width = r2((height * built.width) / built.height);
   const title = o?.title === false ? undefined : typeof o?.title === "string" ? o.title : name;
   const label = title === undefined ? ' aria-hidden="true"' : ` role="img"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${built.width} ${built.height}" width="${width}" height="${r2(height)}"${label}>${title === undefined ? "" : `<title>${escape(title)}</title>`}${built.body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${built.width} ${built.height}" width="${width}" height="${r2(height)}"${label}>${title === undefined ? "" : `<title>${escapeXml(title)}</title>`}${built.body}</svg>`;
 }
 
 function group(built: Built, place: LogoPlace | undefined): string {

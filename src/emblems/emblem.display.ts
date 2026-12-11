@@ -1,6 +1,6 @@
 // Two displays made from emblems: a podium (first, second and third on tiered steps) and an award case (a team's trophies on a shelf, with a count for each). Both are one SVG string, pure functions of their
 // arguments, in the page's text colour so they follow light and dark, with a title and a description for a screen reader. The emblems inside are the registry's, drawn without their own titles.
-import { EMBLEM_INK, METALS, escape, mix, n2, readColour, type EmblemLocale, type EmblemStyle, type EmblemTheme, type Rgb } from "./emblem.core.ts";
+import { EMBLEM_INK, METALS, escapeXml, mix, n2, readColour, type EmblemLocale, type EmblemStyle, type EmblemTheme, type Rgb } from "./emblem.core.ts";
 import { emblemOf, renderEmblem, type EmblemRef } from "./emblem.api.ts";
 import { IdSpace, nest, partsOf } from "./emblem.compose.ts";
 import { encodeSvg } from "./emblem.uri.ts";
@@ -157,7 +157,7 @@ function document(o: DisplayOptions, kind: "podium" | "case", box: readonly [num
   const lang = locale === "ja" && typeof o.title !== "string" && !hidden ? ' lang="ja"' : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(x)} ${n2(y)} ${n2(w)} ${n2(h)}" width="${n2(width)}" height="${n2((width * h) / w)}"${hidden ? ' aria-hidden="true"' : ` role="img"${lang}`}${colour === "" ? "" : ` color="${colour}"`}>` +
-    `${hidden ? "" : `<title>${escape(title)}</title><desc>${escape(text)}</desc>`}${auto}${defs.length === 0 ? "" : `<defs>${defs.join("")}</defs>`}` +
+    `${hidden ? "" : `<title>${escapeXml(title)}</title><desc>${escapeXml(text)}</desc>`}${auto}${defs.length === 0 ? "" : `<defs>${defs.join("")}</defs>`}` +
     `<g ${FONT} fill="none" stroke="none">${body}</g></svg>`
   );
 }
@@ -213,7 +213,7 @@ export function podium(places: readonly (PodiumPlace | null | undefined)[], opti
     body += `<text x="${c}" y="${t + 31}" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor" fill-opacity=".85">${place + 1}</text>`;
     if (entry === undefined) continue;
     const label = typeof entry.label === "string" ? fit(entry.label, 18) : "";
-    if (label !== "") body += `<text x="${c}" y="${t + 50}" text-anchor="middle" font-size="11" fill="currentColor">${escape(label)}</text>`;
+    if (label !== "") body += `<text x="${c}" y="${t + 50}" text-anchor="middle" font-size="11" fill="currentColor">${escapeXml(label)}</text>`;
     const ref = entry.emblem ?? (defaults[place] as EmblemRef);
     const emblem = inner(ref, style, space);
     const emblemTop = t - 62;
@@ -222,12 +222,12 @@ export function podium(places: readonly (PodiumPlace | null | undefined)[], opti
     const flag = safeImage(entry.flag);
     if (flag !== undefined) {
       cursor -= 20;
-      body += `<image href="${escape(flag)}" x="${c - 12}" y="${cursor}" width="24" height="16" preserveAspectRatio="xMidYMid meet"/><rect x="${c - 12}" y="${cursor}" width="24" height="16" stroke="currentColor" stroke-opacity=".4" stroke-width=".75"/>`;
+      body += `<image href="${escapeXml(flag)}" x="${c - 12}" y="${cursor}" width="24" height="16" preserveAspectRatio="xMidYMid meet"/><rect x="${c - 12}" y="${cursor}" width="24" height="16" stroke="currentColor" stroke-opacity=".4" stroke-width=".75"/>`;
     }
     const name = typeof entry.name === "string" ? fit(entry.name, 16) : "";
     if (name !== "") {
       cursor -= 6;
-      body += `<text x="${c}" y="${cursor}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${escape(name)}</text>`;
+      body += `<text x="${c}" y="${cursor}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${escapeXml(name)}</text>`;
       cursor -= 11;
     }
     top = Math.min(top, cursor);
@@ -290,7 +290,7 @@ export function awardCase(items: readonly AwardItem[], options: AwardCaseOptions
       const emblem = inner(entry.item.emblem, style, space);
       body += nest(emblem.box, emblem.body, x, emblemY, size, size);
       const label = typeof entry.item.label === "string" ? fit(entry.item.label, wide) : "";
-      if (label !== "") body += `<text x="${n2(x + size / 2)}" y="${plank + (shelf ? 20 : 14)}" text-anchor="middle" font-size="10" fill="currentColor">${escape(label)}</text>`;
+      if (label !== "") body += `<text x="${n2(x + size / 2)}" y="${plank + (shelf ? 20 : 14)}" text-anchor="middle" font-size="10" fill="currentColor">${escapeXml(label)}</text>`;
       if (entry.count > 1) {
         const text = `×${entry.count}`;
         const w = 10 + text.length * 6.4;

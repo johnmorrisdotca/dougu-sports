@@ -25,7 +25,7 @@ export const BALL_TEQBALL = /* @__PURE__ */ defineBall({
       const t = truncatedIcosahedron();
       const inset = blend(base, "#ffffff", 0.82);
       let out = "";
-      t.hexagons.forEach((h, i) => (out += s.panel(shrink(h, t.hexagonCentres[i], 0.38), inset, { n: 2 })));
+      t.hexagons.forEach((h, i) => { out += s.panel(shrink(h, t.hexagonCentres[i], 0.38), inset, { n: 2 }); });
       for (const p of t.pentagons) out += s.panel(p, base, { ink: true });
       out += s.strokes(t.edges, mix(base, -0.4), 1.1);
       out += s.strokes(t.edges, "#fff", 0.4, { deco: true, opacity: 0.4, dx: 0.3, dy: 0.35 });

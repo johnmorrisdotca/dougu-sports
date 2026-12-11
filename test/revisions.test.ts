@@ -1,7 +1,7 @@
 // Every id has a revision, counted by `pnpm revisions` from the fingerprint of its reference drawing: it moves when the drawing does, and for nothing else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { MAKER_IDS, TEAM_IDS, makerLogo, teamLogo } from "../src/brands-entry.ts";
 import { EMBLEM_IDS, RENAMED_IDS, renderEmblem } from "../src/emblems-entry.ts";

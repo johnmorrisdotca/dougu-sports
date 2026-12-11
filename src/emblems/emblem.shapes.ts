@@ -3,7 +3,7 @@
 // is drawn as it is. Imports only the core.
 import {
   type Emblem, type EmblemOptions, type EmblemSource, type Engraving, type FrameOptions, type Gradient, type Metal, type Resolved, type Rgb,
-  bevelGradient, defsOf, degrees, escape, hexOf, labelled, mainOf, mix, n2, onColour, orbGradient, readColour, resolve, sheetGradient, wrap,
+  bevelGradient, defsOf, degrees, escapeXml, hexOf, labelled, mainOf, mix, n2, onColour, orbGradient, readColour, resolve, sheetGradient, wrap,
 } from "./emblem.core.ts";
 import { type Plate, engravingOf, linesOf, plateMarkup } from "./emblem.engrave.ts";
 import { flipSvg } from "./emblem.flip.ts";
@@ -131,7 +131,7 @@ function letters(model: FlatModel, ctx: Ctx): string {
   const [x, y, size] = model.letters;
   const n = [...ctx.initials].length;
   const fs = n === 1 ? size : n === 2 ? size * 0.82 : size * 0.64;
-  return `<text x="${x}" y="${n2(y + fs * 0.36)}" font-size="${n2(fs)}" font-weight="800" font-family="system-ui,sans-serif" text-anchor="middle" fill="${ctx.style === "line" ? "currentColor" : onColour(ctx.main)}" stroke="none">${escape(ctx.initials)}</text>`;
+  return `<text x="${x}" y="${n2(y + fs * 0.36)}" font-size="${n2(fs)}" font-weight="800" font-family="system-ui,sans-serif" text-anchor="middle" fill="${ctx.style === "line" ? "currentColor" : onColour(ctx.main)}" stroke="none">${escapeXml(ctx.initials)}</text>`;
 }
 
 /** The lines cut into the face on `side`, as markup, or an empty string when there is nothing to cut or nowhere to cut it. */

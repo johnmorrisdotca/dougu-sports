@@ -2,7 +2,7 @@
 // option, and the tilings and decal tools they are made from.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { across, frameAt, lacing, lengthOf, noise, offset, place, resample, running, spiral, star, tongue } from "../src/emblems/ball/ball.decal.ts";
@@ -138,11 +138,13 @@ test("the octahedron of eight panels and the icosahedron of twenty are tilings o
   for (const p of ico.panels) for (const v of p) assert.ok(Math.abs(len(v) - 1) < 1e-9);
   // No two neighbours share a colour: the centres a face apart are at the angle whose cosine is sqrt 5 / 3.
   let neighbours = 0;
-  ico.centres.forEach((a, i) => ico.centres.forEach((b, j) => {
-    if (j <= i || Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - Math.sqrt(5) / 3) > 1e-6) return;
-    neighbours++;
-    assert.notEqual(ico.colour[i], ico.colour[j]);
-  }));
+  for (const [i, a] of ico.centres.entries()) {
+    for (const [j, b] of ico.centres.entries()) {
+      if (j <= i || Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - Math.sqrt(5) / 3) > 1e-6) continue;
+      neighbours++;
+      assert.notEqual(ico.colour[i], ico.colour[j]);
+    }
+  }
   assert.equal(neighbours, 30);
   const oct = octahedron8();
   assert.equal(oct.panels.length, 8);

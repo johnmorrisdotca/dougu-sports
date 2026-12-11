@@ -2,7 +2,7 @@
 // of itself), `color` (flat fills with the same edges) and `line` (`currentColor`). A piece turns like a coin through the one turn every flat drawing shares (emblem.flip.ts): squeezed by the cosine of the yaw,
 // its back mirrored, with a thin rim. Self-contained: it imports only the shared option and colour helpers of the ball folder and the coin-flip turn.
 import { flipSvg } from "../emblem.flip.ts";
-import { type BallFrameOptions, type Piece, type PieceOptions, type PieceSize, type PieceSource, escape, hashOf, labelled, mix, num, readColour, resolveOptions, wrapPiece } from "../ball/ball.core.ts";
+import { type BallFrameOptions, type Piece, type PieceOptions, type PieceSize, type PieceSource, escapeXml, hashOf, labelled, mix, num, readColour, resolveOptions, wrapPiece } from "../ball/ball.core.ts";
 
 /** One part of a drawn piece. */
 export interface Part {
@@ -77,7 +77,7 @@ export function drawGear(id: string, title: string, spec: GearSpec, options: Pie
     const move = p.t ?? "";
     if (move !== open) {
       if (open !== "") body += "</g>";
-      if (move !== "") body += `<g transform="${escape(move)}">`;
+      if (move !== "") body += `<g transform="${escapeXml(move)}">`;
       open = move;
     }
     const fill = resolve(p.fill);
@@ -115,7 +115,7 @@ export function drawGear(id: string, title: string, spec: GearSpec, options: Pie
     (across ? `<linearGradient id="${gid}c" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".26" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>` : "");
   const box = spec.box ?? "0 0 64 64";
   const inner = line ? `<g stroke-linecap="round" stroke-linejoin="round">${body}</g>` : `<g stroke-linecap="round">${body}</g>`;
-  return wrapPiece({ title: escape(title), size: o.size, theme: o.theme, defs, body: inner, box });
+  return wrapPiece({ title: escapeXml(title), size: o.size, theme: o.theme, defs, body: inner, box });
 }
 
 /** The pieces' drawing helpers: shapes written as path strings. */

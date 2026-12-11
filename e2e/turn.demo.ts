@@ -277,7 +277,7 @@ test("the trophy case has the same speed buttons, kept as casepace: twice as fas
   const slow = numbers(await turnedFor("/", 3200));
   const fast = numbers(await turnedFor("/?casepace=2", 1600));
   expect(fast.length).toBe(slow.length);
-  fast.forEach((n, i) => expect(Math.abs(n - slow[i]), `number ${i}`).toBeLessThan(0.15));
+  fast.forEach((n, i) => { expect(Math.abs(n - slow[i]), `number ${i}`).toBeLessThan(0.15); });
   const once = numbers(await turnedFor("/", 1600));
   const apart = once.reduce((sum, n, i) => sum + Math.abs(n - (fast[i] ?? 0)), 0);
   expect(apart, "one speed is not the other").toBeGreaterThan(5);

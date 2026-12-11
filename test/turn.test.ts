@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { flipSvg } from "../src/emblems/emblem.flip.ts";
@@ -23,7 +23,7 @@ test("every emblem is finite and well formed at every yaw and pitch, in every st
       }
     }
   }
-});
+}, 120_000);
 
 test("no turn is the still drawing for every emblem that turns, and a turn that is not a number is no turn", () => {
   for (const id of D.EMBLEM_IDS) {

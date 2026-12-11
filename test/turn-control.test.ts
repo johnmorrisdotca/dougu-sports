@@ -1,6 +1,6 @@
 // bindTurn, with a small fake element and a fake clock: no DOM, no timers, no dependency.
 import assert from "node:assert/strict";
-import { afterEach, test } from "node:test";
+import { afterEach, test } from "vitest";
 
 import { turnDirection, wrapAngle, type TurnContainer, type TurnEvent } from "../src/turn-control.ts";
 import { bindTurn } from "../src/turn-full.ts";
@@ -44,7 +44,7 @@ class Fake implements TurnContainer {
   }
   fire(type: string, init: Partial<TurnEvent> = {}): { prevented: boolean } {
     const state = { prevented: false };
-    const event: TurnEvent = { preventDefault: () => void (state.prevented = true), ...init };
+    const event: TurnEvent = { preventDefault: () => { state.prevented = true; }, ...init };
     for (const listener of this.listeners.get(type) ?? []) listener(event);
     return state;
   }

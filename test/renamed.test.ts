@@ -1,6 +1,6 @@
 // An emblem renamed after it was released keeps its old id: every call that takes an id gives the emblem it became.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { EMBLEM_ALIASES, EMBLEM_IDS, RENAMED_IDS, parseEmblem, renderEmblem } from "../src/emblems-entry.ts";
 

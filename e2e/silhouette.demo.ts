@@ -62,7 +62,9 @@ test("from behind every flat piece is still a body, as solid as its front", asyn
   await page.goto("/");
   const front = await inked(page, FLAT.map((id) => D.renderEmblem(id, { size: SIZE, theme: "light" })));
   const back = await inked(page, FLAT.map((id) => D.emblemFrame(id, { size: SIZE, theme: "light", yaw: 180 })));
-  FLAT.forEach((id, i) => expect(back[i]!.pixels, `${id}: ${back[i]!.pixels} px behind, ${front[i]!.pixels} in front`).toBeGreaterThanOrEqual(front[i]!.pixels * 0.85));
+  FLAT.forEach((id, i) => {
+    expect(back[i]!.pixels, `${id}: ${back[i]!.pixels} px behind, ${front[i]!.pixels} in front`).toBeGreaterThanOrEqual(front[i]!.pixels * 0.85);
+  });
 });
 
 test("a puck is a thick wall seen from the side and three to one at an angle, in every look", async ({ page }) => {

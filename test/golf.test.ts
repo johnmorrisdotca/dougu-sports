@@ -1,7 +1,7 @@
 // A golf ball has to read as a golf ball at every size: white, a dense even pattern of dimples, each with a shadow on one wall and a bright edge on the other. Its colour is fixed by the rules of the sport,
 // so `tint` does not recolour it, and neither does it recolour a baseball (the pickleballs, whose real colours vary, still take one).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { BALL_GOLF } from "../src/emblems/ball/ball.golf.ts";

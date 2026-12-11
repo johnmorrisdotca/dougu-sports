@@ -1,7 +1,7 @@
 // The printed pucks: the face is drawn on the top of the puck in 3D (it foreshortens, turns with the puck and is gone when the top is turned away), the text is our own vector lettering, an image from outside is
 // made safe, a signature is a pure function of its seed, and nothing the caller gives can break out of the markup or leave the box.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { arcPath, glyphOf, linePath, textWidth } from "../src/emblems/ball/ball.letters.ts";
@@ -226,23 +226,26 @@ test("the face option: an image, an emblem id, a flag code with or without a ren
   assert.equal(sameIds(puck({ emblem: "nothing:here" })), sameIds(puck({})), "an unknown emblem is ignored");
   assert.equal(puck({ emblem: "puck:usa" }).includes("undefined"), false);
   // Flags: ca and us are drawn here; another code goes through the caller's renderer, which is given the code and a request (a shape, a size and a theme).
-  const calls: unknown[][] = [];
+  const calls: Parameters<D.FlagRenderer>[] = [];
   const flags: D.FlagRenderer = (code, o) => {
     calls.push([code, o]);
     return `<svg viewBox="0 0 4 3"><rect width="4" height="3" fill="#ffffff"/><circle cx="2" cy="1.5" r="0.9" fill="#bc002d"/></svg>`;
   };
   const jp = puck({ flag: "jp", text: "JAPAN" }, "puck:souvenir", flags);
   assert.ok(jp.includes("#bc002d"));
-  assert.deepEqual(calls[0]?.[0], "jp");
-  assert.deepEqual(Object.keys(calls[0]?.[1] as object).sort(), ["shape", "size", "theme"]);
+  const firstCall = calls[0];
+  assert.ok(firstCall);
+  const [code, request] = firstCall;
+  assert.deepEqual(code, "jp");
+  assert.deepEqual(Object.keys(request).sort(), ["shape", "size", "theme"]);
   // The request is the one taisen-brackets makes: a shape of round, square or rect, a size, and a theme of inherit, light or dark.
-  assert.ok(["round", "square", "rect"].includes((calls[0]?.[1] as { shape: string }).shape));
-  assert.equal(typeof (calls[0]?.[1] as { size: number }).size, "number");
-  assert.equal((calls[0]?.[1] as { theme: string }).theme, "inherit");
+  assert.ok(["round", "square", "rect"].includes(request.shape));
+  assert.equal(typeof request.size, "number");
+  assert.equal(request.theme, "inherit");
   D.renderEmblem("puck:souvenir", { face: { flag: "jp" }, flags, theme: "dark" });
-  assert.equal((calls.at(-1)?.[1] as { theme: string }).theme, "dark");
+  assert.equal(calls.at(-1)?.[1].theme, "dark");
   D.renderEmblem("puck:souvenir", { face: { flag: "jp" }, flags, theme: "auto" });
-  assert.equal((calls.at(-1)?.[1] as { theme: string }).theme, "inherit");
+  assert.equal(calls.at(-1)?.[1].theme, "inherit");
   // A renderer returns null or undefined for a code it has no flag for: the built-in flag, or none.
   assert.ok(D.renderEmblem("puck:souvenir", { face: { flag: "ca" }, flags: () => null }).includes("#d52b1e"));
   assert.ok(!D.renderEmblem("puck:souvenir", { face: { flag: "jp" }, flags: () => undefined }).includes("#bc002d"));

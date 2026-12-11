@@ -1,7 +1,7 @@
 // A flat piece that turns is a slab, never a sheet: at every angle it has a body and an edge, edge on it is a band a few pixels wide and not a hairline, and from behind it is not an empty drawing.
 // Pixels are counted for real in a browser by e2e/silhouette.demo.ts; here the drawings are held to what makes them: the slices of the edge, their width on the screen, and what is on the back.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 

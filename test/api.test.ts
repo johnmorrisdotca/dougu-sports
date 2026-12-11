@@ -1,6 +1,6 @@
 // The composing API: labels, data addresses, sprite sheets, the equipment of a sport, the podium and the award case.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { encodeSvg } from "../src/emblems/emblem.uri.ts";

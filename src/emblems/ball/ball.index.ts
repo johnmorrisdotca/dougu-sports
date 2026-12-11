@@ -1,7 +1,7 @@
 // Every ball and implement, the way to draw one by id, to turn it, and to draw several at their true relative sizes. This file imports every ball; a consumer that wants one ball imports that ball's own
 // module (`BALL_SOCCER` and the others) and calls its `svg` or `frame`, and a bundler keeps only that.
 import type { BallFrameOptions, Piece, PieceOptions, PieceSize } from "./ball.core.ts";
-import { escape, num, resolveOptions, PIECE_INK } from "./ball.core.ts";
+import { escapeXml, num, resolveOptions, PIECE_INK } from "./ball.core.ts";
 import { BALL_AFL } from "./ball.afl.ts";
 import { BALL_BASKETBALL } from "./ball.basketball.ts";
 import { BALL_BASKETBALL_3X3 } from "./ball.basketball3x3.ts";
@@ -139,7 +139,7 @@ export function lineup(names: readonly string[], options?: LineupOptions): strin
     return out;
   });
   const title = `Balls at ${trueScale ? "their true relative sizes" : "one size"}: ${pieces.map((p) => p.en).join(", ")}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${num(width, 2)} ${num(height, 2)}" width="${num(width, 2)}" height="${num(height, 2)}" role="img"${colour === "" ? "" : ` color="${colour}"`}><title>${escape(title)}</title>${auto}${parts.join("")}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${num(width, 2)} ${num(height, 2)}" width="${num(width, 2)}" height="${num(height, 2)}" role="img"${colour === "" ? "" : ` color="${colour}"`}><title>${escapeXml(title)}</title>${auto}${parts.join("")}</svg>`;
 }
 
 export { PUCKS };

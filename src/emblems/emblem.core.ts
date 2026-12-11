@@ -220,7 +220,7 @@ export function mix(rgb: Rgb, amount: number): string {
 }
 
 /** Text made safe to write between tags and inside a double-quoted attribute. */
-export const escape = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const escapeXml = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
  * The `<title>` of a finished drawing, as the options ask: a string is the title (escaped), `false` drops it and hides the drawing from a screen reader, and `locale: "ja"` writes the Japanese name. With none
@@ -233,7 +233,7 @@ export function relabel(svg: string, en: string, ja: string, o: { locale?: unkno
   const custom = typeof title === "string" && title.trim() !== "";
   if (!custom && !japanese) return svg;
   const text = custom ? (title as string).trim().slice(0, 300) : ja;
-  const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(text)}</title>`);
+  const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeXml(text)}</title>`);
   return custom ? titled : titled.replace(' role="img"', ' role="img" lang="ja"');
 }
 
@@ -383,7 +383,7 @@ export function wrap(o: { title: string; size: number; style: EmblemStyle; theme
   const stroke = o.width ?? (o.style === "line" ? 2.6 : 2.2);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.box ?? "0 0 64 64"}" width="${o.size}" height="${o.size}" role="img"${colour === "" ? "" : ` color="${colour}"`}>` +
-    `<title>${escape(o.title)}</title>${auto}${o.defs ?? ""}<g fill="none" stroke="${ink}" stroke-width="${n2(stroke)}" stroke-linejoin="round" stroke-linecap="round">${o.body}</g></svg>`
+    `<title>${escapeXml(o.title)}</title>${auto}${o.defs ?? ""}<g fill="none" stroke="${ink}" stroke-width="${n2(stroke)}" stroke-linejoin="round" stroke-linecap="round">${o.body}</g></svg>`
   );
 }
 

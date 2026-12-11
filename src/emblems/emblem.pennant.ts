@@ -1,7 +1,7 @@
 // A championship pennant: a long triangle of felt on a dowel, with an edge sewn in a second colour and the words and the year in felt letters. Drawn felt-flat in `metal` and `color` (the fibres are a
 // faint speckle, the `metal` style adds a soft light), and as one outline in `line`. Turned, it flips like a coin and shows its back, which is plain felt and the stitching, with the dowel on the other
 // side. Imports the core, the text widths of the engraving helpers and the coin-flip turn.
-import { type Emblem, type EmblemOptions, type FrameOptions, type Rgb, degrees, escape, hexOf, mix, n2, readColour, resolve, wrap } from "./emblem.core.ts";
+import { type Emblem, type EmblemOptions, type FrameOptions, type Rgb, degrees, escapeXml, hexOf, mix, n2, readColour, resolve, wrap } from "./emblem.core.ts";
 import { engravingOf, widthOf } from "./emblem.engrave.ts";
 import { flipSvg } from "./emblem.flip.ts";
 
@@ -60,7 +60,7 @@ function draw(title: string, o: EmblemOptions | undefined, back: boolean): strin
   const text = back ? [] : lettering(rows);
   if (text.length > 0) {
     body += `<g font-family="${FONT}" font-weight="800" fill="${line ? "currentColor" : ink}" stroke="none">${text
-      .map((t) => `<text x="${n2(t.x)}" y="${n2(t.y)}" font-size="${n2(t.size)}" textLength="${n2(t.width)}" lengthAdjust="spacingAndGlyphs">${escape(t.text)}</text>`)
+      .map((t) => `<text x="${n2(t.x)}" y="${n2(t.y)}" font-size="${n2(t.size)}" textLength="${n2(t.width)}" lengthAdjust="spacingAndGlyphs">${escapeXml(t.text)}</text>`)
       .join("")}</g>`;
   }
   body += "</g>";

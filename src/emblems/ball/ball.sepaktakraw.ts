@@ -50,7 +50,7 @@ export const BALL_SEPAK_TAKRAW = /* @__PURE__ */ defineBall({
       const over: Array<[V3, V3]> = [];
       for (let i = 0; i < AXES.length; i++) {
         for (let j = i + 1; j < AXES.length; j++) {
-          crossings(i, j).forEach((c, k) => over.push([AXES[(i + j + k) % 2 === 0 ? i : j], c]));
+      crossings(i, j).forEach((c, k) => { over.push([AXES[(i + j + k) % 2 === 0 ? i : j], c]); });
         }
       }
       out += band(over.map(([a, c]) => piece(a, c)), false);

@@ -1,7 +1,7 @@
 // Engraving: text cut into a face. A plate is a box on a flat face; its lines are fitted to it (the biggest size at which the longest line and the stack of lines both fit), and the ink is chosen
 // to read at 4.5 to 1 on the metal under it, the same way a crest's letters are. A plinth is a band round a body of revolution: its letters are set one by one at their angle round it, so the
 // text foreshortens, goes behind the edge and comes round as the body turns. Imports only the core.
-import { type EmblemOptions, type Engraving, type Rgb, clean, escape, lum, mix, n2, readColour } from "./emblem.core.ts";
+import { type EmblemOptions, type Engraving, type Rgb, clean, escapeXml, lum, mix, n2, readColour } from "./emblem.core.ts";
 
 /** A box on a flat face: its centre and its size (`w` along the text), and for a plate that runs up or down a side, the turn of the text in degrees about the centre. */
 export interface Plate {
@@ -92,7 +92,7 @@ export function plateMarkup(candidates: readonly (readonly Line[])[], plate: Pla
   const best = fits.reduce((a, b) => (b.score > a.score + 0.01 ? b : a));
   const text = (dx: number): string =>
     best.rows
-      .map((r) => `<text x="${n2(plate.x + dx)}" y="${n2(r.y + dx)}" font-size="${n2(r.size)}" textLength="${n2(r.width)}" lengthAdjust="spacingAndGlyphs">${escape(r.text)}</text>`)
+      .map((r) => `<text x="${n2(plate.x + dx)}" y="${n2(r.y + dx)}" font-size="${n2(r.size)}" textLength="${n2(r.width)}" lengthAdjust="spacingAndGlyphs">${escapeXml(r.text)}</text>`)
       .join("");
   const head = `font-family="${FONT}" font-weight="800" text-anchor="middle" stroke="none"`;
   const glint = style === "metal" ? `<g ${head} fill="${mix(main, 0.7)}" fill-opacity=".7">${text(0.3)}</g>` : "";
@@ -123,7 +123,7 @@ export function cylinderText(text: string, radius: number, height: number, ink: 
     if (ch === " ") continue;
     const [x, y, depth] = place(deg);
     if (depth < 0.14) continue;
-    out += `<text transform="translate(${n2(x)} ${n2(y + size * 0.36)}) scale(${n2(depth)} 1)">${escape(ch)}</text>`;
+    out += `<text transform="translate(${n2(x)} ${n2(y + size * 0.36)}) scale(${n2(depth)} 1)">${escapeXml(ch)}</text>`;
   }
   return out === "" ? "" : `<g font-family="${FONT}" font-weight="800" text-anchor="middle" font-size="${n2(size)}" fill="${ink}" fill-opacity=".92" stroke="none">${out}</g>`;
 }
@@ -141,7 +141,7 @@ export function sideText(text: string, chord: number, height: number, ink: strin
     const u = 0.5 + (run + w / 2) / chord;
     run += w;
     if (ch === " ") continue;
-    out += `<text transform="matrix(${n2(depth)} ${n2(slope * depth)} 0 1 ${n2(a[0] + (b[0] - a[0]) * u)} ${n2(a[1] + (b[1] - a[1]) * u + size * 0.36)})">${escape(ch)}</text>`;
+    out += `<text transform="matrix(${n2(depth)} ${n2(slope * depth)} 0 1 ${n2(a[0] + (b[0] - a[0]) * u)} ${n2(a[1] + (b[1] - a[1]) * u + size * 0.36)})">${escapeXml(ch)}</text>`;
   }
   return `<g font-family="${FONT}" font-weight="800" text-anchor="middle" font-size="${n2(size)}" fill="${ink}" fill-opacity=".92" stroke="none">${out}</g>`;
 }

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "linter": {
+    "domains": { "react": "recommended" }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/index.html"],
+      "linter": {
+        "rules": {
+          "a11y": { "useSemanticElements": "off", "noNoninteractiveTabindex": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["examples/svelte/DouguEmblem.svelte"],
+      "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } }
+    },
+    {
+      "includes": ["scripts/docs-site.mjs"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noEmptyBlockStatements": "off", "useIterableCallbackReturn": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/family-template.mjs"],
+      "linter": { "rules": { "suspicious": { "noShadowRestrictedNames": "off" } } }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // An SVG that comes from outside, made safe to put inside a drawing: a strict allow-list, never a deny-list. The text is taken apart into tags; only the shapes, groups, gradients and clip paths survive, with only
 // the attributes a drawing needs and values that cannot carry a script, an address or an entity. Everything else (script, style, text, image, use, foreignObject, filters, links, event handlers, `style`) is dropped
-// with whatever it holds. Ids are renamed under a prefix so two drawings in a page cannot reach each other's gradients. Imports only the core's escape.
-import { escape } from "./ball.core.ts";
+// with whatever it holds. Ids are renamed under a prefix so two drawings in a page cannot reach each other's gradients. Imports only the core's escapeXml.
+import { escapeXml } from "./ball.core.ts";
 
 /** A drawing made safe: the box of its coordinates and the markup of what it holds. */
 export interface SafeImage {
@@ -117,7 +117,7 @@ export function safeImage(source: unknown, prefix: string): SafeImage | undefine
       if (v === undefined) continue;
       seen.add(key);
       kept[key] = v;
-      written += ` ${key}="${escape(v)}"`;
+      written += ` ${key}="${escapeXml(v)}"`;
     }
     list.push({ kind: selfClosed ? "self" : "open", name, attrs: kept });
     out += `<${name}${written}${selfClosed ? "/>" : ">"}`;

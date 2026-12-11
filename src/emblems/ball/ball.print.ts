@@ -2,7 +2,7 @@
 // carried onto the sphere with an equal-distance map, so every line of it curves with the ball and turns with it. Everything is our own drawing: our own cursive script (ball.script.ts), our own block
 // lettering (ball.letters.ts), our own stars and circled letter, and no maker's, league's or team's name or mark; a logo and a mark of the caller's own are drawn from the SVG they give, made safe first.
 // Imports only this folder's helpers.
-import { type Piece, escape, hashOf, hexOf, readColour } from "./ball.core.ts";
+import { type Piece, escapeXml, hashOf, hexOf, readColour } from "./ball.core.ts";
 import { contrast } from "./ball.contrast.ts";
 import { type PrintOptions, hasPrint } from "./ball.core.ts";
 import type { BallSpec, HomeFrame, Surface } from "./ball.engine.ts";
@@ -395,7 +395,7 @@ function labelLayers(s: Surface, parts: Parts, map: PlaneMap, W: number, ink: st
 }
 
 /** What `printLayers` was given, for the id of a drawing (so two prints of one ball have their own definitions). */
-export const printKey = (p: PrintOptions | undefined): string => (p === undefined ? "" : escape(hashOf(JSON.stringify(p))));
+export const printKey = (p: PrintOptions | undefined): string => (p === undefined ? "" : escapeXml(hashOf(JSON.stringify(p))));
 
 /**
  * A ball that can be printed. The balls themselves carry no printing code (a ball bundled alone stays small): `renderEmblem` and the registry use this, and so can you for one ball taken from its own module:

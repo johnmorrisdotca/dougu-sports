@@ -2,7 +2,7 @@
 // was before the holes were made: the hashes below are of the drawings of version 0.14.0, and the pickleball's line style, which still draws marks, is among them.
 import { createHash } from "node:crypto";
 
-import { describe, expect, it } from "./vitest-shim.ts";
+import { describe, expect, it } from "vitest";
 import { BALLS, ballOf } from "../src/emblems/ball/ball.index.ts";
 import { rotation, spread } from "../src/emblems/ball/ball.math.ts";
 import { BALL_PICKLEBALL_INDOOR, BALL_PICKLEBALL_OUTDOOR } from "../src/emblems/ball/ball.pickleball.ts";

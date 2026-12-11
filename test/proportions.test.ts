@@ -2,7 +2,7 @@
 // page), in a box where 92 units are its `extentMm` (the scale `lineup` draws at), and what comes out is read off the drawn geometry: the clip outline of a ball, the side faces of a puck or a stone, the
 // feathers of a shuttlecock. It is held to the rulebook's figures in `size`, so a drawing cannot drift from the rule the way a constant that only agreed with itself could (the puck was drawn one sixth as
 // thick as it is wide, not one third, while its metadata was right).
-import { describe, expect, it } from "./vitest-shim.ts";
+import { describe, expect, it } from "vitest";
 import { BALLS, PUCKS, lineup } from "../src/emblems/ball/ball.index.ts";
 import { EMBLEM_IDS, emblemInfo } from "../src/index.ts";
 import { expected, measure } from "./measure.ts";

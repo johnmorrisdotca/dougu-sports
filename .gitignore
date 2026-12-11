@@ -10,3 +10,6 @@ playwright-report/
 scripts/dougu/.cache/
 .docs-examples/
 .usage/
+coverage/
+.env*
+!.env.example

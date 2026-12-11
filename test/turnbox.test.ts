@@ -2,7 +2,7 @@
 // for every frame of one emblem, so the drawing does not change size or jump as it turns. The ink is measured from the finished SVG (test/svgbox.ts: every path, circle and ellipse with its stroke, its
 // transforms, its clip and the rim a flip adds), never from the numbers the emblems were drawn from.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import * as D from "../src/index.ts";
 import { type TurnContainer } from "../src/turn-control.ts";
@@ -35,7 +35,7 @@ test("the ink of a drawing is measured from its paths, strokes, transforms and c
   const near = (a: number, b: number): void => assert.ok(Math.abs(a - b) < 0.05, `${a} is not ${b}`);
   // A circle and the half of its stroke.
   let ink = inkBox(wrap('<circle cx="32" cy="32" r="10"/>')) as Box;
-  [ink.x0, ink.y0, ink.x1, ink.y1].forEach((v, i) => near(v, [21, 21, 43, 43][i] as number));
+  [ink.x0, ink.y0, ink.x1, ink.y1].forEach((v, i) => { near(v, [21, 21, 43, 43][i] as number); });
   // A curve is measured at its bend, not at its control point: a quadratic from (0,0) over (10,20) to (20,0) rises to y = 10.
   ink = inkBox(wrap('<path d="M0 0Q10 20 20 0"/>')) as Box;
   near(ink.y1, 11);
@@ -50,7 +50,8 @@ test("the ink of a drawing is measured from its paths, strokes, transforms and c
   near(ink.x1, 30 + 0.5);
   // A clip path cuts a group; a fill of none and a stroke of none paints nothing.
   ink = inkBox(`<svg viewBox="0 0 64 64"><defs><clipPath id="c"><circle cx="32" cy="32" r="8"/></clipPath></defs><g clip-path="url(#c)"><rect x="0" y="0" width="64" height="64" fill="#000"/></g></svg>`) as Box;
-  [ink.x0, ink.x1].forEach((v, i) => near(v, [24, 40][i] as number));
+  near(ink.x0, 24);
+  near(ink.x1, 40);
   assert.equal(inkBox(`<svg viewBox="0 0 64 64"><path d="M0 0H64" fill="none" stroke="none"/></svg>`), undefined);
   // The rim of a flip: a filter that offsets a copy widens the box on that side.
   ink = inkBox(`<svg viewBox="0 0 64 64"><defs><filter id="f" x="-10" y="0" width="100" height="64" filterUnits="userSpaceOnUse"><feOffset dx="-3" dy="0"/></filter></defs><g filter="url(#f)"><rect x="20" y="20" width="10" height="10" fill="#000"/></g></svg>`) as Box;
@@ -100,7 +101,7 @@ test("no turned frame is cut off, at any yaw, pitch or roll, in any style, and e
   }
   assert.deepEqual(cut, []);
   for (const [id, seen] of boxes) assert.equal(seen.size, 1, `${id} changes its box as it turns: ${[...seen].join(" | ")}`);
-});
+}, 120_000);
 
 test("a frame is in the box of the turn, the same box as the still drawing asked for it, and a frame can ask for the still's own box", () => {
   for (const id of D.EMBLEM_IDS) {
@@ -144,15 +145,15 @@ test("a box a model declares is needed and is no bigger than its drawings need",
   // Every cup that is a body of revolution has a turn box, and the ones that are not have none to speak of.
   for (const id of D.EMBLEM_IDS.filter((x) => kindOf(x) === "lathe")) assert.ok(declared.includes(id), `${id} has no turn box`);
   assert.ok(declared.length >= 20, declared.join(" "));
-});
+}, 120_000);
 
 /** A small fake element, as in turn-control.test.ts. */
 class Fake implements TurnContainer {
   innerHTML = "";
   style = { touchAction: "", userSelect: "", cursor: "", webkitUserSelect: "" };
   attributes = new Map<string, string>();
-  addEventListener(): void {}
-  removeEventListener(): void {}
+  addEventListener(): void { /* This fake only checks the drawing. */ }
+  removeEventListener(): void { /* This fake stores no listeners. */ }
   getAttribute(name: string): string | null {
     return this.attributes.get(name) ?? null;
   }

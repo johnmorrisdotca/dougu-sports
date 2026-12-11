@@ -73,10 +73,9 @@ export function flattenPath(d: string, steps = 10): Array<{ pts: P2[]; closed: b
   const tok = /([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)/gi;
   const items: Array<string | number> = [];
   // Arc flags may be written with no space after them ("a1 1 0 00.5.5"); the tokens are read by hand where an arc is.
-  let m: RegExpExecArray | null;
   let i = 0;
   const upper = (c: string): string => c.toUpperCase();
-  while ((m = tok.exec(d)) !== null) {
+  for (const m of d.matchAll(tok)) {
     if (m[1] !== undefined) items.push(m[1]);
     else items.push(Number(m[2]));
     i++;
@@ -165,7 +164,7 @@ export function flattenPath(d: string, steps = 10): Array<{ pts: P2[]; closed: b
     } else if (c === "A") {
       const [rx0, ry0, rot, large, sweep] = a as [number, number, number, number, number];
       const ex = ox + (a[5] as number), ey = oy + (a[6] as number);
-      arc(x, y, Math.abs(rx0), Math.abs(ry0), rot, large !== 0, sweep !== 0, ex, ey).forEach((p) => line(p[0], p[1]));
+      for (const [px, py] of arc(x, y, Math.abs(rx0), Math.abs(ry0), rot, large !== 0, sweep !== 0, ex, ey)) line(px, py);
     }
   }
   return subs;
