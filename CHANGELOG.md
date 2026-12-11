@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Move the demo's shared view controls to `@johnmorrisdotca/kazoku-ui` 1.3.3 and run the family's gesture check on the playground's emblem.
 - Add two turnable championship trophies: the 2002 Africa Cup of Nations trophy and the original Walter A. Brown Trophy.
 - Cite primary sources for 3x3 basketball and vintage ball specifications, and distinguish the practice baseballs' illustrative slot dimensions from published measurements.
 - Run the demo's flag generator as TypeScript with Node's built-in type stripping.
