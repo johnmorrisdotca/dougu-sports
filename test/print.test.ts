@@ -7,7 +7,7 @@ import * as D from "../src/index.ts";
 import { BALL_BASEBALL as PLAIN_BASEBALL } from "../src/emblems/ball/ball.baseball.ts";
 import { contrast, stitchFor } from "../src/emblems/ball/ball.contrast.ts";
 import { safeImage } from "../src/emblems/ball/ball.image.ts";
-import { flattenPath } from "../src/emblems/ball/ball.warp.ts";
+import { flattenPath, shapesOf } from "../src/emblems/ball/ball.warp.ts";
 import { scriptRuns, scriptWidth } from "../src/emblems/ball/ball.script.ts";
 import { wellFormed } from "./helpers.ts";
 
@@ -332,6 +332,42 @@ test("the SVG sanitiser and path flattening: shapes survive with their paint, an
   assert.ok(flattenPath("M0 0 L 1 e").length >= 1);
   assert.deepEqual(flattenPath(""), []);
   assert.deepEqual(flattenPath("L 5 5 junk"), [{ pts: [[0, 0], [5, 5]], closed: false }]);
+});
+
+test("a curved decal path follows relative commands and restarts at the closed subpath's origin", () => {
+  const [outline, open] = flattenPath("M1 2 5 2 h3 v4 q2 4 4 0 t4 0 c2 2 3 2 4 0 s3 -2 4 0 z m2 1 2 0");
+  assert.ok(outline?.closed);
+  assert.deepEqual(outline.pts.slice(0, 4), [[1, 2], [5, 2], [8, 2], [8, 6]]);
+  for (const end of [12, 16, 20, 24]) assert.ok(outline.pts.some(([x, y]) => x === end && y === 6));
+  assert.ok(outline.pts.some(([x, y]) => x > 8 && x < 12 && y > 6));
+  assert.ok(outline.pts.some(([x, y]) => x > 12 && x < 16 && y < 6));
+  assert.deepEqual(open, { pts: [[3, 3], [5, 3]], closed: false });
+});
+
+test("a curved SVG decal carries transforms, inherited paint and opacity into its projected outlines", () => {
+  const image = safeImage(`<svg viewBox="0 0 40 40">
+    <defs>
+      <linearGradient id="fade"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient>
+      <clipPath id="guide"><circle cx="5" cy="5" r="1"/></clipPath>
+    </defs>
+    <g transform="translate(10 20) rotate(90)" fill="url(#fade)" stroke="currentColor" stroke-width="2" opacity=".5">
+      <rect x="1" y="2" width="4" height="3" fill-opacity=".4" stroke-opacity=".6"/>
+      <line x1="0" y1="0" x2="5" y2="0" fill="none" transform="scale(2 3)"/>
+    </g>
+  </svg>`, "sample");
+  assert.ok(image);
+  const [rect, line, ...extra] = shapesOf(image, "#123456");
+  assert.deepEqual(extra, []);
+  assert.equal(rect.fill, "#800080");
+  assert.equal(rect.stroke, "#123456");
+  assert.equal(rect.fillOpacity, 0.2);
+  assert.equal(rect.strokeOpacity, 0.3);
+  assert.equal(rect.width, 2);
+  assert.deepEqual(rect.subs[0].pts.map((p) => p.map(Math.round)), [[8, 21], [8, 25], [5, 25], [5, 21]]);
+  assert.equal(line.fill, undefined);
+  assert.equal(line.stroke, rect.stroke);
+  assert.equal(line.subs[0].closed, false);
+  assert.deepEqual(line.subs[0].pts.map((p) => p.map(Math.round)), [[10, 20], [10, 30]]);
 });
 
 test("the options are on the emblem options of the typed API: a typed call compiles and the types are exported", () => {

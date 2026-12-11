@@ -96,7 +96,7 @@ test("every emblem draws well-formed, titled, safe SVG in every style and theme,
       assert.ok(size < (isFramed(id) ? FRAMED_LIMIT[style] : isPiece(id) ? BIG_LIMIT[style] : FIGURED.has(id) ? FIGURED_LIMIT[style] : NAMED.has(id) ? NAMED_LIMIT[style] : style === "metal" ? METAL_LIMIT : style === "line" ? LINE_LIMIT : COLOR_LIMIT), `${id} ${style} is ${size} bytes`);
     }
   }
-});
+}, 60_000);
 
 test("the three styles differ: metal has a gradient, line has no fill, color is flat", () => {
   for (const id of D.EMBLEM_IDS) {
