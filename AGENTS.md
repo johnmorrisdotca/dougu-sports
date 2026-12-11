@@ -54,4 +54,7 @@ Sports emblems (trophies, medals, crests, balls, gear) as SVG strings, with a de
 - Draw from public facts and measured photographs, never copy or trace artwork; no real brand, league or sponsor marks.
 - One module per emblem (`src/emblems/<group>/<name>.ts`), exported by its id in capitals.
 - The TypeScript in `scripts/`, `test/`, `e2e/` and `demo/` uses only erasable syntax, with a `.ts` extension on every relative import (Node 22.18 or later runs it directly).
+- `pnpm lint` runs Biome with the shared Kazoku UI config and formatting disabled. `pnpm typecheck` runs strict TypeScript without emitting files.
+- `pnpm test --coverage` runs Vitest with V8 coverage of `src/`. Coverage thresholds in `vitest.config.ts` may only rise.
+- `TEST_PORT=7201 pnpm test:demo` runs the Playwright demo checks, including axe and Chromium screenshots. The screenshots use the Linux Playwright image pinned in CI. Use the port assigned to your worktree in place of 7201.
 - A docs page is in one language (`<name>.ja.md` for Japanese).

@@ -785,14 +785,16 @@ Dougu Sports is one of forty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install
-pnpm check          # lint, types, tests, the build and the packed package
+pnpm check          # Biome, strict TypeScript, build, Vitest coverage and the packed package
+pnpm test --coverage # run Vitest with the coverage floor for src/
 pnpm dev            # the demo on http://127.0.0.1:7200/
-pnpm test:demo      # the demo in a real browser
+TEST_PORT=7201 pnpm test:demo # Playwright, including screenshot comparisons and axe accessibility checks
 pnpm test:readme    # the README's and the docs' examples, and docs/gallery.md and docs/gallery.ja.md
 pnpm screenshots    # retake the README's pictures
 ```
 
 This package owns local ports 7200 to 7224 (see [CONTRIBUTING.md](./CONTRIBUTING.md)).
+The screenshot baselines use the Linux Playwright image pinned in CI. Run comparisons or update them in that image with the same Chromium version and fonts.
 
 ## Contributing
 

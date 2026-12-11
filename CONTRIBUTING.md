@@ -47,9 +47,10 @@ for a change a user would notice, and for one to the repository alone.
 ## Commands
 
 ```sh
-pnpm check          # lint, types, tests, the build and the packed package
+pnpm check          # Biome, strict TypeScript, build, Vitest coverage and the packed package
+pnpm test --coverage # verify the coverage floor for src/
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry, bundle one item
-pnpm test:demo      # build the demo and play it in a real browser at a phone's width and a desk's
+TEST_PORT=7201 pnpm test:demo # Playwright at phone and desk widths, with axe and screenshots
 pnpm test:readme    # run the examples of the README and of docs/ against the built package
 pnpm revisions      # after pnpm build: keep the revision ledger (scripts/revisions.json) from each id's reference drawing
 pnpm revisions --release   # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
@@ -57,6 +58,9 @@ pnpm gallery        # rewrite docs/gallery.md and docs/gallery.ja.md from the bu
 pnpm screenshots    # the README's pictures, into docs/images
 pnpm dev            # the demo on http://127.0.0.1:7200/ (and /gallery.html)
 ```
+
+Install the local browsers with `pnpm exec playwright install chromium webkit`. To update the screenshots, run
+`TEST_PORT=7201 pnpm test:demo e2e/quality.demo.ts --project=chromium-desk --update-snapshots` in the Linux Playwright image pinned in CI.
 
 ## Versions, revisions and ids
 

@@ -13,7 +13,7 @@ export default defineConfig({
   forbidOnly: true,
   reporter: "list",
   use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "reduce", locale: "en-US" },
-  webServer: { command: "node scripts/dev.ts", env: { PORT: String(port) }, url: `http://127.0.0.1:${port}/`, reuseExistingServer: false },
+  webServer: { command: "node scripts/dev.ts", env: { PORT: String(port), SERVE_SITE: "1" }, url: `http://127.0.0.1:${port}/`, reuseExistingServer: false },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

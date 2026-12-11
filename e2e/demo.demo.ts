@@ -196,8 +196,10 @@ test("the gallery lists every emblem with its id, finds one by a word, and copie
   await expect(page.locator(".cards li:not([hidden])").first().locator("code")).toContainText("trophy:hockey-cup");
   expect(await page.locator(".cards li:not([hidden])").count()).toBeLessThan(total);
   const card = page.locator("#trophy-hockey-cup");
-  await card.getByRole("button", { name: /Copy the id/ }).click();
-  await expect(card.getByRole("button", { name: /Copy the id/ })).toHaveText("Copied");
+  const copy = card.getByRole("button", { name: "Copy id", exact: true });
+  await expect(copy).toHaveAccessibleDescription("trophy:hockey-cup");
+  await copy.click();
+  await expect(card.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
   expect(errors).toEqual([]);
   await page.locator("#find").fill("");
   await expect(page.locator("#count")).toHaveText(`${total} of ${total} emblems`);

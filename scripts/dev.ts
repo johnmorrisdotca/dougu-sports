@@ -10,16 +10,27 @@ import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderCompos
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const port = Number(process.env.PORT ?? 7200);
+// Browser tests use the same files the Pages workflow publishes.
+const site = process.env.SERVE_SITE === "1";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".webp": "image/webp", ".png": "image/png" };
 
 createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
-  const rel = normalize(path === "/" ? "/index.html" : path).replace(/^([/\\])+/, "");
+  const rel = normalize(path.endsWith("/") ? `${path}index.html` : path).replace(/^([/\\])+/, "");
   const base = rel.startsWith("dist/") ? root : join(root, "demo");
-  const file = rel.startsWith("kazoku-ui/") ? join(root, "node_modules", "@johnmorrisdotca", "kazoku-ui", "dist", rel.slice("kazoku-ui/".length)) : join(base, rel);
+  const file = site ? join(root, "site", rel)
+    : rel.startsWith("kazoku-ui/") ? join(root, "node_modules", "@johnmorrisdotca", "kazoku-ui", "dist", rel.slice("kazoku-ui/".length))
+    : join(base, rel);
   if (!file.startsWith(root)) { response.writeHead(403).end("no"); return; }
   try {
-    const body = rel === "index.html" ? Buffer.from(renderIndex()) : rel === "gallery.html" ? Buffer.from(await renderGallery()) : rel === "compose.html" ? Buffer.from(renderCompose()) : rel === "brands.html" ? Buffer.from(renderBrands()) : rel === "family-backgrounds.js" ? Buffer.from(backgroundsModule()) : DEMO_SCRIPTS.some((name) => rel === `${name}.js`) ? Buffer.from(await demoScript(rel.slice(0, -3))) : await readFile(file);
+    const body = site ? await readFile(file)
+      : rel === "index.html" ? Buffer.from(renderIndex())
+      : rel === "gallery.html" ? Buffer.from(await renderGallery())
+      : rel === "compose.html" ? Buffer.from(renderCompose())
+      : rel === "brands.html" ? Buffer.from(renderBrands())
+      : rel === "family-backgrounds.js" ? Buffer.from(backgroundsModule())
+      : DEMO_SCRIPTS.some((name) => rel === `${name}.js`) ? Buffer.from(await demoScript(rel.slice(0, -3)))
+      : await readFile(file);
     response.writeHead(200, { "content-type": TYPES[extname(file) as keyof typeof TYPES] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
   } catch {
     response.writeHead(404, { "content-type": "text/plain" }).end("not found");

@@ -15,8 +15,9 @@ function card(id: D.EmblemId) {
   const cut = { engrave: "MVP 2026", engraveBack: "2026", size: 72 };
   const engraved = takes ? `<div class="turns engraved" role="group" aria-label="${esc(info.en)} engraved">${[0, 50, 180].map((yaw) => D.emblemFrame(id, { ...cut, yaw })).join("")}<small>engrave: "MVP 2026"</small></div>` : "";
   const call = `renderEmblem("${id}")`;
+  const anchor = esc(id.replace(":", "-"));
   const text = `${id} ${info.en} ${info.ja} ${info.kind} ${info.source} ${info.description?.en ?? ""} ${info.description?.ja ?? ""}`.toLowerCase();
-  return `<li id="${esc(id.replace(":", "-"))}" data-text="${esc(text)}"><h3>${esc(info.en)} <span lang="ja">${esc(info.ja)}</span></h3><p><code>${esc(id)}</code> · ${info.kind} · ${info.source}</p>${info.description === undefined ? "" : `<p class="about">${esc(info.description.en)}<br><span lang="ja">${esc(info.description.ja)}</span></p>`}<div class="styles">${styles}</div>${turns}${engraved}<p class="copies"><button type="button" class="fam-button copy" data-code="${esc(id)}" aria-label="Copy the id ${esc(id)}">Copy id</button> <button type="button" class="fam-button copy" data-code="${esc(call)}" aria-label="Copy the call for ${esc(id)}">Copy call</button></p></li>`;
+  return `<li id="${anchor}" data-text="${esc(text)}"><h3>${esc(info.en)} <span lang="ja">${esc(info.ja)}</span></h3><p><code id="${anchor}-id">${esc(id)}</code> · ${info.kind} · ${info.source}</p>${info.description === undefined ? "" : `<p class="about">${esc(info.description.en)}<br><span lang="ja">${esc(info.description.ja)}</span></p>`}<div class="styles">${styles}</div>${turns}${engraved}<p class="copies"><button type="button" class="fam-button copy" data-code="${esc(id)}" aria-describedby="${anchor}-id">Copy id</button> <button type="button" class="fam-button copy" data-code="${esc(call)}" aria-describedby="${anchor}-id">Copy call</button></p></li>`;
 }
 
 // The Japanese sports and budo are shown together, after the groups, each emblem once.
