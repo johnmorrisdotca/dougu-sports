@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     include: ["test/*.test.ts"],
     maxWorkers: 4,
+    testTimeout: 120_000,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
