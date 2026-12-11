@@ -12,23 +12,30 @@ test("the playground draws an emblem and does not scroll sideways", async ({ pag
   expect(errors).toEqual([]);
 });
 
-test("every emblem draws, in every style, and the address says which", async ({ page }) => {
-  // About a thousand clicks: a shared CI runner's WebKit takes well over a minute, so the limit is three minutes, not the ninety seconds `test.slow()` gives.
-  test.setTimeout(180_000);
-  await page.goto("/");
-  const ids = await page.locator("#emblem option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value));
-  expect(ids.length).toBeGreaterThanOrEqual(140);
-  // Choosing in the page is the same call as the address, and cheaper than a page load for each of a hundred and forty emblems.
-  for (const [index, id] of ids.entries()) {
-    await page.locator("#emblem").selectOption(id);
-    for (const style of ["metal", "line", "color"]) {
-      await page.locator(`#style button[data-value="${style}"]`).click();
-      await expect(page.locator("#stage-view > svg")).toBeVisible();
-      // The address follows (it is left out for the first emblem, the default; Safari allows a hundred changes of it in thirty seconds, so it is read for some of the emblems only).
-      if ([1, 12, 24].includes(index) && style === "color") await expect(page).toHaveURL(new RegExp(`[?&]id=${encodeURIComponent(id)}(&|$)`));
+const SHARDS = 4;
+for (let shard = 0; shard < SHARDS; shard++) {
+  test(`every emblem draws, in every style, and the address says which (part ${shard + 1} of ${SHARDS})`, async ({ page }) => {
+    // About a thousand clicks in all: a shared CI runner's WebKit takes minutes, so the emblems are shared between parallel tests and each has three minutes.
+    test.setTimeout(180_000);
+    await page.goto("/");
+    const ids = await page.locator("#emblem option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value));
+    expect(ids.length).toBeGreaterThanOrEqual(140);
+    // Choosing in the page is the same call as the address, and cheaper than a page load for each of a hundred and forty emblems.
+    for (const [index, id] of ids.entries()) {
+      if (index % SHARDS !== shard) continue;
+      await page.locator("#emblem").selectOption(id);
+      for (const style of ["metal", "line", "color"]) {
+        await page.locator(`#style button[data-value="${style}"]`).click();
+        await expect(page.locator("#stage-view > svg")).toBeVisible();
+        // The address follows (it is left out for the first emblem, the default; Safari allows a hundred changes of it in thirty seconds, so it is read for some of the emblems only).
+        if ([1, 12, 24].includes(index) && style === "color") await expect(page).toHaveURL(new RegExp(`[?&]id=${encodeURIComponent(id)}(&|$)`));
+      }
     }
-  }
-  expect(await noSideways(page)).toBe(true);
+    expect(await noSideways(page)).toBe(true);
+  });
+}
+
+test("the address itself draws one of each kind of emblem, and the controls write it", async ({ page }) => {
   // The address itself, for one of each kind of emblem.
   for (const id of ["trophy:hockey-cup", "medal:gold", "ball:rugby", "gear:hurley", "sport:nhl", "crest:shield"]) {
     for (const style of ["metal", "line", "color"]) {
