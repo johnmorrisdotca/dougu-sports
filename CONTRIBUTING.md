@@ -35,7 +35,7 @@ Bug reports and ideas go in the
   the runnable JavaScript examples in the README and the top-level `docs/` pages. It also checks that the README or gallery names every runtime export of the main entry. `pnpm test:usage` checks the guide examples in `examples/`.
 - **Option values and names are kebab case where they are words** (`"metal"`, `"line"`, `"color"`).
 - **Needs Node 22 or later** to use the package, and **22.18 or later** to work on it: the tests, the scripts (`scripts/*.ts`) and the demo's server run TypeScript directly with Node's own type stripping, with no `tsx` and no build step. So the TypeScript in `scripts/`, `test/`, `e2e/` and `demo/` uses only syntax that can be erased: no `enum`, no `namespace`, no constructor parameter properties (`erasableSyntaxOnly` rejects them), `import type` for types, and a `.ts` extension on every relative import. `pnpm typecheck` checks all of it. The demo's scripts (`demo/*.ts`) run in a browser, so `scripts/page.ts` builds them with esbuild into `.js`.
-- **Ports.** This package owns local ports 7200 to 7299 and nothing outside them. The demo's server is on 7200 (`scripts/dev.ts`),
+- **Ports.** This package owns local ports 7200 to 7224 and nothing outside them. The demo's server is on 7200 (`scripts/dev.ts`),
   the tests' on 7201 (`playwright.config.ts`; `TEST_PORT` names another, so that two worktrees do not meet), the picture script's on 7202, and any other server or worktree takes 7203 and up.
   Check with `lsof -iTCP:<port> -sTCP:LISTEN` first, and stop a server by its process id, never by name.
 

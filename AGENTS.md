@@ -41,7 +41,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/dougu-sports` |
 | Board | `modules` (Modules and misc; see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `dougu-sports` |
-| Ports | 7200 to 7299: 7200 the demo, 7201 the tests, 7202 the picture script, 7203 and up for a worktree |
+| Ports | 7200 to 7224: 7200 the demo, 7201 the tests, 7202 the picture script, 7203 and up for a worktree |
 | Checks before a push | `pnpm check`, `pnpm test:readme`, `pnpm test:demo` |
 | Release | `release.yml` → `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `dougu-sports` |
