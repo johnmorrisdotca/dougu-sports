@@ -1,7 +1,7 @@
 // Takes the README's pictures of the demo into docs/images, as webp made in the browser: the balls, the vintage balls, the trophies with the medals and crests, the famous trophies, the gear and the phone sheet (each light
 // and dark), the printed pucks, the judo suits from behind and the six steps of tying the belt (each light and dark) and four emblems turned. Every sheet stands on one of the family's shared backgrounds (scripts/family-backgrounds.ts, drawn in code, copied from taisen-brackets
 // and never edited here), in the dark or the light variant, and its labels take the ink the background returns, so they read. The grid runs edge to edge and every row is full.
-// It serves the demo on port 7210, or TEST_PORT (this package's own block, tests and tools from 7211 up) and stops the server it started. IMAGES_OUT writes somewhere else than docs/images; ONLY=name,name takes some.
+// It serves the demo on port 7202, or TEST_PORT (this package's own block, tests and tools from 7201 up) and stops the server it started. IMAGES_OUT writes somewhere else than docs/images; ONLY=name,name takes some.
 // It also takes the family's thumbnail, dark thumbnail and icon (docs/images/thumbnail.png, thumbnail-dark.png, icon.png; scripts/family-thumbnail.mjs): `--thumbnail` (or ONLY=thumbnail) takes only those three.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -37,7 +37,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const out = process.env.IMAGES_OUT ?? `${root}docs/images`;
 const only = process.argv.includes("--thumbnail") ? ["thumbnail"] : process.env.ONLY ? process.env.ONLY.split(",") : null;
 mkdirSync(out, { recursive: true });
-const port = Number(process.env.TEST_PORT ?? 7210);
+const port = Number(process.env.TEST_PORT ?? 7202);
 const server = spawn(process.execPath, ["scripts/dev.ts"], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: "ignore" });
 try {
   await new Promise<void>((resolve, reject) => {

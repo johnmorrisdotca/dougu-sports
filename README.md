@@ -792,7 +792,7 @@ pnpm test:readme    # the README's and the docs' examples, and docs/gallery.md a
 pnpm screenshots    # retake the README's pictures
 ```
 
-This package owns local ports 7200 to 7299 (see [CONTRIBUTING.md](./CONTRIBUTING.md)).
+This package owns local ports 7200 to 7224 (see [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
 ## Contributing
 
