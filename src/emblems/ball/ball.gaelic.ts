@@ -14,7 +14,7 @@ import { strips18 } from "./ball.family.panelled.ts";
 export const BALL_GAELIC_FOOTBALL = /* @__PURE__ */ defineBall({
   id: "ball:gaelic-football",
   en: "Gaelic football",
-  ja: "ゲーリックフットボール",
+  ja: "ゲーリックフットボール", fr: "Football gaélique",
   size: { extentMm: 219.6, diameterMm: 219.6, circumferenceMm: 690.0, massG: [480, 500], rule: "GAA Official Guide Part 2, Rules of Specification, Rule 4.4(ii)", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 28, pitch: 22, roll: 0 },
@@ -36,7 +36,7 @@ export const BALL_GAELIC_FOOTBALL = /* @__PURE__ */ defineBall({
 export const BALL_NETBALL = /* @__PURE__ */ defineBall({
   id: "ball:netball",
   en: "Netball",
-  ja: "ネットボール",
+  ja: "ネットボール", fr: "Ballon de netball",
   size: { extentMm: 222.8, diameterMm: 222.8, circumferenceMm: 700.0, massG: [400, 450], rule: "World Netball Rules of Netball, Rule 1 (Equipment: Ball), item 15 a-d", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 28, pitch: 22, roll: 0 },

@@ -12,7 +12,7 @@ const VIEW = { yaw: 30, pitch: 24, roll: 8 } as const;
 const GLOSS = { gloss: 0.8, shade: "#2a3450", grain: { f: 1.1, a: 0.16 } } as const;
 const lit = (s: Surface, seams: ReadonlyArray<readonly V3[]>, width = 0.45): string => s.strokes(seams, "#fff", width, { deco: true, opacity: 0.45, dx: 0.3, dy: 0.35 });
 
-const ball = (id: string, en: string, ja: string, spec: BallSpec) => defineBall({ id, en, ja, size: SOCCER_SIZE, spec });
+const ball = (id: string, en: string, ja: string, fr: string, spec: BallSpec) => defineBall({ id, en, ja, fr, size: SOCCER_SIZE, spec });
 
 /** The colours of a colourway: the ground, the main colour of the pattern (what `tint` replaces) and the colour of the pentagons or the second tone (what `accent` replaces). */
 interface Way {
@@ -175,7 +175,7 @@ const COBALT: Way = { ground: "#5b93e0", main: "#5b93e0", dark: "#15306a" };
  * console.log(BALL_SOCCER_STARS_BLUE.id, BALL_SOCCER_STARS_BLUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_STARS_BLUE = /* @__PURE__ */ ball("ball:soccer-stars-blue", "Soccer, stars, blue", "星柄・青", stars(BLUE));
+export const BALL_SOCCER_STARS_BLUE = /* @__PURE__ */ ball("ball:soccer-stars-blue", "Soccer, stars, blue", "星柄・青", "Soccer, étoiles, bleu", stars(BLUE));
 /**
  * The Soccer, stars, red emblem (星柄・赤 in Japanese): id `ball:soccer-stars-red`, a ball turned in 3D.
  * @example
@@ -184,7 +184,7 @@ export const BALL_SOCCER_STARS_BLUE = /* @__PURE__ */ ball("ball:soccer-stars-bl
  * console.log(BALL_SOCCER_STARS_RED.id, BALL_SOCCER_STARS_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_STARS_RED = /* @__PURE__ */ ball("ball:soccer-stars-red", "Soccer, stars, red", "星柄・赤", stars(RED));
+export const BALL_SOCCER_STARS_RED = /* @__PURE__ */ ball("ball:soccer-stars-red", "Soccer, stars, red", "星柄・赤", "Soccer, étoiles, rouge", stars(RED));
 /**
  * The Soccer, stars, night emblem (星柄・夜空 in Japanese): id `ball:soccer-stars-night`, a ball turned in 3D.
  * @example
@@ -193,7 +193,7 @@ export const BALL_SOCCER_STARS_RED = /* @__PURE__ */ ball("ball:soccer-stars-red
  * console.log(BALL_SOCCER_STARS_NIGHT.id, BALL_SOCCER_STARS_NIGHT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_STARS_NIGHT = /* @__PURE__ */ ball("ball:soccer-stars-night", "Soccer, stars, night", "星柄・夜空", stars(NIGHT));
+export const BALL_SOCCER_STARS_NIGHT = /* @__PURE__ */ ball("ball:soccer-stars-night", "Soccer, stars, night", "星柄・夜空", "Soccer, étoiles, nuit", stars(NIGHT));
 
 /**
  * The Soccer, hexagons, cyan emblem (六角形柄・シアン in Japanese): id `ball:soccer-hexagons-cyan`, a ball turned in 3D.
@@ -203,7 +203,7 @@ export const BALL_SOCCER_STARS_NIGHT = /* @__PURE__ */ ball("ball:soccer-stars-n
  * console.log(BALL_SOCCER_HEXAGONS_CYAN.id, BALL_SOCCER_HEXAGONS_CYAN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_HEXAGONS_CYAN = /* @__PURE__ */ ball("ball:soccer-hexagons-cyan", "Soccer, hexagons, cyan", "六角形柄・シアン", hexagons(CYAN));
+export const BALL_SOCCER_HEXAGONS_CYAN = /* @__PURE__ */ ball("ball:soccer-hexagons-cyan", "Soccer, hexagons, cyan", "六角形柄・シアン", "Soccer, hexagones, cyan", hexagons(CYAN));
 /**
  * The Soccer, hexagons, magenta emblem (六角形柄・マゼンタ in Japanese): id `ball:soccer-hexagons-magenta`, a ball turned in 3D.
  * @example
@@ -212,7 +212,7 @@ export const BALL_SOCCER_HEXAGONS_CYAN = /* @__PURE__ */ ball("ball:soccer-hexag
  * console.log(BALL_SOCCER_HEXAGONS_MAGENTA.id, BALL_SOCCER_HEXAGONS_MAGENTA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_HEXAGONS_MAGENTA = /* @__PURE__ */ ball("ball:soccer-hexagons-magenta", "Soccer, hexagons, magenta", "六角形柄・マゼンタ", hexagons(MAGENTA));
+export const BALL_SOCCER_HEXAGONS_MAGENTA = /* @__PURE__ */ ball("ball:soccer-hexagons-magenta", "Soccer, hexagons, magenta", "六角形柄・マゼンタ", "Soccer, hexagones, magenta", hexagons(MAGENTA));
 /**
  * The Soccer, hexagons, lime emblem (六角形柄・ライム in Japanese): id `ball:soccer-hexagons-lime`, a ball turned in 3D.
  * @example
@@ -221,7 +221,7 @@ export const BALL_SOCCER_HEXAGONS_MAGENTA = /* @__PURE__ */ ball("ball:soccer-he
  * console.log(BALL_SOCCER_HEXAGONS_LIME.id, BALL_SOCCER_HEXAGONS_LIME.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_HEXAGONS_LIME = /* @__PURE__ */ ball("ball:soccer-hexagons-lime", "Soccer, hexagons, lime", "六角形柄・ライム", hexagons(LIME));
+export const BALL_SOCCER_HEXAGONS_LIME = /* @__PURE__ */ ball("ball:soccer-hexagons-lime", "Soccer, hexagons, lime", "六角形柄・ライム", "Soccer, hexagones, lime", hexagons(LIME));
 
 /**
  * The Soccer, flames, fire emblem (炎柄・ファイア in Japanese): id `ball:soccer-flames-fire`, a ball turned in 3D.
@@ -231,7 +231,7 @@ export const BALL_SOCCER_HEXAGONS_LIME = /* @__PURE__ */ ball("ball:soccer-hexag
  * console.log(BALL_SOCCER_FLAMES_FIRE.id, BALL_SOCCER_FLAMES_FIRE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_FLAMES_FIRE = /* @__PURE__ */ ball("ball:soccer-flames-fire", "Soccer, flames, fire", "炎柄・ファイア", flames(FIRE, "#ffd21f"));
+export const BALL_SOCCER_FLAMES_FIRE = /* @__PURE__ */ ball("ball:soccer-flames-fire", "Soccer, flames, fire", "炎柄・ファイア", "Soccer, flammes, feu", flames(FIRE, "#ffd21f"));
 /**
  * The Soccer, flames, ice emblem (炎柄・アイス in Japanese): id `ball:soccer-flames-ice`, a ball turned in 3D.
  * @example
@@ -240,7 +240,7 @@ export const BALL_SOCCER_FLAMES_FIRE = /* @__PURE__ */ ball("ball:soccer-flames-
  * console.log(BALL_SOCCER_FLAMES_ICE.id, BALL_SOCCER_FLAMES_ICE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_FLAMES_ICE = /* @__PURE__ */ ball("ball:soccer-flames-ice", "Soccer, flames, ice", "炎柄・アイス", flames(ICE, "#c4e8ff"));
+export const BALL_SOCCER_FLAMES_ICE = /* @__PURE__ */ ball("ball:soccer-flames-ice", "Soccer, flames, ice", "炎柄・アイス", "Soccer, flammes, glace", flames(ICE, "#c4e8ff"));
 /**
  * The Soccer, flames, toxic emblem (炎柄・トキシック in Japanese): id `ball:soccer-flames-toxic`, a ball turned in 3D.
  * @example
@@ -249,7 +249,7 @@ export const BALL_SOCCER_FLAMES_ICE = /* @__PURE__ */ ball("ball:soccer-flames-i
  * console.log(BALL_SOCCER_FLAMES_TOXIC.id, BALL_SOCCER_FLAMES_TOXIC.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_FLAMES_TOXIC = /* @__PURE__ */ ball("ball:soccer-flames-toxic", "Soccer, flames, toxic", "炎柄・トキシック", flames(TOXIC, "#dcf23a"));
+export const BALL_SOCCER_FLAMES_TOXIC = /* @__PURE__ */ ball("ball:soccer-flames-toxic", "Soccer, flames, toxic", "炎柄・トキシック", "Soccer, flammes, toxique", flames(TOXIC, "#dcf23a"));
 
 /**
  * The Soccer, chevrons, red emblem (シェブロン柄・赤 in Japanese): id `ball:soccer-chevrons-red`, a ball turned in 3D.
@@ -259,7 +259,7 @@ export const BALL_SOCCER_FLAMES_TOXIC = /* @__PURE__ */ ball("ball:soccer-flames
  * console.log(BALL_SOCCER_CHEVRONS_RED.id, BALL_SOCCER_CHEVRONS_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_CHEVRONS_RED = /* @__PURE__ */ ball("ball:soccer-chevrons-red", "Soccer, chevrons, red", "シェブロン柄・赤", chevrons(CHEV_RED));
+export const BALL_SOCCER_CHEVRONS_RED = /* @__PURE__ */ ball("ball:soccer-chevrons-red", "Soccer, chevrons, red", "シェブロン柄・赤", "Soccer, chevrons, rouge", chevrons(CHEV_RED));
 /**
  * The Soccer, chevrons, green emblem (シェブロン柄・緑 in Japanese): id `ball:soccer-chevrons-green`, a ball turned in 3D.
  * @example
@@ -268,7 +268,7 @@ export const BALL_SOCCER_CHEVRONS_RED = /* @__PURE__ */ ball("ball:soccer-chevro
  * console.log(BALL_SOCCER_CHEVRONS_GREEN.id, BALL_SOCCER_CHEVRONS_GREEN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_CHEVRONS_GREEN = /* @__PURE__ */ ball("ball:soccer-chevrons-green", "Soccer, chevrons, green", "シェブロン柄・緑", chevrons(CHEV_GREEN));
+export const BALL_SOCCER_CHEVRONS_GREEN = /* @__PURE__ */ ball("ball:soccer-chevrons-green", "Soccer, chevrons, green", "シェブロン柄・緑", "Soccer, chevrons, vert", chevrons(CHEV_GREEN));
 /**
  * The Soccer, chevrons, blue emblem (シェブロン柄・青 in Japanese): id `ball:soccer-chevrons-blue`, a ball turned in 3D.
  * @example
@@ -277,7 +277,7 @@ export const BALL_SOCCER_CHEVRONS_GREEN = /* @__PURE__ */ ball("ball:soccer-chev
  * console.log(BALL_SOCCER_CHEVRONS_BLUE.id, BALL_SOCCER_CHEVRONS_BLUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_CHEVRONS_BLUE = /* @__PURE__ */ ball("ball:soccer-chevrons-blue", "Soccer, chevrons, blue", "シェブロン柄・青", chevrons(CHEV_BLUE));
+export const BALL_SOCCER_CHEVRONS_BLUE = /* @__PURE__ */ ball("ball:soccer-chevrons-blue", "Soccer, chevrons, blue", "シェブロン柄・青", "Soccer, chevrons, bleu", chevrons(CHEV_BLUE));
 
 /**
  * The Soccer, swirl, blue emblem (渦巻き柄・青 in Japanese): id `ball:soccer-swirl-blue`, a ball turned in 3D.
@@ -287,7 +287,7 @@ export const BALL_SOCCER_CHEVRONS_BLUE = /* @__PURE__ */ ball("ball:soccer-chevr
  * console.log(BALL_SOCCER_SWIRL_BLUE.id, BALL_SOCCER_SWIRL_BLUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_SWIRL_BLUE = /* @__PURE__ */ ball("ball:soccer-swirl-blue", "Soccer, swirl, blue", "渦巻き柄・青", swirl(SWIRL_BLUE));
+export const BALL_SOCCER_SWIRL_BLUE = /* @__PURE__ */ ball("ball:soccer-swirl-blue", "Soccer, swirl, blue", "渦巻き柄・青", "Soccer, tourbillon, bleu", swirl(SWIRL_BLUE));
 /**
  * The Soccer, swirl, red emblem (渦巻き柄・赤 in Japanese): id `ball:soccer-swirl-red`, a ball turned in 3D.
  * @example
@@ -296,7 +296,7 @@ export const BALL_SOCCER_SWIRL_BLUE = /* @__PURE__ */ ball("ball:soccer-swirl-bl
  * console.log(BALL_SOCCER_SWIRL_RED.id, BALL_SOCCER_SWIRL_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_SWIRL_RED = /* @__PURE__ */ ball("ball:soccer-swirl-red", "Soccer, swirl, red", "渦巻き柄・赤", swirl(SWIRL_RED));
+export const BALL_SOCCER_SWIRL_RED = /* @__PURE__ */ ball("ball:soccer-swirl-red", "Soccer, swirl, red", "渦巻き柄・赤", "Soccer, tourbillon, rouge", swirl(SWIRL_RED));
 /**
  * The Soccer, swirl, teal emblem (渦巻き柄・ティール in Japanese): id `ball:soccer-swirl-teal`, a ball turned in 3D.
  * @example
@@ -305,7 +305,7 @@ export const BALL_SOCCER_SWIRL_RED = /* @__PURE__ */ ball("ball:soccer-swirl-red
  * console.log(BALL_SOCCER_SWIRL_TEAL.id, BALL_SOCCER_SWIRL_TEAL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_SWIRL_TEAL = /* @__PURE__ */ ball("ball:soccer-swirl-teal", "Soccer, swirl, teal", "渦巻き柄・ティール", swirl(SWIRL_TEAL));
+export const BALL_SOCCER_SWIRL_TEAL = /* @__PURE__ */ ball("ball:soccer-swirl-teal", "Soccer, swirl, teal", "渦巻き柄・ティール", "Soccer, tourbillon, sarcelle", swirl(SWIRL_TEAL));
 
 /**
  * The Soccer, metallic, gold emblem (メタリック・金 in Japanese): id `ball:soccer-metallic-gold`, a ball turned in 3D.
@@ -315,7 +315,7 @@ export const BALL_SOCCER_SWIRL_TEAL = /* @__PURE__ */ ball("ball:soccer-swirl-te
  * console.log(BALL_SOCCER_METALLIC_GOLD.id, BALL_SOCCER_METALLIC_GOLD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_METALLIC_GOLD = /* @__PURE__ */ ball("ball:soccer-metallic-gold", "Soccer, metallic, gold", "メタリック・金", metallic(GOLD));
+export const BALL_SOCCER_METALLIC_GOLD = /* @__PURE__ */ ball("ball:soccer-metallic-gold", "Soccer, metallic, gold", "メタリック・金", "Soccer, métallisé, or", metallic(GOLD));
 /**
  * The Soccer, metallic, silver emblem (メタリック・銀 in Japanese): id `ball:soccer-metallic-silver`, a ball turned in 3D.
  * @example
@@ -324,7 +324,7 @@ export const BALL_SOCCER_METALLIC_GOLD = /* @__PURE__ */ ball("ball:soccer-metal
  * console.log(BALL_SOCCER_METALLIC_SILVER.id, BALL_SOCCER_METALLIC_SILVER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_METALLIC_SILVER = /* @__PURE__ */ ball("ball:soccer-metallic-silver", "Soccer, metallic, silver", "メタリック・銀", metallic(SILVER));
+export const BALL_SOCCER_METALLIC_SILVER = /* @__PURE__ */ ball("ball:soccer-metallic-silver", "Soccer, metallic, silver", "メタリック・銀", "Soccer, métallisé, argent", metallic(SILVER));
 /**
  * The Soccer, metallic, cobalt emblem (メタリック・コバルト in Japanese): id `ball:soccer-metallic-cobalt`, a ball turned in 3D.
  * @example
@@ -333,4 +333,4 @@ export const BALL_SOCCER_METALLIC_SILVER = /* @__PURE__ */ ball("ball:soccer-met
  * console.log(BALL_SOCCER_METALLIC_COBALT.id, BALL_SOCCER_METALLIC_COBALT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_METALLIC_COBALT = /* @__PURE__ */ ball("ball:soccer-metallic-cobalt", "Soccer, metallic, cobalt", "メタリック・コバルト", metallic(COBALT));
+export const BALL_SOCCER_METALLIC_COBALT = /* @__PURE__ */ ball("ball:soccer-metallic-cobalt", "Soccer, metallic, cobalt", "メタリック・コバルト", "Soccer, métallisé, cobalt", metallic(COBALT));

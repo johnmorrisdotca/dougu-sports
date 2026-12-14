@@ -39,7 +39,7 @@ const TAKRAW_MESH = ((): string => {
  * console.log(GEAR_TAKRAW_NET.id, GEAR_TAKRAW_NET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_TAKRAW_NET = /* @__PURE__ */ drawn("gear:takraw-net", "Sepak takraw net", "セパタクローのネット", {
+export const GEAR_TAKRAW_NET = /* @__PURE__ */ drawn("gear:takraw-net", "Sepak takraw net", "セパタクローのネット", "Filet de sepak takraw", {
   main: "#f4f1ea",
   accent: "#c8202c",
   parts: [
@@ -85,7 +85,7 @@ const NETBALL_MESH = ((): string => {
  * console.log(GEAR_NETBALL_POST.id, GEAR_NETBALL_POST.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_NETBALL_POST = /* @__PURE__ */ drawn("gear:netball-post", "Netball goalpost", "ネットボールのポスト", {
+export const GEAR_NETBALL_POST = /* @__PURE__ */ drawn("gear:netball-post", "Netball goalpost", "ネットボールのポスト", "Poteau de netball", {
   main: "#2b6cb5",
   accent: "#d9dde2",
   parts: [
@@ -124,7 +124,7 @@ const teqLeg = (t: number): string => `M${f(TEQ_X0 + 3000 * TEQ_S * t)} ${f(TEQ_
  * console.log(GEAR_TEQBALL_TABLE.id, GEAR_TEQBALL_TABLE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_TEQBALL_TABLE = /* @__PURE__ */ drawn("gear:teqball-table", "Teqball table", "テックボールのテーブル", {
+export const GEAR_TEQBALL_TABLE = /* @__PURE__ */ drawn("gear:teqball-table", "Teqball table", "テックボールのテーブル", "Table de teqball", {
   main: "#3f7fb5",
   accent: "#e9eef2",
   parts: [

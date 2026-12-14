@@ -5,11 +5,12 @@ import { norm } from "./ball.math.ts";
 import type { Piece } from "./ball.core.ts";
 import type { BallSpec } from "./ball.engine.ts";
 
-function squash(id: string, en: string, ja: string, colour: string, count: 1 | 2, size: BallDef["size"]): Piece<BallSpec> {
+function squash(id: string, en: string, ja: string, fr: string, colour: string, count: 1 | 2, size: BallDef["size"]): Piece<BallSpec> {
   return defineBall({
     id,
     en,
     ja,
+    fr,
     size,
     spec: {
       view: { yaw: -18, pitch: 18, roll: 0 },
@@ -32,7 +33,7 @@ const SIZE: BallDef["size"] = { extentMm: 40.0, diameterMm: 40.0, massG: [23.0, 
  * console.log(BALL_SQUASH_DOUBLE_YELLOW.id, BALL_SQUASH_DOUBLE_YELLOW.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SQUASH_DOUBLE_YELLOW = /* @__PURE__ */ squash("ball:squash", "Squash ball, 2 yellow dots", "スカッシュ球（ダブルイエロー）", "#f4d41c", 2, SIZE);
+export const BALL_SQUASH_DOUBLE_YELLOW = /* @__PURE__ */ squash("ball:squash", "Squash ball, 2 yellow dots", "スカッシュ球（ダブルイエロー）", "Balle de squash, 2 points jaunes", "#f4d41c", 2, SIZE);
 /**
  * The Squash ball, yellow dot emblem (スカッシュ球（黄色） in Japanese): id `ball:squash-yellow`, a ball turned in 3D.
  * @example
@@ -41,7 +42,7 @@ export const BALL_SQUASH_DOUBLE_YELLOW = /* @__PURE__ */ squash("ball:squash", "
  * console.log(BALL_SQUASH_YELLOW.id, BALL_SQUASH_YELLOW.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SQUASH_YELLOW = /* @__PURE__ */ squash("ball:squash-yellow", "Squash ball, yellow dot", "スカッシュ球（黄色）", "#f4d41c", 1, SIZE);
+export const BALL_SQUASH_YELLOW = /* @__PURE__ */ squash("ball:squash-yellow", "Squash ball, yellow dot", "スカッシュ球（黄色）", "Balle de squash, point jaune", "#f4d41c", 1, SIZE);
 /**
  * The Squash ball, red dot emblem (スカッシュ球（赤） in Japanese): id `ball:squash-red`, a ball turned in 3D.
  * @example
@@ -50,7 +51,7 @@ export const BALL_SQUASH_YELLOW = /* @__PURE__ */ squash("ball:squash-yellow", "
  * console.log(BALL_SQUASH_RED.id, BALL_SQUASH_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SQUASH_RED = /* @__PURE__ */ squash("ball:squash-red", "Squash ball, red dot", "スカッシュ球（赤）", "#d9262c", 1, SIZE);
+export const BALL_SQUASH_RED = /* @__PURE__ */ squash("ball:squash-red", "Squash ball, red dot", "スカッシュ球（赤）", "Balle de squash, point rouge", "#d9262c", 1, SIZE);
 /**
  * The Squash ball, blue dot emblem (スカッシュ球（青） in Japanese): id `ball:squash-blue`, a ball turned in 3D.
  * @example
@@ -59,7 +60,7 @@ export const BALL_SQUASH_RED = /* @__PURE__ */ squash("ball:squash-red", "Squash
  * console.log(BALL_SQUASH_BLUE.id, BALL_SQUASH_BLUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SQUASH_BLUE = /* @__PURE__ */ squash("ball:squash-blue", "Squash ball, blue dot", "スカッシュ球（青）", "#2b6fd6", 1, SIZE);
+export const BALL_SQUASH_BLUE = /* @__PURE__ */ squash("ball:squash-blue", "Squash ball, blue dot", "スカッシュ球（青）", "Balle de squash, point bleu", "#2b6fd6", 1, SIZE);
 /**
  * The Squash ball, green dot emblem (スカッシュ球（緑） in Japanese): id `ball:squash-green`, a ball turned in 3D.
  * @example
@@ -68,4 +69,4 @@ export const BALL_SQUASH_BLUE = /* @__PURE__ */ squash("ball:squash-blue", "Squa
  * console.log(BALL_SQUASH_GREEN.id, BALL_SQUASH_GREEN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SQUASH_GREEN = /* @__PURE__ */ squash("ball:squash-green", "Squash ball, green dot", "スカッシュ球（緑）", "#2aa84a", 1, SIZE);
+export const BALL_SQUASH_GREEN = /* @__PURE__ */ squash("ball:squash-green", "Squash ball, green dot", "スカッシュ球（緑）", "Balle de squash, point vert", "#2aa84a", 1, SIZE);

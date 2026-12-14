@@ -20,7 +20,7 @@ const SIZE = BALL_BASEBALL.size!;
 export const BALL_BASEBALL_LEMON_PEEL = /* @__PURE__ */ defineBall({
   id: "ball:baseball-lemon-peel",
   en: "Baseball, lemon-peel",
-  ja: "レモンピール型野球ボール",
+  ja: "レモンピール型野球ボール", fr: "Baseball, pelure de citron",
   size: { ...SIZE, rule: "Official Baseball Rules, Rule 3.01 The Ball (today's size)", note: "Drawn at the size of today's ball. Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 18, pitch: 30, roll: -10 },
@@ -50,7 +50,7 @@ const common = { size: SIZE, base: WHITE, b: 0.4, view: { yaw: 18, pitch: 28, ro
  * console.log(BALL_BASEBALL_RED_BLUE.id, BALL_BASEBALL_RED_BLUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_BASEBALL_RED_BLUE = /* @__PURE__ */ seamedBall({ ...common, id: "ball:baseball-red-blue", en: "Baseball, red and blue", ja: "赤青の縫い糸の野球ボール", stitch: { ...STITCH, colour: "#c4262e", colour2: "#2257a8" } });
+export const BALL_BASEBALL_RED_BLUE = /* @__PURE__ */ seamedBall({ ...common, id: "ball:baseball-red-blue", en: "Baseball, red and blue", ja: "赤青の縫い糸の野球ボール", fr: "Baseball, rouge et bleu", stitch: { ...STITCH, colour: "#c4262e", colour2: "#2257a8" } });
 
 /**
  * The figure-8 seam stitched with alternate black and red stitches, using the colours of early National League balls.
@@ -60,7 +60,7 @@ export const BALL_BASEBALL_RED_BLUE = /* @__PURE__ */ seamedBall({ ...common, id
  * console.log(BALL_BASEBALL_BLACK_RED.id, BALL_BASEBALL_BLACK_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_BASEBALL_BLACK_RED = /* @__PURE__ */ seamedBall({ ...common, id: "ball:baseball-black-red", en: "Baseball, black and red", ja: "黒赤の縫い糸の野球ボール", stitch: { ...STITCH, colour: "#c4262e", colour2: "#1d1d20" } });
+export const BALL_BASEBALL_BLACK_RED = /* @__PURE__ */ seamedBall({ ...common, id: "ball:baseball-black-red", en: "Baseball, black and red", ja: "黒赤の縫い糸の野球ボール", fr: "Baseball, noir et rouge", stitch: { ...STITCH, colour: "#c4262e", colour2: "#1d1d20" } });
 
 /**
  * An old ball: the leather gone the colour of tea and scuffed, the red thread faded.
@@ -74,7 +74,7 @@ export const BALL_BASEBALL_VINTAGE_LEATHER = /* @__PURE__ */ seamedBall({
   ...common,
   id: "ball:baseball-vintage-leather",
   en: "Baseball, aged leather",
-  ja: "古びた革の野球ボール",
+  ja: "古びた革の野球ボール", fr: "Baseball, cuir vieilli",
   base: "#d8c08e",
   mat: { gloss: 0.2, shade: "#43301c", grain: { f: 1.7, a: 0.26 } },
   groove: "#7a6240",
@@ -93,7 +93,7 @@ export const BALL_BASEBALL_VINTAGE_LEATHER = /* @__PURE__ */ seamedBall({
 export const BALL_SOFTBALL_11_OPTIC = /* @__PURE__ */ seamedBall({
   id: "ball:softball-11-optic",
   en: "Softball, 11 in, optic",
-  ja: "11インチ蛍光ソフト",
+  ja: "11インチ蛍光ソフト", fr: "Softball, 11 po, jaune optique",
   size: {
     extentMm: 279.5 / Math.PI,
     diameterMm: 279.5 / Math.PI,

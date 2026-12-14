@@ -43,7 +43,7 @@ const W = /* @__PURE__ */ wreath();
  * console.log(TROPHY_LAUREL.id, TROPHY_LAUREL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LAUREL = /* @__PURE__ */ defineFlat("trophy:laurel", "Laurel wreath", "月桂樹の冠", "ours", {
+export const TROPHY_LAUREL = /* @__PURE__ */ defineFlat("trophy:laurel", "Laurel wreath", "月桂樹の冠", "Couronne de laurier", "ours", {
   metal: "gold",
   front: [["t", W.stems], ["m", W.leaves]],
   rim: 2,

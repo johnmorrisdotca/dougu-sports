@@ -13,7 +13,7 @@ import { greatCircle, smallCircle } from "./ball.math.ts";
 export const BALL_DISCUS = /* @__PURE__ */ defineBall({
   id: "ball:discus",
   en: "Discus",
-  ja: "円盤",
+  ja: "円盤", fr: "Disque",
   size: { extentMm: 220, diameterMm: 220, thicknessMm: 45, massG: [2000, 2000], rule: "World Athletics Technical Rules (C2.1), Rule 34 Discus Throw - 'The discus shall conform to the following specifications'", note: "Men's discus, 219 to 221 mm across the rim and 44 to 46 mm thick at the middle; 2 kg is a minimum." },
   spec: {
     axes: [1, 45 / 220, 1],

@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon, ellipsePath as ell } from "../emblem.sh
  * console.log(SPORT_ROUNDNET.id, SPORT_ROUNDNET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_ROUNDNET = /* @__PURE__ */ defineIcon("sport:roundnet", "Round net", "ラウンドネット", "ours", {
+export const SPORT_ROUNDNET = /* @__PURE__ */ defineIcon("sport:roundnet", "Round net", "ラウンドネット", "Filet rond", "ours", {
   metal: "flat",
   ink: true, ribbon: "#e0a81c",
   front: [

@@ -4,7 +4,7 @@ import { SEAMED_HOME, seamedBall } from "./ball.family.seamed.ts";
 export const BALL_BASEBALL = /* @__PURE__ */ seamedBall({
   id: "ball:baseball",
   en: "Baseball",
-  ja: "野球のボール",
+  ja: "野球のボール", fr: "Balle de baseball",
   size: { extentMm: 73.8, diameterMm: 73.8, circumferenceMm: 231.77, massG: [141.75, 148.83], rule: "Official Baseball Rules, Rule 3.01 The Ball", note: "Diameter worked out from the middle of the circumference range." },
   base: "#f4f0e6",
   fixed: true,

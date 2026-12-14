@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_TABLETENNIS.id, SPORT_TABLETENNIS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_TABLETENNIS = /* @__PURE__ */ defineIcon("sport:tabletennis", "Table tennis paddle", "卓球のラケット", "ours", {
+export const SPORT_TABLETENNIS = /* @__PURE__ */ defineIcon("sport:tabletennis", "Table tennis paddle", "卓球のラケット", "Raquette de tennis de table", "ours", {
   metal: "flat",
   ink: true, ribbon: "#c0392b",
   front: [

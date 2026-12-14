@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_RYDER_CUP.id, TROPHY_RYDER_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_RYDER_CUP = /* @__PURE__ */ defineLathe("trophy:ryder-cup", "Ryder Cup", "ライダーカップ", "ours", {
+export const TROPHY_RYDER_CUP = /* @__PURE__ */ defineLathe("trophy:ryder-cup", "Ryder Cup", "ライダーカップ", "Coupe Ryder", "ours", {
   metal: "gold",
   turnBox: "-3.2 0 70.4 70.4",
   tones: { gilt: "#e8b54a", band: "#b77a2d", wood: "#8f4a24" },

@@ -199,6 +199,7 @@ export interface EmblemInfo {
   id: EmblemId;
   en: string;
   ja: string;
+  fr: string;
   source: Emblem["source"];
   kind: Emblem["kind"];
   /** A ball's or an implement's official size, with the rule it is from, where the rulebook gives one. */
@@ -222,22 +223,22 @@ export function emblemInfo(id: EmblemId): EmblemInfo {
   const e = EMBLEM_TABLE[id];
   const size = (e as { size?: PieceSize }).size;
   const description = EMBLEM_DESCRIPTIONS[id];
-  return { id, en: e.en, ja: e.ja, source: e.source, kind: e.kind, ...(size === undefined ? {} : { size }), ...(description === undefined ? {} : { description }) };
+  return { id, en: e.en, ja: e.ja, fr: e.fr, source: e.source, kind: e.kind, ...(size === undefined ? {} : { size }), ...(description === undefined ? {} : { description }) };
 }
 
 /**
  * An emblem's name in a language.
  * @param id - An emblem id.
- * @param language - `en` (the default) or `ja`.
+ * @param language - `en` (the default), `ja` or `fr`.
  * @returns The emblem's name in that language.
  * @example
  * ```ts
  * import { emblemName } from "@johnmorrisdotca/dougu-sports/emblems";
- * console.log(emblemName("trophy:cup"), emblemName("trophy:cup", "ja"));
+ * console.log(emblemName("trophy:cup"), emblemName("trophy:cup", "ja"), emblemName("trophy:cup", "fr"));
  * ```
  */
-export function emblemName(id: EmblemId, language: "en" | "ja" = "en"): string {
-  return language === "ja" ? EMBLEM_TABLE[id].ja : EMBLEM_TABLE[id].en;
+export function emblemName(id: EmblemId, language: EmblemLocale = "en"): string {
+  return EMBLEM_TABLE[id][language === "ja" || language === "fr" ? language : "en"];
 }
 
 /**
@@ -275,7 +276,7 @@ export interface CrestOptions {
   size?: number;
   style?: EmblemStyle;
   theme?: EmblemTheme;
-  /** The language of the `<title>`, `"en"` (the default) or `"ja"`. */
+  /** The language of the `<title>`, `"en"` (the default), `"ja"` or `"fr"`. */
   locale?: EmblemLocale;
   /** A string is the `<title>`; `false` drops it and hides the drawing from a screen reader. */
   title?: string | false;

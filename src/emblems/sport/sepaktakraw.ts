@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_SEPAKTAKRAW.id, SPORT_SEPAKTAKRAW.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_SEPAKTAKRAW = /* @__PURE__ */ defineIcon("sport:sepaktakraw", "Woven ball", "セパタクローのボール", "ours", {
+export const SPORT_SEPAKTAKRAW = /* @__PURE__ */ defineIcon("sport:sepaktakraw", "Woven ball", "セパタクローのボール", "Balle tressée", "ours", {
   metal: "flat",
   ink: true,
   front: [

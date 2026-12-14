@@ -19,7 +19,7 @@ const WIRE_END = 1.25;
 export const BALL_HAMMER = /* @__PURE__ */ defineBall({
   id: "ball:hammer",
   en: "Hammer",
-  ja: "ハンマー（ハンマー投）",
+  ja: "ハンマー（ハンマー投）", fr: "Marteau",
   size: { extentMm: 273, diameterMm: 120, massG: [7260, 7260], rule: "World Athletics Technical Rules (C2.1), Rule 36 Hammer Throw - 'The hammer shall conform to the following specifications' and construction text", note: "Men's hammer, whose head is 110 to 130 mm across. The wire is drawn about a fifth of its length, so the scale is that of the head; the rules give only a maximum overall length (1215 mm)." },
   spec: {
     fit: 0.44,

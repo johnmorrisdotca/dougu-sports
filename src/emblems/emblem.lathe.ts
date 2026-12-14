@@ -736,7 +736,7 @@ const PENTAGONS: readonly (readonly [lat: number, lon: number])[] = [
 ];
 
 /** A lathe emblem: the object with its names and its model, the still drawing and the turned one. */
-export function defineLathe(id: string, en: string, ja: string, source: EmblemSource, model: LatheModel): Emblem<LatheModel> {
+export function defineLathe(id: string, en: string, ja: string, fr: string, source: EmblemSource, model: LatheModel): Emblem<LatheModel> {
   const rest = model.box ?? "0 0 64 64";
   const turn = model.turnBox ?? rest;
   // A still drawing is in its own box and a turned frame in the box of the turn, unless the options say otherwise; the box is the same for every angle.
@@ -748,6 +748,6 @@ export function defineLathe(id: string, en: string, ja: string, source: EmblemSo
     const box = (o?.turnBox ?? turned) ? turn : rest;
     return wrap({ title: en, size: r.size, style: r.style, theme: r.theme, defs: d.defs, body: d.body, box, edge: d.edge, width: r.style === "line" ? (model.lineWidth ?? 2.3) : (model.edgeWidth ?? 0.6) });
   };
-  const still = labelled(en, ja, (o?: EmblemOptions) => make(o, false));
-  return { id, en, ja, source, kind: "lathe", model, svg: still, frame: labelled(en, ja, (o?: FrameOptions) => make(o, true)) };
+  const still = labelled(en, ja, fr, (o?: EmblemOptions) => make(o, false));
+  return { id, en, ja, fr, source, kind: "lathe", model, svg: still, frame: labelled(en, ja, fr, (o?: FrameOptions) => make(o, true)) };
 }

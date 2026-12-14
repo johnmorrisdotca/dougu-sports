@@ -42,11 +42,11 @@ export type EmblemTheme = "inherit" | "auto" | "light" | "dark";
  * @example
  * ```ts
  * import type { EmblemLocale } from "@johnmorrisdotca/dougu-sports/emblems";
- * const locale: EmblemLocale = "ja";
+ * const locale: EmblemLocale = "fr";
  * console.log(locale);
  * ```
  */
-export type EmblemLocale = "en" | "ja";
+export type EmblemLocale = "en" | "ja" | "fr";
 
 /**
  * What every emblem takes: its style, size, colours, theme, title and engraving.
@@ -73,7 +73,7 @@ export interface EmblemOptions {
   initials?: string;
   /** A ball: force the grain of its surface on or off. By default it is on for a ball of 48 pixels or more that is not turning. */
   grain?: boolean;
-  /** The language of the `<title>`: `"en"` (the default) or `"ja"`, from the emblem's English or Japanese name. */
+  /** The language of the `<title>`: `"en"` (the default), `"ja"` or `"fr"`, from the emblem's English, Japanese or French name. */
   locale?: EmblemLocale;
   /** The `<title>`: a string writes that title (escaped); `false` drops it and marks the drawing `aria-hidden="true"`, for an emblem that sits beside text that says the same. */
   title?: string | false;
@@ -223,25 +223,25 @@ export function mix(rgb: Rgb, amount: number): string {
 export const escapeXml = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * The `<title>` of a finished drawing, as the options ask: a string is the title (escaped), `false` drops it and hides the drawing from a screen reader, and `locale: "ja"` writes the Japanese name. With none
+ * The `<title>` of a finished drawing, as the options ask: a string is the title (escaped), `false` drops it and hides the drawing from a screen reader, and `locale: "ja"` or `"fr"` writes the Japanese or French name. With none
  * of the three the drawing is returned as it is.
  */
-export function relabel(svg: string, en: string, ja: string, o: { locale?: unknown; title?: unknown } | undefined): string {
+export function relabel(svg: string, en: string, ja: string, fr: string, o: { locale?: unknown; title?: unknown } | undefined): string {
   const title = o?.title;
-  const japanese = o?.locale === "ja";
+  const locale = o?.locale === "ja" || o?.locale === "fr" ? o.locale : "en";
   if (title === false) return svg.replace(/<title>[^<]*<\/title>/, "").replace(' role="img"', ' aria-hidden="true"');
   const custom = typeof title === "string" && title.trim() !== "";
-  if (!custom && !japanese) return svg;
-  const text = custom ? (title as string).trim().slice(0, 300) : ja;
+  if (!custom && locale === "en") return svg;
+  const text = custom ? (title as string).trim().slice(0, 300) : locale === "ja" ? ja : fr;
   const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeXml(text)}</title>`);
-  return custom ? titled : titled.replace(' role="img"', ' role="img" lang="ja"');
+  return custom ? titled : titled.replace(' role="img"', ` role="img" lang="${locale}"`);
 }
 
 /** A drawing function whose result carries the title the options ask for. */
 export const labelled =
-  <O extends { locale?: unknown; title?: unknown }>(en: string, ja: string, draw: (options?: O) => string) =>
+  <O extends { locale?: unknown; title?: unknown }>(en: string, ja: string, fr: string, draw: (options?: O) => string) =>
   (options?: O): string =>
-    relabel(draw(options), en, ja, options);
+    relabel(draw(options), en, ja, fr, options);
 
 /** A number written for a path: two decimals at most, and never `-0`. */
 export const n2 = (value: number): string => String(Math.round(value * 100) / 100 + 0);
@@ -401,6 +401,7 @@ export interface Emblem<Model = unknown> {
   readonly id: string;
   readonly en: string;
   readonly ja: string;
+  readonly fr: string;
   readonly source: EmblemSource;
   readonly kind: EmblemKind;
   /** The data the still drawing and the turning view are both made from. */

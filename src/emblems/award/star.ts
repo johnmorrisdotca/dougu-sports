@@ -9,7 +9,7 @@ import { defineIcon, starPath } from "../emblem.shapes.ts";
  * console.log(AWARD_STAR.id, AWARD_STAR.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const AWARD_STAR = /* @__PURE__ */ defineIcon("award:star", "Star", "星", "ours", {
+export const AWARD_STAR = /* @__PURE__ */ defineIcon("award:star", "Star", "星", "Étoile", "ours", {
   metal: "gold",
   front: [
     ["m", starPath(32, 34, 29, 12.4)],

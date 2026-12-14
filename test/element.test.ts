@@ -61,6 +61,14 @@ function connect(attributes: Record<string, string> = {}): DouguEmblem {
   return element;
 }
 
+test("the locale attribute reads ja and fr, and anything else is English", async () => {
+  connect({ emblem: "medal:gold", locale: "fr" });
+  assert.equal(stage.innerHTML, renderEmblem("medal:gold", { locale: "fr" }));
+  assert.ok(stage.innerHTML.includes("<title>Médaille d'or</title>"));
+  connect({ emblem: "medal:gold", locale: "de" });
+  assert.equal(stage.innerHTML, renderEmblem("medal:gold"));
+});
+
 test("the element draws on connect and follows valid, empty and invalid attributes", async () => {
   const element = connect();
   assert.equal(element.dataset["state"], "empty");

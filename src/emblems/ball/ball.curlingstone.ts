@@ -24,7 +24,7 @@ const y = (t: number): number => t * H;
 export const BALL_CURLING_STONE = /* @__PURE__ */ defineObject({
   id: "ball:curling-stone",
   en: "Curling stone",
-  ja: "カーリングストーン",
+  ja: "カーリングストーン", fr: "Pierre de curling",
   size: { extentMm: 290.9, diameterMm: 290.9, thicknessMm: 114, circumferenceMm: 914, massG: [17240, 19960], rule: "World Curling The Rules of Curling, R2 Stones (a)-(j); R3(b) handle colour", note: "The largest stone the rule allows: a circumference of at most 914 mm and a height of at least 114 mm; the mass includes the handle." },
   view: { yaw: 0, pitch: 30, roll: -6 },
   model: { slices: 6 },

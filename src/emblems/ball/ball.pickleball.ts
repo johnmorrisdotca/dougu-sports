@@ -13,7 +13,7 @@ import { holeLayers } from "./ball.holes.ts";
 export const BALL_PICKLEBALL_OUTDOOR = /* @__PURE__ */ dottedBall({
   id: "ball:pickleball-outdoor",
   en: "Pickleball, outdoor",
-  ja: "ピックルボール（屋外用）",
+  ja: "ピックルボール（屋外用）", fr: "Balle de pickleball d'extérieur",
   size: { extentMm: 74.2, diameterMm: 74.2, massG: [22.1, 26.5], rule: "USA Pickleball Equipment Standards Manual (Jan 2025, Revision 3.0), 2.D.1 Design, 2.D.3 Size, 2.D.4 Weight, 2.D.8 Design (holes); USA Pickleball 2026 Official Rulebook rule 3.C Ball Specifications", note: "The rulebook does not tell indoor and outdoor balls apart: both are 26 to 40 holes; 40 small holes is the outdoor ball as sold." },
   base: "#e6e83c",
   count: 40,
@@ -35,7 +35,7 @@ export const BALL_PICKLEBALL_OUTDOOR = /* @__PURE__ */ dottedBall({
 export const BALL_PICKLEBALL_INDOOR = /* @__PURE__ */ dottedBall({
   id: "ball:pickleball-indoor",
   en: "Pickleball, indoor",
-  ja: "ピックルボール（屋内用）",
+  ja: "ピックルボール（屋内用）", fr: "Balle de pickleball d'intérieur",
   size: { extentMm: 74.2, diameterMm: 74.2, massG: [22.1, 26.5], rule: "USA Pickleball Equipment Standards Manual (Jan 2025, Revision 3.0), 2.D.1 Design, 2.D.3 Size, 2.D.4 Weight, 2.D.8 Design (holes); USA Pickleball 2026 Official Rulebook rule 3.C Ball Specifications", note: "The rulebook does not tell indoor and outdoor balls apart: both are 26 to 40 holes; 26 large holes is the indoor ball as sold." },
   base: "#f2f0e4",
   count: 26,

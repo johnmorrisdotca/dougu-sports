@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_WEBB_ELLIS_CUP.id, TROPHY_WEBB_ELLIS_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WEBB_ELLIS_CUP = /* @__PURE__ */ defineLathe("trophy:webb-ellis-cup", "Webb Ellis Cup", "ウェブ・エリス・カップ", "ours", {
+export const TROPHY_WEBB_ELLIS_CUP = /* @__PURE__ */ defineLathe("trophy:webb-ellis-cup", "Webb Ellis Cup", "ウェブ・エリス・カップ", "Coupe Webb-Ellis", "ours", {
   metal: "gold",
   turnBox: "-5.6 -2.7 75.3 75.3",
   tones: { wood: "#4a2a24" },

@@ -13,7 +13,7 @@ import { NBA_TONES, eastBase, eastTop } from "../nba.parts.ts";
  * console.log(TROPHY_BOB_COUSY_TROPHY.id, TROPHY_BOB_COUSY_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BOB_COUSY_TROPHY = /* @__PURE__ */ defineLathe("trophy:bob-cousy-trophy", "Bob Cousy Trophy", "ボブ・クージー・トロフィー", "ours", {
+export const TROPHY_BOB_COUSY_TROPHY = /* @__PURE__ */ defineLathe("trophy:bob-cousy-trophy", "Bob Cousy Trophy", "ボブ・クージー・トロフィー", "Trophée Bob Cousy", "ours", {
   ballExtras: LATHE_BALL,
   metal: "gold",
   tones: NBA_TONES,

@@ -10,7 +10,7 @@ import { circlePath, defineFlat, polygon } from "../emblem.shapes.ts";
  * console.log(TROPHY_MLB_MVP_AWARD.id, TROPHY_MLB_MVP_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_MLB_MVP_AWARD = /* @__PURE__ */ defineFlat("trophy:mlb-mvp-award", "Baseball MVP award", "野球のMVP賞", "ours", {
+export const TROPHY_MLB_MVP_AWARD = /* @__PURE__ */ defineFlat("trophy:mlb-mvp-award", "Baseball MVP award", "野球のMVP賞", "Prix MVP du baseball", "ours", {
   metal: "silver",
   ribbon: "#202226",
   front: [

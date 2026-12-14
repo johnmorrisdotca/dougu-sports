@@ -9,4 +9,4 @@ import { definePlace } from "../emblem.medal.ts";
  * console.log(MEDAL_PLACE_1.id, MEDAL_PLACE_1.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const MEDAL_PLACE_1 = /* @__PURE__ */ definePlace("medal:place-1", "First place badge", "1位のバッジ", 1, "gold");
+export const MEDAL_PLACE_1 = /* @__PURE__ */ definePlace("medal:place-1", "First place badge", "1位のバッジ", "Insigne de 1re place", 1, "gold");

@@ -9,4 +9,4 @@ import { definePennant } from "../emblem.pennant.ts";
  * console.log(PENNANT_CHAMPIONSHIP.id, PENNANT_CHAMPIONSHIP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PENNANT_CHAMPIONSHIP = /* @__PURE__ */ definePennant("pennant:championship", "Championship pennant", "優勝ペナント");
+export const PENNANT_CHAMPIONSHIP = /* @__PURE__ */ definePennant("pennant:championship", "Championship pennant", "優勝ペナント", "Fanion de championnat");

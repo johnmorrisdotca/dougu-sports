@@ -18,7 +18,7 @@ const MESH = ((): string => {
  * console.log(GEAR_GOAL_NET.id, GEAR_GOAL_NET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_GOAL_NET = /* @__PURE__ */ drawn("gear:goal-net", "Goal net", "ゴールネット", {
+export const GEAR_GOAL_NET = /* @__PURE__ */ drawn("gear:goal-net", "Goal net", "ゴールネット", "Filet de but", {
   main: "#d62b2b",
   accent: "#dfe4ea",
   parts: [

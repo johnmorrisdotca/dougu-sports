@@ -18,7 +18,7 @@ const GLOSS = { gloss: 0.8, shade: "#2a3450", grain: { f: 1.1, a: 0.16 } } as co
 /** The highlight laid on a seam, so that it reads as a raised edge. */
 const lit = (s: Surface, seams: ReadonlyArray<readonly V3[]>, width = 0.45): string => s.strokes(seams, "#fff", width, { deco: true, opacity: 0.45, dx: 0.3, dy: 0.35 });
 
-const ball = (id: string, en: string, ja: string, spec: BallSpec) => defineBall({ id, en, ja, size: SOCCER_SIZE, spec });
+const ball = (id: string, en: string, ja: string, fr: string, spec: BallSpec) => defineBall({ id, en, ja, fr, size: SOCCER_SIZE, spec });
 
 /** What lies on the 32 panels: a frame at the middle of each hexagon, with x toward one of the three sides it shares with a pentagon. */
 const hexFrames = (t: Truncated) => t.hexagonCentres.map((c, i) => frameAt(c, t.hexagonPentagonSides[i][0]));
@@ -49,7 +49,7 @@ function laidTriads(s: Surface, t: Truncated, frames: ReturnType<typeof hexFrame
  * console.log(BALL_SOCCER_RETRO_PENTAGONS.id, BALL_SOCCER_RETRO_PENTAGONS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_PENTAGONS = /* @__PURE__ */ ball("ball:soccer-retro-pentagons", "Soccer, 1970s black-white", "70年代風・白黒", {
+export const BALL_SOCCER_RETRO_PENTAGONS = /* @__PURE__ */ ball("ball:soccer-retro-pentagons", "Soccer, 1970s black-white", "70年代風・白黒", "Soccer, noir et blanc des années 1970", {
   view: VIEW,
   base: "#262c3b",
   ground: WHITE,
@@ -74,7 +74,7 @@ export const BALL_SOCCER_RETRO_PENTAGONS = /* @__PURE__ */ ball("ball:soccer-ret
  * console.log(BALL_SOCCER_RETRO_LEAVES.id, BALL_SOCCER_RETRO_LEAVES.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_LEAVES = /* @__PURE__ */ ball("ball:soccer-retro-leaves", "Soccer, late-1970s triads", "70年代後期風・三つ巴", {
+export const BALL_SOCCER_RETRO_LEAVES = /* @__PURE__ */ ball("ball:soccer-retro-leaves", "Soccer, late-1970s triads", "70年代後期風・三つ巴", "Soccer, triades de la fin des années 1970", {
   view: VIEW,
   base: "#243a63",
   ground: WHITE,
@@ -95,7 +95,7 @@ export const BALL_SOCCER_RETRO_LEAVES = /* @__PURE__ */ ball("ball:soccer-retro-
  * console.log(BALL_SOCCER_RETRO_ROSETTE.id, BALL_SOCCER_RETRO_ROSETTE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_ROSETTE = /* @__PURE__ */ ball("ball:soccer-retro-rosette", "Soccer, decorated rosette", "80年代風・飾りロゼット", {
+export const BALL_SOCCER_RETRO_ROSETTE = /* @__PURE__ */ ball("ball:soccer-retro-rosette", "Soccer, decorated rosette", "80年代風・飾りロゼット", "Soccer, rosette décorée", {
   view: VIEW,
   base: "#d1633a",
   ground: WHITE,
@@ -126,7 +126,7 @@ export const BALL_SOCCER_RETRO_ROSETTE = /* @__PURE__ */ ball("ball:soccer-retro
  * console.log(BALL_SOCCER_RETRO_STAR.id, BALL_SOCCER_RETRO_STAR.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_STAR = /* @__PURE__ */ ball("ball:soccer-retro-star", "Soccer, 1980s star", "80年代風・星形", {
+export const BALL_SOCCER_RETRO_STAR = /* @__PURE__ */ ball("ball:soccer-retro-star", "Soccer, 1980s star", "80年代風・星形", "Soccer, étoile des années 1980", {
   view: VIEW,
   base: "#1f7f86",
   ground: "#f6f0e2",
@@ -155,7 +155,7 @@ export const BALL_SOCCER_RETRO_STAR = /* @__PURE__ */ ball("ball:soccer-retro-st
  * console.log(BALL_SOCCER_RETRO_PINWHEEL.id, BALL_SOCCER_RETRO_PINWHEEL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_PINWHEEL = /* @__PURE__ */ ball("ball:soccer-retro-pinwheel", "Soccer, coloured triads", "90年代風・色つき三つ巴", {
+export const BALL_SOCCER_RETRO_PINWHEEL = /* @__PURE__ */ ball("ball:soccer-retro-pinwheel", "Soccer, coloured triads", "90年代風・色つき三つ巴", "Soccer, triades colorées", {
   view: VIEW,
   base: "#2f9e63",
   ground: WHITE,
@@ -180,7 +180,7 @@ export const BALL_SOCCER_RETRO_PINWHEEL = /* @__PURE__ */ ball("ball:soccer-retr
  * console.log(BALL_SOCCER_RETRO_KITES.id, BALL_SOCCER_RETRO_KITES.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_RETRO_KITES = /* @__PURE__ */ ball("ball:soccer-retro-kites", "Soccer, kite sweep", "2000年代風・凧の流れ", {
+export const BALL_SOCCER_RETRO_KITES = /* @__PURE__ */ ball("ball:soccer-retro-kites", "Soccer, kite sweep", "2000年代風・凧の流れ", "Soccer, traînée de cerfs-volants", {
   view: VIEW,
   base: "#3d5a80",
   ground: "#f3efe4",
@@ -209,7 +209,7 @@ export const BALL_SOCCER_RETRO_KITES = /* @__PURE__ */ ball("ball:soccer-retro-k
  * console.log(BALL_SOCCER_14_PANEL_DOUBLE_BORDER.id, BALL_SOCCER_14_PANEL_DOUBLE_BORDER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_14_PANEL_DOUBLE_BORDER = /* @__PURE__ */ ball("ball:soccer-14-panel-double-border", "Soccer, 14-panel borders", "14枚貼り・二重縁取り", {
+export const BALL_SOCCER_14_PANEL_DOUBLE_BORDER = /* @__PURE__ */ ball("ball:soccer-14-panel-double-border", "Soccer, 14-panel borders", "14枚貼り・二重縁取り", "Soccer, 14 panneaux à double bordure", {
   view: { yaw: 40, pitch: 36, roll: 0 },
   base: "#23282f",
   ground: "#f4f2ea",
@@ -240,7 +240,7 @@ export const BALL_SOCCER_14_PANEL_DOUBLE_BORDER = /* @__PURE__ */ ball("ball:soc
  * console.log(BALL_SOCCER_8_PANEL_PLAIN.id, BALL_SOCCER_8_PANEL_PLAIN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_8_PANEL_PLAIN = /* @__PURE__ */ ball("ball:soccer-8-panel-plain", "Soccer, 8-panel plain", "8枚貼り・無地と等高線", {
+export const BALL_SOCCER_8_PANEL_PLAIN = /* @__PURE__ */ ball("ball:soccer-8-panel-plain", "Soccer, 8-panel plain", "8枚貼り・無地と等高線", "Soccer, 8 panneaux unis", {
   view: { yaw: 32, pitch: 26, roll: 0 },
   base: "#f6f8f8",
   ground: "#f6f8f8",
@@ -299,7 +299,7 @@ function poleDiamonds(s: Surface, at: (i: number, u: number, s: number) => V3, c
  * console.log(BALL_SOCCER_6_PANEL_BANDS.id, BALL_SOCCER_6_PANEL_BANDS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_6_PANEL_BANDS = /* @__PURE__ */ ball("ball:soccer-6-panel-bands", "Soccer, 6-panel bands", "6枚貼り・帯柄", {
+export const BALL_SOCCER_6_PANEL_BANDS = /* @__PURE__ */ ball("ball:soccer-6-panel-bands", "Soccer, 6-panel bands", "6枚貼り・帯柄", "Soccer, 6 panneaux à bandes", {
   view: { yaw: 20, pitch: 22, roll: 0 },
   base: "#3b6fb6",
   ground: "#f5f5f1",
@@ -340,7 +340,7 @@ export const BALL_SOCCER_6_PANEL_BANDS = /* @__PURE__ */ ball("ball:soccer-6-pan
  * console.log(BALL_SOCCER_6_PANEL_DIAMONDS.id, BALL_SOCCER_6_PANEL_DIAMONDS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_6_PANEL_DIAMONDS = /* @__PURE__ */ ball("ball:soccer-6-panel-diamonds", "Soccer, 6-panel diamonds", "6枚貼り・ひし形柄", {
+export const BALL_SOCCER_6_PANEL_DIAMONDS = /* @__PURE__ */ ball("ball:soccer-6-panel-diamonds", "Soccer, 6-panel diamonds", "6枚貼り・ひし形柄", "Soccer, 6 panneaux à losanges", {
   view: { yaw: 20, pitch: 22, roll: 0 },
   base: "#2a2f3a",
   ground: "#f2f2ee",
@@ -381,7 +381,7 @@ export const BALL_SOCCER_6_PANEL_DIAMONDS = /* @__PURE__ */ ball("ball:soccer-6-
  * console.log(BALL_SOCCER_20_PANEL_DOTS.id, BALL_SOCCER_20_PANEL_DOTS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_20_PANEL_DOTS = /* @__PURE__ */ ball("ball:soccer-20-panel-dots", "Soccer, 20-panel dots", "20枚貼り・点と輪郭", {
+export const BALL_SOCCER_20_PANEL_DOTS = /* @__PURE__ */ ball("ball:soccer-20-panel-dots", "Soccer, 20-panel dots", "20枚貼り・点と輪郭", "Soccer, 20 panneaux à pois", {
   view: { yaw: 30, pitch: 24, roll: 8 },
   base: "#1f4f7d",
   ground: "#f1ece0",
@@ -412,7 +412,7 @@ export const BALL_SOCCER_20_PANEL_DOTS = /* @__PURE__ */ ball("ball:soccer-20-pa
  * console.log(BALL_SOCCER_TRAINING_HIGH_VIS.id, BALL_SOCCER_TRAINING_HIGH_VIS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_SOCCER_TRAINING_HIGH_VIS = /* @__PURE__ */ ball("ball:soccer-training-high-vis", "Soccer, high-vis training", "蛍光トレーニングボール", {
+export const BALL_SOCCER_TRAINING_HIGH_VIS = /* @__PURE__ */ ball("ball:soccer-training-high-vis", "Soccer, high-vis training", "蛍光トレーニングボール", "Soccer, entraînement haute visibilité", {
   view: VIEW,
   base: "#ff2f7d",
   ground: "#d8f21f",

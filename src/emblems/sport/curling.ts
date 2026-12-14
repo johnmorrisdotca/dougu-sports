@@ -9,7 +9,7 @@ import { defineIcon, ellipsePath as ell } from "../emblem.shapes.ts";
  * console.log(SPORT_CURLING.id, SPORT_CURLING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_CURLING = /* @__PURE__ */ defineIcon("sport:curling", "Curling stone", "カーリングのストーン", "ours", {
+export const SPORT_CURLING = /* @__PURE__ */ defineIcon("sport:curling", "Curling stone", "カーリングのストーン", "Pierre de curling", "ours", {
   metal: "flat",
   ink: true,
   front: [

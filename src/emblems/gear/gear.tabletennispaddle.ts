@@ -11,7 +11,7 @@ const T = "rotate(30 32 32)";
  * console.log(GEAR_TABLE_TENNIS_PADDLE.id, GEAR_TABLE_TENNIS_PADDLE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_TABLE_TENNIS_PADDLE = /* @__PURE__ */ drawn("gear:table-tennis-paddle", "Table-tennis paddle", "卓球のラケット", {
+export const GEAR_TABLE_TENNIS_PADDLE = /* @__PURE__ */ drawn("gear:table-tennis-paddle", "Table-tennis paddle", "卓球のラケット", "Raquette de tennis de table", {
   main: "#d9392b",
   accent: "#d8a868",
   parts: [

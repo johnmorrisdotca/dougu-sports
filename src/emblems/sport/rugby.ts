@@ -9,7 +9,7 @@ import { defineIcon, tiltedEllipse } from "../emblem.shapes.ts";
  * console.log(SPORT_RUGBY.id, SPORT_RUGBY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_RUGBY = /* @__PURE__ */ defineIcon("sport:rugby", "Rugby", "ラグビー", "ours", {
+export const SPORT_RUGBY = /* @__PURE__ */ defineIcon("sport:rugby", "Rugby", "ラグビー", "Rugby", "ours", {
   metal: "flat",
   ink: true,
   front: [

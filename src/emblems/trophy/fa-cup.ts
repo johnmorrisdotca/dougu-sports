@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_FA_CUP.id, TROPHY_FA_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_FA_CUP = /* @__PURE__ */ defineLathe("trophy:fa-cup", "FA Cup", "FAカップ", "ours", {
+export const TROPHY_FA_CUP = /* @__PURE__ */ defineLathe("trophy:fa-cup", "FA Cup", "FAカップ", "Coupe de la FA", "ours", {
   metal: "silver",
   turnBox: "-5.2 0 74.4 74.4",
   tilt: 9,

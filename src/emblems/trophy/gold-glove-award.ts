@@ -10,7 +10,7 @@ import { circlePath, defineFlat } from "../emblem.shapes.ts";
  * console.log(TROPHY_GOLD_GLOVE_AWARD.id, TROPHY_GOLD_GLOVE_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_GOLD_GLOVE_AWARD = /* @__PURE__ */ defineFlat("trophy:gold-glove-award", "Gold Glove Award", "ゴールデングラブ賞", "ours", {
+export const TROPHY_GOLD_GLOVE_AWARD = /* @__PURE__ */ defineFlat("trophy:gold-glove-award", "Gold Glove Award", "ゴールデングラブ賞", "Prix du gant doré", "ours", {
   metal: "gold",
   ribbon: "#9a6a38",
   front: [

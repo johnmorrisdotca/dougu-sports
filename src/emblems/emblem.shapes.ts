@@ -166,7 +166,7 @@ function document(title: string, model: FlatModel, r: Resolved, ctx: Ctx, body: 
  * thickness the model gives (`rim`), so edge on it is a band and never a hairline. The back is the model's `back` shapes (what hangs from it, a ribbon or a pole, is there too) seen from behind, so they are mirrored,
  * as are the front's plain parts (its metal and its second colour, without the details) when there is no `back`; an engraving on the back is cut to read from behind, so it is not mirrored.
  */
-export function defineFlat(id: string, en: string, ja: string, source: EmblemSource, model: FlatModel): Emblem<FlatModel> {
+export function defineFlat(id: string, en: string, ja: string, fr: string, source: EmblemSource, model: FlatModel): Emblem<FlatModel> {
   const draw = (o: FrameOptions | undefined, yaw: number, pitch: number): string => {
     const r = resolve(o);
     const ctx = context(model, r);
@@ -181,18 +181,18 @@ export function defineFlat(id: string, en: string, ja: string, source: EmblemSou
     const back = document(en, model, r, ctx, behind);
     return flipSvg(front, { yaw, pitch, line: r.style === "line", back, thick: (model.rim ?? 3) / w });
   };
-  return { id, en, ja, source, kind: "flat", model, svg: labelled(en, ja, (o?: EmblemOptions) => draw(o, 0, 0)), frame: labelled(en, ja, (o?: FrameOptions) => draw(o, degrees(o?.yaw), degrees(o?.pitch))) };
+  return { id, en, ja, fr, source, kind: "flat", model, svg: labelled(en, ja, fr, (o?: EmblemOptions) => draw(o, 0, 0)), frame: labelled(en, ja, fr, (o?: FrameOptions) => draw(o, degrees(o?.yaw), degrees(o?.pitch))) };
 }
 
 /** An icon: one drawing from shapes. Turned, it is a thin cut-out: it squeezes like a coin, shows its front mirrored and a little darker past a quarter turn, and has a dark rim. */
-export function defineIcon(id: string, en: string, ja: string, source: EmblemSource, model: FlatModel): Emblem<FlatModel> {
-  const svg = labelled(en, ja, (o?: EmblemOptions): string => {
+export function defineIcon(id: string, en: string, ja: string, fr: string, source: EmblemSource, model: FlatModel): Emblem<FlatModel> {
+  const svg = labelled(en, ja, fr, (o?: EmblemOptions): string => {
     const r = resolve(o);
     const ctx = context(model, r);
     return document(en, model, r, ctx, face(model, model.front, ctx));
   });
   const frame = (o?: FrameOptions): string => flipSvg(svg(o), { yaw: degrees(o?.yaw), pitch: degrees(o?.pitch), line: o?.style === "line", thick: 0.03 });
-  return { id, en, ja, source, kind: "icon", model, svg, frame: labelled(en, ja, frame) };
+  return { id, en, ja, fr, source, kind: "icon", model, svg, frame: labelled(en, ja, fr, frame) };
 }
 
 /** A circle as a path, so every shape is one kind of thing. */

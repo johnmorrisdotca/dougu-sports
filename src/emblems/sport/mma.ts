@@ -10,7 +10,7 @@ import { defineIcon, polygon } from "../emblem.shapes.ts";
  * console.log(SPORT_MMA.id, SPORT_MMA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_MMA = /* @__PURE__ */ defineIcon("sport:mma", "MMA", "総合格闘技", "ours", {
+export const SPORT_MMA = /* @__PURE__ */ defineIcon("sport:mma", "MMA", "総合格闘技", "MMA", "ours", {
   metal: "flat",
   ink: true,
   front: [

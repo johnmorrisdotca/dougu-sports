@@ -11,7 +11,7 @@ const T = "rotate(40 32 32) translate(32 33) scale(1.25) translate(-32 -33)";
  * console.log(GEAR_SHINAI.id, GEAR_SHINAI.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_SHINAI = /* @__PURE__ */ drawn("gear:shinai", "Bamboo sword", "竹刀", {
+export const GEAR_SHINAI = /* @__PURE__ */ drawn("gear:shinai", "Bamboo sword", "竹刀", "Sabre de bambou", {
   main: "#e2c47c",
   accent: "#27345f",
   parts: [
@@ -44,7 +44,7 @@ const BARS = ((): string => {
  * console.log(GEAR_KENDO_MEN.id, GEAR_KENDO_MEN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_KENDO_MEN = /* @__PURE__ */ drawn("gear:kendo-men", "Kendo helmet", "剣道の面", {
+export const GEAR_KENDO_MEN = /* @__PURE__ */ drawn("gear:kendo-men", "Kendo helmet", "剣道の面", "Casque de kendo", {
   main: "#34478a",
   accent: "#c8cfd8",
   parts: [

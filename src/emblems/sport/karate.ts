@@ -10,7 +10,7 @@ import { bar, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_KARATE.id, SPORT_KARATE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_KARATE = /* @__PURE__ */ defineIcon("sport:karate", "Karate", "空手", "ours", {
+export const SPORT_KARATE = /* @__PURE__ */ defineIcon("sport:karate", "Karate", "空手", "Karaté", "ours", {
   metal: "flat",
   ink: true,
   front: [

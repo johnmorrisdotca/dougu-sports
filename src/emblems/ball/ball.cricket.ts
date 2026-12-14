@@ -10,11 +10,12 @@ import type { BallSpec } from "./ball.engine.ts";
 const ROWS = [0.1, 0.19, 0.28];
 const AXIS = [0.2, 1, 0.1] as const;
 
-function cricket(id: string, en: string, ja: string, base: string, thread: string, size: BallDef["size"], shade: string): Piece<BallSpec> {
+function cricket(id: string, en: string, ja: string, fr: string, base: string, thread: string, size: BallDef["size"], shade: string): Piece<BallSpec> {
   return defineBall({
     id,
     en,
     ja,
+    fr,
     size,
     spec: {
       view: { yaw: 20, pitch: 24, roll: -12 },
@@ -39,7 +40,7 @@ const SIZE: BallDef["size"] = { extentMm: 72.1, diameterMm: 72.1, circumferenceM
  * console.log(BALL_CRICKET_RED.id, BALL_CRICKET_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_CRICKET_RED = /* @__PURE__ */ cricket("ball:cricket-red", "Cricket ball, red", "クリケットボール（赤）", "#a9161e", "#f2e8d2", SIZE, "#2a0408");
+export const BALL_CRICKET_RED = /* @__PURE__ */ cricket("ball:cricket-red", "Cricket ball, red", "クリケットボール（赤）", "Balle de cricket, rouge", "#a9161e", "#f2e8d2", SIZE, "#2a0408");
 /**
  * The Cricket ball, white emblem (クリケットボール（白） in Japanese): id `ball:cricket-white`, a ball turned in 3D.
  * @example
@@ -48,7 +49,7 @@ export const BALL_CRICKET_RED = /* @__PURE__ */ cricket("ball:cricket-red", "Cri
  * console.log(BALL_CRICKET_WHITE.id, BALL_CRICKET_WHITE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_CRICKET_WHITE = /* @__PURE__ */ cricket("ball:cricket-white", "Cricket ball, white", "クリケットボール（白）", "#f3f0e8", "#2a2a2a", SIZE, "#4a4a58");
+export const BALL_CRICKET_WHITE = /* @__PURE__ */ cricket("ball:cricket-white", "Cricket ball, white", "クリケットボール（白）", "Balle de cricket, blanche", "#f3f0e8", "#2a2a2a", SIZE, "#4a4a58");
 /**
  * The Cricket ball, pink emblem (ピンクのクリケット球 in Japanese): id `ball:cricket-pink`, a ball turned in 3D.
  * @example
@@ -57,4 +58,4 @@ export const BALL_CRICKET_WHITE = /* @__PURE__ */ cricket("ball:cricket-white", 
  * console.log(BALL_CRICKET_PINK.id, BALL_CRICKET_PINK.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_CRICKET_PINK = /* @__PURE__ */ cricket("ball:cricket-pink", "Cricket ball, pink", "ピンクのクリケット球", "#e45a8c", "#2a2a2a", SIZE, "#4a0a22");
+export const BALL_CRICKET_PINK = /* @__PURE__ */ cricket("ball:cricket-pink", "Cricket ball, pink", "ピンクのクリケット球", "Balle de cricket, rose", "#e45a8c", "#2a2a2a", SIZE, "#4a0a22");

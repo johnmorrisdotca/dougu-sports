@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon, ellipsePath as ell } from "../emblem.sh
  * console.log(SPORT_SQUASH.id, SPORT_SQUASH.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_SQUASH = /* @__PURE__ */ defineIcon("sport:squash", "Squash racket", "スカッシュのラケット", "ours", {
+export const SPORT_SQUASH = /* @__PURE__ */ defineIcon("sport:squash", "Squash racket", "スカッシュのラケット", "Raquette de squash", "ours", {
   metal: "flat",
   ink: true,
   front: [

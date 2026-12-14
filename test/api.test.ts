@@ -36,6 +36,36 @@ test("locale writes the Japanese name and title writes, or drops, the title, in 
   assert.ok(D.TROPHY_HOCKEY_CUP.svg({ locale: "ja" }).includes("<title>段付きの銀カップ</title>"));
 });
 
+test("locale fr writes the French name, in every kind of emblem and in every style", () => {
+  for (const id of D.EMBLEM_IDS) {
+    const fr = D.renderEmblem(id, { locale: "fr" });
+    assert.ok(fr.includes(`<title>${D.emblemName(id, "fr").replace(/&/g, "&amp;")}</title>`), id);
+    assert.ok(fr.includes(' lang="fr"'), id);
+    assert.ok(D.emblemFrame(id, { yaw: 40, locale: "fr" }).includes(`<title>${D.emblemName(id, "fr").replace(/&/g, "&amp;")}</title>`), id);
+    assert.ok(D.renderEmblem(id, { title: "Mine", locale: "fr" }).includes("<title>Mine</title>"), id);
+    assert.ok(!D.renderEmblem(id, { title: false, locale: "fr" }).includes("<title>"), id);
+  }
+  for (const style of ["metal", "line", "color"] as const) assert.ok(D.renderEmblem("medal:gold", { style, locale: "fr" }).includes("<title>Médaille d'or</title>"), style);
+  assert.ok(D.crest({ locale: "fr" }).includes("<title>Écusson en bouclier</title>"));
+  assert.ok(D.TROPHY_HOCKEY_CUP.svg({ locale: "fr" }).includes("<title>Coupe d'argent à bandes</title>"));
+  assert.ok(D.renderEmblem("pennant:championship", { locale: "fr" }).includes("<title>Fanion de championnat</title>"));
+  assert.equal(D.emblemName("trophy:stanley-cup", "fr"), "Coupe Stanley");
+  assert.equal(D.emblemInfo("trophy:stanley-cup").fr, "Coupe Stanley");
+  assert.equal(D.emblemName("trophy:stanley-cup", "xx" as "fr"), "Stanley Cup");
+});
+
+test("every French name and description is plain, with a no-break space before a colon", () => {
+  for (const id of D.EMBLEM_IDS) {
+    const info = D.emblemInfo(id);
+    for (const text of [info.fr, info.description?.fr ?? "x"]) {
+      assert.match(text, /\S/, id);
+      assert.equal(text, text.trim(), id);
+      assert.doesNotMatch(text, / [:;?!]|\s{2}|[{}<>"]|\u2019/, id);
+    }
+    if (info.description !== undefined) assert.ok(info.description.fr.length > 0, id);
+  }
+});
+
 test("a hostile title cannot reach the markup, and an empty one is the emblem's own name", () => {
   const svg = D.renderEmblem("medal:gold", { title: HOSTILE });
   assert.doesNotMatch(svg, UNSAFE);
@@ -98,6 +128,7 @@ test("a sprite holds each emblem once, with unique ids, and its uses are small",
   assert.ok(defined.includes(/href="#([^"]+)"/.exec(use)?.[1] ?? ""));
   assert.ok(sprite.use("medal:gold", { title: false }).includes('aria-hidden="true"') && !sprite.use("medal:gold", { title: false }).includes("<title>"));
   assert.ok(sprite.use("medal:gold", { locale: "ja" }).includes("<title>金メダル</title>"));
+  assert.ok(sprite.use("medal:gold", { locale: "fr" }).includes("<title>Médaille d'or</title>") && sprite.use("medal:gold", { locale: "fr" }).includes(' lang="fr"'));
   assert.ok(sprite.use("gear:hurley", { size: 99999 }).includes('width="4096"'));
   assert.throws(() => sprite.use("ball:golf"), /not in this sprite/);
   assert.throws(() => D.emblemSprite(["ball:nonesuch"]), /Unknown emblem/);
@@ -189,6 +220,8 @@ test("a podium has three steps, titled and described, in every style, theme and 
   assert.ok(D.podium(places, { theme: "auto" }).includes("prefers-color-scheme:dark"));
   const ja = D.podium(places, { locale: "ja" });
   assert.ok(ja.includes("<title>表彰台</title>") && ja.includes("1位：Aoki") && ja.includes(' lang="ja"'));
+  const fr = D.podium(places, { locale: "fr" });
+  assert.ok(fr.includes("<title>Podium</title>") && fr.includes("1re place\u00a0: Aoki (9.80 s)") && fr.includes(' lang="fr"'));
   assert.ok(D.podium(places, { title: false }).includes('aria-hidden="true"') && !D.podium(places, { title: false }).includes("<title>"));
   assert.ok(D.podium(places, { title: "Final", desc: "Men's final" }).includes("<desc>Men's final</desc>"));
   assert.ok(D.podium(places, { width: 640 }).includes('width="640"'));
@@ -203,6 +236,7 @@ test("a podium with places left out still has three steps, and a place without a
   assert.ok(two.includes("<desc>1st: Gold medal</desc>"));
   assert.equal(wellFormed(two), null);
   assert.ok(D.podium([{ emblem: "medal:gold" }], { locale: "ja" }).includes("1位：金メダル"));
+  assert.ok(D.podium([{ emblem: "medal:gold" }], { locale: "fr" }).includes("1re place\u00a0: Médaille d'or"));
 });
 
 test("a podium's text is escaped and cut, and a hostile name or label cannot reach the markup", () => {
@@ -272,6 +306,8 @@ test("an award case draws each trophy once with a count badge, wraps into rows, 
   assert.equal(D.awardCase(items, { perRow: 2 }).match(/<rect x="8" y="[\d.]+" width="\d+" height="6"/g)?.length, 3);
   assert.equal(D.awardCase(items, { layout: "row" }).match(/height="6" rx="2"/g), null);
   assert.ok(D.awardCase(items, { locale: "ja" }).includes("<title>トロフィーケース</title>") && D.awardCase(items, { locale: "ja" }).includes("金メダル"));
+  assert.ok(D.awardCase(items, { locale: "fr" }).includes("<title>Vitrine de trophées</title>") && D.awardCase(items, { locale: "fr" }).includes("Médaille d'or"));
+  assert.ok(D.awardCase(items, { locale: "fr" }).includes("<desc>Coupe d'argent à bandes ×3 (2001, 2004, 2011), Médaille d'or, "));
   assert.ok(D.awardCase(items, { width: 300 }).includes('width="300"'));
   assert.ok(D.awardCase(items, { locale: "ja" }).includes("<desc>段付きの銀カップ 3回（2001, 2004, 2011）、金メダル、"));
   // The same trophy twice shares its definitions.

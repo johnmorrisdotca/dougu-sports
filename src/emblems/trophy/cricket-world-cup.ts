@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CRICKET_WORLD_CUP.id, TROPHY_CRICKET_WORLD_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CRICKET_WORLD_CUP = /* @__PURE__ */ defineLathe("trophy:cricket-world-cup", "Cricket World Cup", "クリケットW杯", "ours", {
+export const TROPHY_CRICKET_WORLD_CUP = /* @__PURE__ */ defineLathe("trophy:cricket-world-cup", "Cricket World Cup", "クリケットW杯", "Coupe du monde de cricket", "ours", {
   metal: "silver",
   turnBox: "-3.8 0 71.6 71.6",
   tones: { gilt: "#d9a620", dark: "#16171b" },

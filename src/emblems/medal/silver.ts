@@ -9,4 +9,4 @@ import { defineMedal } from "../emblem.medal.ts";
  * console.log(MEDAL_SILVER.id, MEDAL_SILVER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const MEDAL_SILVER = /* @__PURE__ */ defineMedal("medal:silver", "Silver medal", "銀メダル", "silver");
+export const MEDAL_SILVER = /* @__PURE__ */ defineMedal("medal:silver", "Silver medal", "銀メダル", "Médaille d'argent", "silver");

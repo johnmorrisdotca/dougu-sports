@@ -9,7 +9,7 @@ import { defineFlat, starPath } from "../emblem.shapes.ts";
  * console.log(CREST_DIAMOND.id, CREST_DIAMOND.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const CREST_DIAMOND = /* @__PURE__ */ defineFlat("crest:diamond", "Diamond crest", "ひし形のエンブレム", "ours", {
+export const CREST_DIAMOND = /* @__PURE__ */ defineFlat("crest:diamond", "Diamond crest", "ひし形のエンブレム", "Écusson en losange", "ours", {
   metal: "flat",
   color: "#2d5a8c",
   ribbon: "#f4f0e4",

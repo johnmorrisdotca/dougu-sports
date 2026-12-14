@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(TROPHY_CUP.id, TROPHY_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CUP = /* @__PURE__ */ defineIcon("trophy:cup", "Cup", "カップ", "ours", {
+export const TROPHY_CUP = /* @__PURE__ */ defineIcon("trophy:cup", "Cup", "カップ", "Coupe", "ours", {
   metal: "gold",
   front: [
     ["m", "M15.4 8.6H7.6Q5 8.6 5 11.2V17Q5 27 16.4 29.4V24.6Q10 22.6 10 17V13.4H15.4Z"],

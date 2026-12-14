@@ -18,7 +18,7 @@ const flag = (value: string | null): boolean => value !== null && value !== "fal
 const Base: typeof HTMLElement = typeof HTMLElement === "undefined" ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
 
 /**
- * The `<dougu-emblem>` custom element: one emblem drawn as SVG in its shadow root. Importing this entry point registers the tag once. It takes the attributes `emblem` (an id such as `trophy:cup`, or a short name), `variant` (`metal`, `line` or `color`), `size` (pixels, 64 by default), `tint`, `accent`, `initials`, `theme` (`inherit`, `auto`, `light` or `dark`), `locale` (`en` or `ja`), `title`, `yaw`, `pitch` and `roll` (the angle it is drawn at), `turnable` (a drag, the arrow keys and Space turn it), `autoplay` (it turns by itself, unless the reader prefers reduced motion; it waits while it is off screen) and `speed` (degrees a second). Change any attribute and it is drawn again. An emblem that cannot turn is drawn still whatever `turnable` says.
+ * The `<dougu-emblem>` custom element: one emblem drawn as SVG in its shadow root. Importing this entry point registers the tag once. It takes the attributes `emblem` (an id such as `trophy:cup`, or a short name), `variant` (`metal`, `line` or `color`), `size` (pixels, 64 by default), `tint`, `accent`, `initials`, `theme` (`inherit`, `auto`, `light` or `dark`), `locale` (`en`, `ja` or `fr`), `title`, `yaw`, `pitch` and `roll` (the angle it is drawn at), `turnable` (a drag, the arrow keys and Space turn it), `autoplay` (it turns by itself, unless the reader prefers reduced motion; it waits while it is off screen) and `speed` (degrees a second). Change any attribute and it is drawn again. An emblem that cannot turn is drawn still whatever `turnable` says.
  *
  * @example
  * ```ts no-run
@@ -112,7 +112,8 @@ export class DouguEmblem extends Base {
     if (accent) options.accent = accent;
     const initials = get("initials");
     if (initials) options.initials = initials;
-    if (get("locale") === "ja") options.locale = "ja";
+    const locale = get("locale");
+    if (locale === "ja" || locale === "fr") options.locale = locale;
     const title = get("title");
     if (title !== null) options.title = title === "" ? false : title;
     const speed = number(get("speed"));

@@ -14,7 +14,7 @@ import { blend, mix } from "./ball.core.ts";
 export const BALL_TEQBALL = /* @__PURE__ */ defineBall({
   id: "ball:teqball",
   en: "Teqball ball",
-  ja: "テックボール用ボール",
+  ja: "テックボール用ボール", fr: "Balle de teqball",
   size: { extentMm: 216.4, diameterMm: 216.4, circumferenceMm: 680.0, massG: [370, 400], rule: "FITEQ Official Rules and Regulations of Teqball 2026, Rule 3 The Official Ball, 3.1.1-3.1.6", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 30, pitch: 24, roll: 8 },

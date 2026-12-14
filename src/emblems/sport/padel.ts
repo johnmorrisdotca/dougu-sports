@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_PADEL.id, SPORT_PADEL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_PADEL = /* @__PURE__ */ defineIcon("sport:padel", "Padel racket and ball", "パデルのラケットとボール", "ours", {
+export const SPORT_PADEL = /* @__PURE__ */ defineIcon("sport:padel", "Padel racket and ball", "パデルのラケットとボール", "Raquette et balle de padel", "ours", {
   metal: "flat",
   ink: true,
   front: [

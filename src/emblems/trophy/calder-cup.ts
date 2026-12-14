@@ -11,7 +11,7 @@ import { LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_CALDER_CUP.id, TROPHY_CALDER_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CALDER_CUP = /* @__PURE__ */ defineLathe("trophy:calder-cup", "Calder Cup", "カルダー・カップ", "ours", {
+export const TROPHY_CALDER_CUP = /* @__PURE__ */ defineLathe("trophy:calder-cup", "Calder Cup", "カルダー・カップ", "Coupe Calder", "ours", {
   extras: LATHE_EXTRAS,
   metal: "silver",
   turnBox: "-14.1 -8.7 92.3 92.3",

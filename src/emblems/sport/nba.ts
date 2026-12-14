@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_NBA.id, SPORT_NBA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_NBA = /* @__PURE__ */ defineIcon("sport:nba", "Basketball", "バスケットボール", "ours", {
+export const SPORT_NBA = /* @__PURE__ */ defineIcon("sport:nba", "Basketball", "バスケットボール", "Basketball", "ours", {
   metal: "flat",
   ink: true,
   front: [

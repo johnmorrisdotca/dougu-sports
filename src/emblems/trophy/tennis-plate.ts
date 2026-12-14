@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_TENNIS_PLATE.id, TROPHY_TENNIS_PLATE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_TENNIS_PLATE = /* @__PURE__ */ defineLathe("trophy:tennis-plate", "Plate on a pedestal", "台付きの大皿", "ours", {
+export const TROPHY_TENNIS_PLATE = /* @__PURE__ */ defineLathe("trophy:tennis-plate", "Plate on a pedestal", "台付きの大皿", "Plat sur piédestal", "ours", {
   metal: "silver",
   turnBox: "-5.9 -8.9 75.9 75.9",
   tilt: 36,

@@ -9,7 +9,7 @@ import { defineIcon, ellipsePath as ell } from "../emblem.shapes.ts";
  * console.log(SPORT_AFL.id, SPORT_AFL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_AFL = /* @__PURE__ */ defineIcon("sport:afl", "Oval ball", "オーストラリアンフットボール", "ours", {
+export const SPORT_AFL = /* @__PURE__ */ defineIcon("sport:afl", "Oval ball", "オーストラリアンフットボール", "Ballon ovale", "ours", {
   metal: "flat",
   ink: true,
   front: [

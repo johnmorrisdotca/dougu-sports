@@ -13,7 +13,7 @@ import { octants8 } from "./ball.family.panelled.ts";
 export const BALL_ROUNDNET = /* @__PURE__ */ defineBall({
   id: "ball:roundnet",
   en: "Roundnet ball",
-  ja: "ラウンドネットボール",
+  ja: "ラウンドネットボール", fr: "Balle de roundnet",
   size: { extentMm: 105, diameterMm: 105, circumferenceMm: 330, massG: [80, 90], rule: "International Roundnet Federation (IRF) Rules, Chapter 1 Equipment and Court, 1.1.2 Set Dimensions, 1.1.4 Ball Characteristics, 1.1.5 Ball Inflation", note: "International Roundnet Federation rules (330 mm round, 10 mm either way); the rules give no diameter." },
   spec: {
     view: { yaw: 35, pitch: 28, roll: 0 },

@@ -11,7 +11,7 @@ const T = "rotate(32 32 32)";
  * console.log(GEAR_TENNIS_RACKET.id, GEAR_TENNIS_RACKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_TENNIS_RACKET = /* @__PURE__ */ drawn("gear:tennis-racket", "Tennis racket and ball", "テニスのラケットとボール", {
+export const GEAR_TENNIS_RACKET = /* @__PURE__ */ drawn("gear:tennis-racket", "Tennis racket and ball", "テニスのラケットとボール", "Raquette et balle de tennis", {
   main: "#2b64c8",
   accent: "#2a2f38",
   parts: [

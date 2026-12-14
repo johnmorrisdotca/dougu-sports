@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon, ellipsePath as ell } from "../emblem.sh
  * console.log(SPORT_NETBALL.id, SPORT_NETBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_NETBALL = /* @__PURE__ */ defineIcon("sport:netball", "Ball and hoop", "ネットボールのゴール", "ours", {
+export const SPORT_NETBALL = /* @__PURE__ */ defineIcon("sport:netball", "Ball and hoop", "ネットボールのゴール", "Ballon et anneau", "ours", {
   metal: "flat",
   ink: true,
   front: [

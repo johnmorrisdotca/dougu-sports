@@ -19,6 +19,7 @@ const exportsOf = (JSON.parse(readFileSync("package.json", "utf8")) as { exports
 const CHOICES: [EmblemId, EmbedOptions][] = [
   ["trophy:stanley-cup", { style: "metal", size: 256, theme: "inherit", locale: "en" }],
   ["medal:gold", { style: "line", size: 64, theme: "dark", tint: "#c8102e", locale: "ja", turnable: true }],
+  ["trophy:cup", { style: "color", size: 96, theme: "auto", locale: "fr", turnable: true }],
   ["ball:soccer", { style: "color", size: 128, theme: "light", locale: "en", turnable: true, autoplay: true, yaw: 40, pitch: 10 }],
 ];
 const syntax = (code: string, name: string): string[] => (ts.transpileModule(code, { reportDiagnostics: true, fileName: name, compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"));

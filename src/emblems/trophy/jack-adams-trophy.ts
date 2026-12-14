@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_JACK_ADAMS_TROPHY.id, TROPHY_JACK_ADAMS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_JACK_ADAMS_TROPHY = /* @__PURE__ */ defineLathe("trophy:jack-adams-trophy", "Jack Adams Award", "ジャック・アダムス賞", "ours", {
+export const TROPHY_JACK_ADAMS_TROPHY = /* @__PURE__ */ defineLathe("trophy:jack-adams-trophy", "Jack Adams Award", "ジャック・アダムス賞", "Trophée Jack-Adams", "ours", {
   metal: "silver",
   box: "-1 0 65.9 65.9",
   turnBox: "-13.6 -0.8 91.2 91.2",

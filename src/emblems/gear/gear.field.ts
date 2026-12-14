@@ -11,7 +11,7 @@ const BAT = "rotate(-38 32 32)";
  * console.log(GEAR_BASEBALL_BAT.id, GEAR_BASEBALL_BAT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BASEBALL_BAT = /* @__PURE__ */ drawn("gear:baseball-bat", "Baseball bat", "野球のバット", {
+export const GEAR_BASEBALL_BAT = /* @__PURE__ */ drawn("gear:baseball-bat", "Baseball bat", "野球のバット", "Bâton de baseball", {
   main: "#d9b57a",
   accent: "#3a2a1a",
   parts: [
@@ -29,7 +29,7 @@ export const GEAR_BASEBALL_BAT = /* @__PURE__ */ drawn("gear:baseball-bat", "Bas
  * console.log(GEAR_BASKETBALL_HOOP.id, GEAR_BASKETBALL_HOOP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BASKETBALL_HOOP = /* @__PURE__ */ drawn("gear:basketball-hoop", "Basketball hoop", "バスケットゴール", {
+export const GEAR_BASKETBALL_HOOP = /* @__PURE__ */ drawn("gear:basketball-hoop", "Basketball hoop", "バスケットゴール", "Panier de basketball", {
   main: "#e8501a",
   accent: "#f4f1ea",
   parts: [
@@ -56,7 +56,7 @@ const MESH = ((): string => {
  * console.log(GEAR_VOLLEYBALL_NET.id, GEAR_VOLLEYBALL_NET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_VOLLEYBALL_NET = /* @__PURE__ */ drawn("gear:volleyball-net", "Volleyball net", "バレーボールのネット", {
+export const GEAR_VOLLEYBALL_NET = /* @__PURE__ */ drawn("gear:volleyball-net", "Volleyball net", "バレーボールのネット", "Filet de volleyball", {
   main: "#f4f1ea",
   accent: "#c8202c",
   parts: [
@@ -78,7 +78,7 @@ export const GEAR_VOLLEYBALL_NET = /* @__PURE__ */ drawn("gear:volleyball-net", 
  * console.log(GEAR_GOALPOSTS.id, GEAR_GOALPOSTS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_GOALPOSTS = /* @__PURE__ */ drawn("gear:goalposts", "Goal posts", "ゴールポスト", {
+export const GEAR_GOALPOSTS = /* @__PURE__ */ drawn("gear:goalposts", "Goal posts", "ゴールポスト", "Poteaux de but", {
   main: "#f2c21b",
   accent: "#2b6cb5",
   parts: [
@@ -98,7 +98,7 @@ export const GEAR_GOALPOSTS = /* @__PURE__ */ drawn("gear:goalposts", "Goal post
  * console.log(GEAR_WICKET.id, GEAR_WICKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_WICKET = /* @__PURE__ */ drawn("gear:wicket", "Cricket wicket", "クリケットのウィケット", {
+export const GEAR_WICKET = /* @__PURE__ */ drawn("gear:wicket", "Cricket wicket", "クリケットのウィケット", "Guichet de cricket", {
   main: "#ecd9a8",
   accent: "#c28a48",
   parts: [
@@ -119,7 +119,7 @@ export const GEAR_WICKET = /* @__PURE__ */ drawn("gear:wicket", "Cricket wicket"
  * console.log(GEAR_ROUNDNET_SET.id, GEAR_ROUNDNET_SET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_ROUNDNET_SET = /* @__PURE__ */ drawn("gear:roundnet-set", "Roundnet set", "ラウンドネットのセット", {
+export const GEAR_ROUNDNET_SET = /* @__PURE__ */ drawn("gear:roundnet-set", "Roundnet set", "ラウンドネットのセット", "Ensemble de roundnet", {
   main: "#1f2328",
   accent: "#f0b429",
   parts: [

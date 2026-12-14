@@ -24,7 +24,7 @@ const SEAMS = ((): string => {
  * console.log(SPORT_VOLLEYBALL.id, SPORT_VOLLEYBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_VOLLEYBALL = /* @__PURE__ */ defineIcon("sport:volleyball", "Volleyball", "バレーボール", "ours", {
+export const SPORT_VOLLEYBALL = /* @__PURE__ */ defineIcon("sport:volleyball", "Volleyball", "バレーボール", "Volleyball", "ours", {
   metal: "flat",
   ink: true,
   front: [

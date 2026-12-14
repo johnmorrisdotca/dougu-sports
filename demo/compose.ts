@@ -13,7 +13,7 @@ type Look = "inherit" | "light" | "dark";
 const looks: readonly string[] = ["inherit", "light", "dark"];
 const lookAsked = params.get("look") ?? "";
 const sportAsked = params.get("sport") ?? "";
-const state: { look: Look; sport: D.SportName; locale: "en" | "ja" } = { look: looks.includes(lookAsked) ? (lookAsked as Look) : "inherit", sport: D.SPORT_NAMES.find((name) => name === sportAsked) ?? "nhl", locale: "en" };
+const state: { look: Look; sport: D.SportName; locale: "en" | "ja" | "fr" } = { look: looks.includes(lookAsked) ? (lookAsked as Look) : "inherit", sport: D.SPORT_NAMES.find((name) => name === sportAsked) ?? "nhl", locale: "en" };
 
 const address = createAddressState({ defaults: { look: "inherit", sport: "nhl" } });
 
@@ -94,7 +94,7 @@ function render() {
 
 showCalls();
 $("look").addEventListener("click", (event) => { const b = (event.target as Element).closest("button"); if (b) { state.look = b.dataset.value as Look; render(); } });
-$("locale").addEventListener("click", (event) => { const b = (event.target as Element).closest("button"); if (b) { state.locale = b.dataset.value as "en" | "ja"; render(); } });
+$("locale").addEventListener("click", (event) => { const b = (event.target as Element).closest("button"); if (b) { state.locale = b.dataset.value as "en" | "ja" | "fr"; render(); } });
 document.addEventListener("change", (event) => { const field = event.target as HTMLSelectElement; if (field.id === "sport") { state.sport = field.value as D.SportName; render(); $("sport").focus(); } });
 render();
 

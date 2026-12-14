@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_ART_ROSS_TROPHY.id, TROPHY_ART_ROSS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_ART_ROSS_TROPHY = /* @__PURE__ */ defineLathe("trophy:art-ross-trophy", "Art Ross Trophy", "アート・ロス賞", "ours", {
+export const TROPHY_ART_ROSS_TROPHY = /* @__PURE__ */ defineLathe("trophy:art-ross-trophy", "Art Ross Trophy", "アート・ロス賞", "Trophée Art-Ross", "ours", {
   metal: "silver",
   box: "-1.9 -1.1 67.8 67.8",
   turnBox: "-18.5 -10.6 101 101",

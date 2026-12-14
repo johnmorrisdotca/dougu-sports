@@ -1,5 +1,5 @@
 // What every ball and every piece of gear is made of: the options, the colour helpers, the way a drawing is wrapped into a document, and the `Piece` object each one is.
-// It imports nothing, so a ball stands alone: a bundler can take one ball module without the others. The shape of a piece (`id`, `en`, `ja`, `source`, `kind`, `model`, `svg`, `frame`)
+// It imports nothing, so a ball stands alone: a bundler can take one ball module without the others. The shape of a piece (`id`, `en`, `ja`, `fr`, `source`, `kind`, `model`, `svg`, `frame`)
 // is the shape of an emblem in the emblem registry, so a registry can take a ball or a piece of gear as it is.
 
 import type { FlagRenderer, PuckFace } from "./ball.face.ts";
@@ -23,8 +23,8 @@ export interface PieceOptions {
   accent?: string;
   /** Force the grain on or off. By default it is on for a colour ball of 48 pixels or more that is not turning. */
   grain?: boolean;
-  /** The language of the `<title>`: `"en"` (the default) or `"ja"`. */
-  locale?: "en" | "ja";
+  /** The language of the `<title>`: `"en"` (the default), `"ja"` or `"fr"`. */
+  locale?: "en" | "ja" | "fr";
   /** A string is the `<title>` (escaped); `false` drops it and marks the drawing `aria-hidden="true"`. */
   title?: string | false;
   /** A ball with panels in several colours (the national volleyballs): the colours of its panels, three of them, each a hex colour or `rgb()` (any that is not is dropped; one or two are repeated to make three). Anything else ignores it. */
@@ -120,6 +120,7 @@ export interface Piece<Model = unknown> {
   readonly id: string;
   readonly en: string;
   readonly ja: string;
+  readonly fr: string;
   readonly source: PieceSource;
   readonly kind: PieceKind;
   readonly model: Model;
@@ -288,18 +289,19 @@ export function wrapPiece(o: { title: string; size: number; theme: PieceTheme; d
   );
 }
 
-/** A piece's drawing function, with the `<title>` its options ask for: the Japanese name, a title of the caller's own, or none (the same rule as the emblems', in emblem.core.ts). */
+/** A piece's drawing function, with the `<title>` its options ask for: the Japanese or French name, a title of the caller's own, or none (the same rule as the emblems', in emblem.core.ts). */
 export const labelled =
-  <O extends PieceOptions>(en: string, ja: string, draw: (options?: O) => string) =>
+  <O extends PieceOptions>(en: string, ja: string, fr: string, draw: (options?: O) => string) =>
   (options?: O): string => {
     const svg = draw(options);
     const title = options?.title;
     const custom = typeof title === "string" && title.trim() !== "";
     if (title === false) return svg.replace(/<title>[^<]*<\/title>/, "").replace(' role="img"', ' aria-hidden="true"');
-    if (!custom && options?.locale !== "ja") return svg;
-    const text = custom ? title.trim().slice(0, 300) : ja;
+    const locale = options?.locale === "ja" || options?.locale === "fr" ? options.locale : "en";
+    if (!custom && locale === "en") return svg;
+    const text = custom ? title.trim().slice(0, 300) : locale === "ja" ? ja : fr;
     const titled = svg.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeXml(text)}</title>`);
-    return custom ? titled : titled.replace(' role="img"', ' role="img" lang="ja"');
+    return custom ? titled : titled.replace(' role="img"', ` role="img" lang="${locale}"`);
   };
 
 /** Degrees to radians, for a value that may be missing or not a number. */

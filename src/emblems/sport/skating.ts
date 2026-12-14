@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_SKATING.id, SPORT_SKATING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_SKATING = /* @__PURE__ */ defineIcon("sport:skating", "Ice skate", "スケート靴", "ours", {
+export const SPORT_SKATING = /* @__PURE__ */ defineIcon("sport:skating", "Ice skate", "スケート靴", "Patin à glace", "ours", {
   metal: "flat",
   ink: true,
   front: [

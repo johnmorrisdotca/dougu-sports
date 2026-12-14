@@ -9,7 +9,7 @@ import { defineFlat } from "../emblem.shapes.ts";
  * console.log(TROPHY_PLAQUE.id, TROPHY_PLAQUE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_PLAQUE = /* @__PURE__ */ defineFlat("trophy:plaque", "Plaque", "記念盾", "ours", {
+export const TROPHY_PLAQUE = /* @__PURE__ */ defineFlat("trophy:plaque", "Plaque", "記念盾", "Plaque", "ours", {
   metal: "gold",
   ribbon: "#7a5230",
   front: [

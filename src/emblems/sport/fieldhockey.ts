@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_FIELDHOCKEY.id, SPORT_FIELDHOCKEY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_FIELDHOCKEY = /* @__PURE__ */ defineIcon("sport:fieldhockey", "Hooked stick", "フィールドホッケー", "ours", {
+export const SPORT_FIELDHOCKEY = /* @__PURE__ */ defineIcon("sport:fieldhockey", "Hooked stick", "フィールドホッケー", "Bâton recourbé", "ours", {
   metal: "flat",
   ink: true,
   front: [

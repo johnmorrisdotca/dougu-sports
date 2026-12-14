@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_AMERICAS_CUP.id, TROPHY_AMERICAS_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_AMERICAS_CUP = /* @__PURE__ */ defineLathe("trophy:americas-cup", "America's Cup", "アメリカズカップ", "ours", {
+export const TROPHY_AMERICAS_CUP = /* @__PURE__ */ defineLathe("trophy:americas-cup", "America's Cup", "アメリカズカップ", "Coupe de l'America", "ours", {
   metal: "silver",
   turnBox: "-7.9 -8.6 79.8 79.8",
   tilt: 9,

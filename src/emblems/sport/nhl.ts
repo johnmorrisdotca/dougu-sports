@@ -10,7 +10,7 @@ import { bar, defineIcon, ellipsePath as ell } from "../emblem.shapes.ts";
  * console.log(SPORT_NHL.id, SPORT_NHL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_NHL = /* @__PURE__ */ defineIcon("sport:nhl", "Ice hockey", "アイスホッケー", "ours", {
+export const SPORT_NHL = /* @__PURE__ */ defineIcon("sport:nhl", "Ice hockey", "アイスホッケー", "Hockey sur glace", "ours", {
   metal: "flat",
   ink: true,
   front: [

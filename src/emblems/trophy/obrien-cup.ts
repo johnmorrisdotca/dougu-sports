@@ -18,7 +18,7 @@ const outline = (points: readonly (readonly [number, number])[], flip: boolean):
  * console.log(TROPHY_OBRIEN_CUP.id, TROPHY_OBRIEN_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_OBRIEN_CUP = /* @__PURE__ */ defineFlat("trophy:obrien-cup", "O'Brien Cup", "オブライエン・カップ", "ours", {
+export const TROPHY_OBRIEN_CUP = /* @__PURE__ */ defineFlat("trophy:obrien-cup", "O'Brien Cup", "オブライエン・カップ", "Coupe O'Brien", "ours", {
   metal: "gold",
   ribbon: "#4a3322",
   front: [

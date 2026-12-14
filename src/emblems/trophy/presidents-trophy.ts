@@ -12,7 +12,7 @@ const STICK = [[-9, 13.2], [-8.5, 12.3], [-4, 10.5], [0, 9.3], [4.6, 5.2]] as co
  * console.log(TROPHY_PRESIDENTS_TROPHY.id, TROPHY_PRESIDENTS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_PRESIDENTS_TROPHY = /* @__PURE__ */ defineLathe("trophy:presidents-trophy", "Presidents' Trophy", "プレジデンツ・トロフィー", "ours", {
+export const TROPHY_PRESIDENTS_TROPHY = /* @__PURE__ */ defineLathe("trophy:presidents-trophy", "Presidents' Trophy", "プレジデンツ・トロフィー", "Trophée des Présidents", "ours", {
   metal: "silver",
   box: "-0.4 -0.6 64.9 64.9",
   turnBox: "-15.4 -14.6 94.8 94.8",

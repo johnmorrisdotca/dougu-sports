@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_RUGBY_CUP.id, TROPHY_RUGBY_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_RUGBY_CUP = /* @__PURE__ */ defineLathe("trophy:rugby-cup", "Gilded cup with a lid", "ふた付きの金色のカップ", "ours", {
+export const TROPHY_RUGBY_CUP = /* @__PURE__ */ defineLathe("trophy:rugby-cup", "Gilded cup with a lid", "ふた付きの金色のカップ", "Coupe dorée à couvercle", "ours", {
   metal: "gold",
   turnBox: "-6 -8.8 76.1 76.1",
   tones: { dark: "#3a2a22" },

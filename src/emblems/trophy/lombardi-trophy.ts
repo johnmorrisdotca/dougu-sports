@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_LOMBARDI_TROPHY.id, TROPHY_LOMBARDI_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LOMBARDI_TROPHY = /* @__PURE__ */ defineLathe("trophy:lombardi-trophy", "Lombardi Trophy", "ロンバルディ・トロフィー", "ours", {
+export const TROPHY_LOMBARDI_TROPHY = /* @__PURE__ */ defineLathe("trophy:lombardi-trophy", "Lombardi Trophy", "ロンバルディ・トロフィー", "Trophée Lombardi", "ours", {
   metal: "silver",
   turnBox: "-4.8 0 73.5 73.5",
   tilt: 8,

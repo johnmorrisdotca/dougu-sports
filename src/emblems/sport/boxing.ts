@@ -10,7 +10,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_BOXING.id, SPORT_BOXING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_BOXING = /* @__PURE__ */ defineIcon("sport:boxing", "Boxing", "ボクシング", "ours", {
+export const SPORT_BOXING = /* @__PURE__ */ defineIcon("sport:boxing", "Boxing", "ボクシング", "Boxe", "ours", {
   metal: "flat",
   ink: true,
   front: [

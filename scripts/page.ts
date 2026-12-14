@@ -112,7 +112,7 @@ export function renderCompose() {
   <div class="fam-row"><span class="fam-label">Look</span>
     <div class="fam-seg" role="group" aria-label="Look" id="look" data-testid="look"><button type="button" data-value="inherit">Page</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
   <div class="fam-row"><span class="fam-label">Words</span>
-    <div class="fam-seg" role="group" aria-label="Language of the titles" id="locale" data-testid="locale"><button type="button" data-value="en">English</button><button type="button" data-value="ja">日本語</button></div></div>
+    <div class="fam-seg" role="group" aria-label="Language of the titles" id="locale" data-testid="locale"><button type="button" data-value="en">English</button><button type="button" data-value="ja">日本語</button><button type="button" data-value="fr">Français</button></div></div>
 </div>
 <div class="compose-grid" id="cards"></div>
 <!--family:unreviewed-->

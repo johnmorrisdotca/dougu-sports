@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_STANLEY_CUP.id, TROPHY_STANLEY_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_STANLEY_CUP = /* @__PURE__ */ defineLathe("trophy:stanley-cup", "Stanley Cup", "スタンレー・カップ", "ours", {
+export const TROPHY_STANLEY_CUP = /* @__PURE__ */ defineLathe("trophy:stanley-cup", "Stanley Cup", "スタンレー・カップ", "Coupe Stanley", "ours", {
   metal: "silver",
   turnBox: "-6.9 -6.4 77.7 77.7",
   tones: { dark: "#1b1c20" },

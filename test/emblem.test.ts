@@ -181,7 +181,7 @@ test("a reference is an id, a short name, either with a style, or the emblem; an
   assert.equal(D.emblemSvg("ball:soccer"), D.renderEmblem("ball:soccer"));
 });
 
-test("the registry, the names and the info agree, in English and in Japanese", () => {
+test("the registry, the names and the info agree, in English, Japanese and French", () => {
   assert.deepEqual(Object.keys(D.EMBLEMS), [...D.EMBLEM_IDS]);
   for (const id of D.EMBLEM_IDS) {
     const info = D.emblemInfo(id);
@@ -189,6 +189,8 @@ test("the registry, the names and the info agree, in English and in Japanese", (
     assert.match(info.en, /^[A-Z]/);
     assert.match(info.ja, /\S/);
     assert.equal(D.emblemName(id, "ja"), info.ja);
+    assert.match(info.fr, /\S/);
+    assert.equal(D.emblemName(id, "fr"), info.fr);
     assert.equal(D.emblemName(id), info.en);
     assert.equal(D.EMBLEMS[id], D.renderEmblem(id));
     assert.ok(D.emblemModel(id) !== undefined);

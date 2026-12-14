@@ -9,7 +9,7 @@ import { defineFlat, starPath } from "../emblem.shapes.ts";
  * console.log(CREST_SHIELD.id, CREST_SHIELD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const CREST_SHIELD = /* @__PURE__ */ defineFlat("crest:shield", "Shield crest", "盾形のエンブレム", "ours", {
+export const CREST_SHIELD = /* @__PURE__ */ defineFlat("crest:shield", "Shield crest", "盾形のエンブレム", "Écusson en bouclier", "ours", {
   metal: "flat",
   color: "#2d5a8c",
   ribbon: "#f4f0e4",

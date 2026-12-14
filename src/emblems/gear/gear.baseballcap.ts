@@ -10,7 +10,7 @@ import { drawn, ellipse } from "./gear.core.ts";
  * console.log(GEAR_BASEBALL_CAP.id, GEAR_BASEBALL_CAP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BASEBALL_CAP = /* @__PURE__ */ drawn("gear:baseball-cap", "Baseball cap", "野球帽", {
+export const GEAR_BASEBALL_CAP = /* @__PURE__ */ drawn("gear:baseball-cap", "Baseball cap", "野球帽", "Casquette de baseball", {
   main: "#243656",
   accent: "#d5dde6",
   parts: [

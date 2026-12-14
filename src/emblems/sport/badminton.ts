@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_BADMINTON.id, SPORT_BADMINTON.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_BADMINTON = /* @__PURE__ */ defineIcon("sport:badminton", "Shuttlecock", "シャトルコック", "ours", {
+export const SPORT_BADMINTON = /* @__PURE__ */ defineIcon("sport:badminton", "Shuttlecock", "シャトルコック", "Volant", "ours", {
   metal: "flat",
   ink: true,
   front: [

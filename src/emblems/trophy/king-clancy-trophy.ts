@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_KING_CLANCY_TROPHY.id, TROPHY_KING_CLANCY_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_KING_CLANCY_TROPHY = /* @__PURE__ */ defineLathe("trophy:king-clancy-trophy", "King Clancy Trophy", "キング・クランシー賞", "ours", {
+export const TROPHY_KING_CLANCY_TROPHY = /* @__PURE__ */ defineLathe("trophy:king-clancy-trophy", "King Clancy Trophy", "キング・クランシー賞", "Trophée King-Clancy", "ours", {
   metal: "silver",
   turnBox: "-4.2 0 72.2 72.2",
   tones: { wood: "#b36820" },

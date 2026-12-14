@@ -13,7 +13,7 @@ import { LATHE_SCULPT } from "../lathe.sculpt.ts";
  * console.log(TROPHY_WILLIE_OREE_AWARD.id, TROPHY_WILLIE_OREE_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WILLIE_OREE_AWARD = /* @__PURE__ */ defineLathe("trophy:willie-oree-award", "Willie O'Ree Award", "ウィリー・オリー賞", "ours", {
+export const TROPHY_WILLIE_OREE_AWARD = /* @__PURE__ */ defineLathe("trophy:willie-oree-award", "Willie O'Ree Award", "ウィリー・オリー賞", "Prix Willie O'Ree", "ours", {
   metal: "gold",
   color: "#b8923f",
   extras: LATHE_EXTRAS,

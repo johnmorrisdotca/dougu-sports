@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_PATERSON_CUP.id, TROPHY_PATERSON_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_PATERSON_CUP = /* @__PURE__ */ defineLathe("trophy:paterson-cup", "Paterson Cup", "パターソン・カップ", "ours", {
+export const TROPHY_PATERSON_CUP = /* @__PURE__ */ defineLathe("trophy:paterson-cup", "Paterson Cup", "パターソン・カップ", "Coupe Paterson", "ours", {
   metal: "silver",
   tilt: 8,
   box: "-1.3 -0.7 66.6 66.6",

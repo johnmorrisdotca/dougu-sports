@@ -17,7 +17,7 @@ const CAGE = ((): string => {
  * console.log(GEAR_GOALIE_MASK.id, GEAR_GOALIE_MASK.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_GOALIE_MASK = /* @__PURE__ */ drawn("gear:goalie-mask", "Goalie mask", "ゴールキーパーマスク", {
+export const GEAR_GOALIE_MASK = /* @__PURE__ */ drawn("gear:goalie-mask", "Goalie mask", "ゴールキーパーマスク", "Masque de gardien de but", {
   main: "#eef0f2",
   accent: "#c8202c",
   parts: [

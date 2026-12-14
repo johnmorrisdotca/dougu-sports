@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_WIMBLEDON_GENTLEMENS_TROPHY.id, TROPHY_WIMBLEDON_GENTLEMENS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WIMBLEDON_GENTLEMENS_TROPHY = /* @__PURE__ */ defineLathe("trophy:wimbledon-gentlemens-trophy", "Gentlemen's Singles Trophy", "ウィンブルドン男子", "ours", {
+export const TROPHY_WIMBLEDON_GENTLEMENS_TROPHY = /* @__PURE__ */ defineLathe("trophy:wimbledon-gentlemens-trophy", "Gentlemen's Singles Trophy", "ウィンブルドン男子", "Trophée du simple messieurs", "ours", {
   metal: "gold",
   turnBox: "-4.4 -0.8 72.8 72.8",
   tones: { wood: "#1d1c24" },

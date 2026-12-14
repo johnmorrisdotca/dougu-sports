@@ -19,7 +19,7 @@ const FUTSAL_BLUE = "#1673e6";
 export const BALL_FUTSAL = /* @__PURE__ */ defineBall({
   id: "ball:futsal",
   en: "Futsal ball",
-  ja: "フットサルボール",
+  ja: "フットサルボール", fr: "Ballon de futsal",
   size: {
     extentMm: 200.5,
     diameterMm: 200.5,
@@ -59,7 +59,7 @@ export const BALL_FUTSAL = /* @__PURE__ */ defineBall({
 export const BALL_BEACH_SOCCER = /* @__PURE__ */ defineBall({
   id: "ball:beach-soccer",
   en: "Beach soccer ball",
-  ja: "ビーチサッカーボール",
+  ja: "ビーチサッカーボール", fr: "Ballon de soccer de plage",
   size: {
     ...SOCCER_SIZE,
     massG: [400, 440],

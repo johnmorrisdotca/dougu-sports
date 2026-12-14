@@ -42,6 +42,7 @@ export interface GearDef<Model = unknown> {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   source: PieceSource;
   size?: PieceSize;
   model: Model;
@@ -56,7 +57,7 @@ const flip = (draw: (options: PieceOptions | undefined) => string) => (o: BallFr
 
 /** A piece of gear from its drawing function. Turned, it flips like a coin (`flipSvg`): the front, then its mirrored back, with a thin rim. */
 export function defineGear<Model>(def: GearDef<Model>): Piece<Model> {
-  return { id: def.id, en: def.en, ja: def.ja, source: def.source, kind: "gear", model: def.model, size: def.size, svg: labelled(def.en, def.ja, (o?: PieceOptions) => def.draw(o)), frame: labelled(def.en, def.ja, flip(def.draw)) };
+  return { id: def.id, en: def.en, ja: def.ja, fr: def.fr, source: def.source, kind: "gear", model: def.model, size: def.size, svg: labelled(def.en, def.ja, def.fr, (o?: PieceOptions) => def.draw(o)), frame: labelled(def.en, def.ja, def.fr, flip(def.draw)) };
 }
 
 /** A drawn piece: its parts become a document in the metal, color or line style, whole or turned (the turn is `flipSvg`'s). */
@@ -137,8 +138,8 @@ export function capsule(x1: number, y1: number, x2: number, y2: number, w: numbe
 }
 
 /** A piece we drew: the common case of `defineGear`. */
-export function drawn(id: string, en: string, ja: string, spec: GearSpec, size?: PieceSize): Piece<GearSpec> {
-  return defineGear({ id, en, ja, source: "drawn", size, model: spec, draw: (o) => drawGear(id, en, spec, o) });
+export function drawn(id: string, en: string, ja: string, fr: string, spec: GearSpec, size?: PieceSize): Piece<GearSpec> {
+  return defineGear({ id, en, ja, fr, source: "drawn", size, model: spec, draw: (o) => drawGear(id, en, spec, o) });
 }
 
 /** The strings of a racket's head: a grid of lines clipped to an ellipse. */

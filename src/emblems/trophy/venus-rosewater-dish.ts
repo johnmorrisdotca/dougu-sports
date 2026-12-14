@@ -13,7 +13,7 @@ const ring = (n: number, radius: number, r: number): string => Array.from({ leng
  * console.log(TROPHY_VENUS_ROSEWATER_DISH.id, TROPHY_VENUS_ROSEWATER_DISH.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_VENUS_ROSEWATER_DISH = /* @__PURE__ */ defineFlat("trophy:venus-rosewater-dish", "Venus Rosewater Dish", "ウィンブルドン女子", "ours", {
+export const TROPHY_VENUS_ROSEWATER_DISH = /* @__PURE__ */ defineFlat("trophy:venus-rosewater-dish", "Venus Rosewater Dish", "ウィンブルドン女子", "Plat Venus Rosewater", "ours", {
   metal: "silver",
   front: [
     ["o", circlePath(32, 32, 30.4)],

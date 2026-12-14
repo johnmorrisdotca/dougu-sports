@@ -180,6 +180,7 @@ export interface TurnContainer {
 const WORDS = {
   en: { role: "turnable emblem", hint: "Drag, or use the arrow keys, to turn it. Space starts and stops the turning." },
   ja: { role: "回せるエンブレム", hint: "ドラッグするか矢印キーで回せます。スペースキーで自動回転を始めたり止めたりできます。" },
+  fr: { role: "emblème pivotant", hint: "Faites glisser ou utilisez les touches fléchées pour le faire pivoter. La barre d'espace lance et arrête la rotation." },
 } as const;
 
 /** An angle wrapped into -180 (excluded) to 180, as the demo's slider is. */
@@ -269,7 +270,7 @@ export function bindTurnWith(registry: TurnRegistry | undefined, container: Turn
   let way: TurnDirection = turnDirection(options.direction);
   let pauseOnInteract = true;
   let hands = true;
-  let locale: "en" | "ja" = "en";
+  let locale: "en" | "ja" | "fr" = "en";
   let onTurn: TurnControlOptions["onTurn"];
   let onPlayChange: TurnControlOptions["onPlayChange"];
   let frame: FrameOptions = {};
@@ -295,7 +296,7 @@ export function bindTurnWith(registry: TurnRegistry | undefined, container: Turn
     if (o.direction !== undefined) way = turnDirection(o.direction);
     pauseOnInteract = o.pauseOnInteract !== false;
     hands = o.hands !== false;
-    locale = o.locale === "ja" ? "ja" : "en";
+    locale = o.locale === "ja" || o.locale === "fr" ? o.locale : "en";
     onTurn = typeof o.onTurn === "function" ? o.onTurn : undefined;
     onPlayChange = typeof o.onPlayChange === "function" ? o.onPlayChange : undefined;
     const rest: Record<string, unknown> = { ...o };

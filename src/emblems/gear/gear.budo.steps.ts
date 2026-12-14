@@ -139,22 +139,22 @@ function stepParts(step: ObiStep): Part[] {
   return [...zoomed, ...badge(step)];
 }
 
-const STEPS: ReadonlyArray<{ en: string; ja: string }> = [
-  { en: "Belt step 1: centre", ja: "帯の結び方（1）中心" },
-  { en: "Belt step 2: two wraps", ja: "帯の結び方（2）二重巻き" },
-  { en: "Belt step 3: cross", ja: "帯の結び方（3）交差" },
-  { en: "Belt step 4: tuck under", ja: "帯の結び方（4）下に通す" },
-  { en: "Belt step 5: square knot", ja: "帯の結び方（5）本結び" },
-  { en: "Belt step 6: even ends", ja: "帯の結び方（6）仕上げ" },
+const STEPS: ReadonlyArray<{ en: string; ja: string; fr: string }> = [
+  { en: "Belt step 1: centre", ja: "帯の結び方（1）中心", fr: "Ceinture, étape 1\u00a0: centre" },
+  { en: "Belt step 2: two wraps", ja: "帯の結び方（2）二重巻き", fr: "Ceinture, étape 2\u00a0: deux tours" },
+  { en: "Belt step 3: cross", ja: "帯の結び方（3）交差", fr: "Ceinture, étape 3\u00a0: croisement" },
+  { en: "Belt step 4: tuck under", ja: "帯の結び方（4）下に通す", fr: "Ceinture, étape 4\u00a0: passage dessous" },
+  { en: "Belt step 5: square knot", ja: "帯の結び方（5）本結び", fr: "Ceinture, étape 5\u00a0: nœud plat" },
+  { en: "Belt step 6: even ends", ja: "帯の結び方（6）仕上げ", fr: "Ceinture, étape 6\u00a0: bouts égaux" },
 ];
 
 const SUIT = "#f6f4ee";
 const BLACK = "#1f2228";
 const stepPiece = (step: ObiStep) => {
   const id = `gear:obi-step-${step}`;
-  const { en, ja } = STEPS[step - 1] as { en: string; ja: string };
+  const { en, ja, fr } = STEPS[step - 1] as { en: string; ja: string; fr: string };
   const spec = { main: SUIT, accent: BLACK, parts: stepParts(step) };
-  return defineGear({ id, en, ja, source: "drawn", model: spec, draw: (o?: PieceOptions) => drawGear(id, en, spec, o) });
+  return defineGear({ id, en, ja, fr, source: "drawn", model: spec, draw: (o?: PieceOptions) => drawGear(id, en, spec, o) });
 };
 
 /**

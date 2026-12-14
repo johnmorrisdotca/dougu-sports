@@ -1,7 +1,7 @@
 // A championship pennant: a long triangle of felt on a dowel, with an edge sewn in a second colour and the words and the year in felt letters. Drawn felt-flat in `metal` and `color` (the fibres are a
 // faint speckle, the `metal` style adds a soft light), and as one outline in `line`. Turned, it flips like a coin and shows its back, which is plain felt and the stitching, with the dowel on the other
 // side. Imports the core, the text widths of the engraving helpers and the coin-flip turn.
-import { type Emblem, type EmblemOptions, type FrameOptions, type Rgb, degrees, escapeXml, hexOf, mix, n2, readColour, resolve, wrap } from "./emblem.core.ts";
+import { type Emblem, type EmblemOptions, type FrameOptions, type Rgb, degrees, escapeXml, hexOf, labelled, mix, n2, readColour, resolve, wrap } from "./emblem.core.ts";
 import { engravingOf, widthOf } from "./emblem.engrave.ts";
 import { flipSvg } from "./emblem.flip.ts";
 
@@ -71,11 +71,11 @@ function draw(title: string, o: EmblemOptions | undefined, back: boolean): strin
 }
 
 /** A pennant: its front with the lettering, turned like a coin to its plain back. */
-export function definePennant(id: string, en: string, ja: string): Emblem<null> {
-  const svg = (o?: EmblemOptions): string => draw(en, o, o?.view === "back");
-  const frame = (o?: FrameOptions): string => {
+export function definePennant(id: string, en: string, ja: string, fr: string): Emblem<null> {
+  const svg = labelled(en, ja, fr, (o?: EmblemOptions): string => draw(en, o, o?.view === "back"));
+  const frame = labelled(en, ja, fr, (o?: FrameOptions): string => {
     const back = o?.view === "back";
     return flipSvg(draw(en, o, back), { yaw: degrees(o?.yaw), pitch: degrees(o?.pitch), line: o?.style === "line", back: draw(en, o, !back), thick: 0.016 });
-  };
-  return { id, en, ja, source: "ours", kind: "flat", model: null, svg, frame };
+  });
+  return { id, en, ja, fr, source: "ours", kind: "flat", model: null, svg, frame };
 }

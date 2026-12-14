@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_GAELIC.id, SPORT_GAELIC.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_GAELIC = /* @__PURE__ */ defineIcon("sport:gaelic", "Round ball", "ゲーリックフットボール", "ours", {
+export const SPORT_GAELIC = /* @__PURE__ */ defineIcon("sport:gaelic", "Round ball", "ゲーリックフットボール", "Ballon rond", "ours", {
   metal: "flat",
   ink: true,
   front: [

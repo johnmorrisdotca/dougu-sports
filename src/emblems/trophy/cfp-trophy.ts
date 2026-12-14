@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CFP_TROPHY.id, TROPHY_CFP_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CFP_TROPHY = /* @__PURE__ */ defineLathe("trophy:cfp-trophy", "CFP Trophy", "CFPトロフィー", "ours", {
+export const TROPHY_CFP_TROPHY = /* @__PURE__ */ defineLathe("trophy:cfp-trophy", "CFP Trophy", "CFPトロフィー", "Trophée CFP", "ours", {
   metal: "gold",
   box: "-0.4 0 64.7 64.7",
   turnBox: "-3.1 0 70 70",

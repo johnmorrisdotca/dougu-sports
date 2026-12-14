@@ -13,7 +13,7 @@ const figure = skater(3.4, 30.4, "gilt", "gilt", 1.1);
  * console.log(TROPHY_ROCKET_RICHARD_TROPHY.id, TROPHY_ROCKET_RICHARD_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_ROCKET_RICHARD_TROPHY = /* @__PURE__ */ defineLathe("trophy:rocket-richard-trophy", "Rocket Richard Trophy", "モーリス・リシャール賞", "ours", {
+export const TROPHY_ROCKET_RICHARD_TROPHY = /* @__PURE__ */ defineLathe("trophy:rocket-richard-trophy", "Rocket Richard Trophy", "モーリス・リシャール賞", "Trophée Maurice-Richard", "ours", {
   metal: "silver",
   box: "-0.8 0 65.6 65.6",
   turnBox: "-14.3 -15.6 92.7 92.7",

@@ -14,7 +14,7 @@ import { NBA_TONES, WEST_BAND, westBase } from "../nba.parts.ts";
  * console.log(TROPHY_OSCAR_ROBERTSON_TROPHY.id, TROPHY_OSCAR_ROBERTSON_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_OSCAR_ROBERTSON_TROPHY = /* @__PURE__ */ defineLathe("trophy:oscar-robertson-trophy", "Oscar Robertson Trophy", "オスカー・ロバートソン・トロフィー", "ours", {
+export const TROPHY_OSCAR_ROBERTSON_TROPHY = /* @__PURE__ */ defineLathe("trophy:oscar-robertson-trophy", "Oscar Robertson Trophy", "オスカー・ロバートソン・トロフィー", "Trophée Oscar Robertson", "ours", {
   ballExtras: LATHE_BALL,
   metal: "gold",
   tones: NBA_TONES,

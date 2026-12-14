@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_BALLON_DOR.id, TROPHY_BALLON_DOR.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BALLON_DOR = /* @__PURE__ */ defineLathe("trophy:ballon-dor", "Ballon d'Or", "バロンドール", "ours", {
+export const TROPHY_BALLON_DOR = /* @__PURE__ */ defineLathe("trophy:ballon-dor", "Ballon d'Or", "バロンドール", "Ballon d'Or", "ours", {
   metal: "gold",
   box: "-0.6 0 65.1 65.1",
   turnBox: "-6.6 0 77.1 77.1",

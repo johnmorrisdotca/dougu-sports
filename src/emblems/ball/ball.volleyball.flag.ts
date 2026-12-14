@@ -46,12 +46,13 @@ export const VOLLEYBALL_PLANS = {
 const SEAM = "#3a4560";
 
 /** The ball with the colours of one flag: `tint` replaces the first colour, `accent` the second and `colors` all three. */
-function nation(id: string, en: string, ja: string, laid: VolleyballPlan, view: BallSpec["view"] = laid.corner === true ? { yaw: 20, pitch: 24, roll: 0 } : { yaw: 28, pitch: 22, roll: 0 }): ReturnType<typeof defineBall> {
+function nation(id: string, en: string, ja: string, fr: string, laid: VolleyballPlan, view: BallSpec["view"] = laid.corner === true ? { yaw: 20, pitch: 24, roll: 0 } : { yaw: 28, pitch: 22, roll: 0 }): ReturnType<typeof defineBall> {
   const colours = laid.colours;
   return defineBall({
     id,
     en,
     ja,
+    fr,
     size: BALL_VOLLEYBALL.size!,
     spec: {
       view,
@@ -75,7 +76,7 @@ function nation(id: string, en: string, ja: string, laid: VolleyballPlan, view: 
  * console.log(BALL_VOLLEYBALL_COLOURS.id, BALL_VOLLEYBALL_COLOURS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_COLOURS = /* @__PURE__ */ nation("ball:volleyball-colours", "Volleyball, three colours", "三色のバレーボール", plan(["#f3c81c", "#1f5fbf", WHITE], "aba bcb cac aca bab cbc"));
+export const BALL_VOLLEYBALL_COLOURS = /* @__PURE__ */ nation("ball:volleyball-colours", "Volleyball, three colours", "三色のバレーボール", "Volleyball, trois couleurs", plan(["#f3c81c", "#1f5fbf", WHITE], "aba bcb cac aca bab cbc"));
 /**
  * The Volleyball, Brazil emblem (バレー（ブラジル） in Japanese): id `ball:volleyball-brazil`, a ball turned in 3D.
  * @example
@@ -84,7 +85,7 @@ export const BALL_VOLLEYBALL_COLOURS = /* @__PURE__ */ nation("ball:volleyball-c
  * console.log(BALL_VOLLEYBALL_BRAZIL.id, BALL_VOLLEYBALL_BRAZIL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_BRAZIL = /* @__PURE__ */ nation("ball:volleyball-brazil", "Volleyball, Brazil", "バレー（ブラジル）", VOLLEYBALL_PLANS.brazil);
+export const BALL_VOLLEYBALL_BRAZIL = /* @__PURE__ */ nation("ball:volleyball-brazil", "Volleyball, Brazil", "バレー（ブラジル）", "Volleyball, Brésil", VOLLEYBALL_PLANS.brazil);
 /**
  * The Volleyball, Japan emblem (バレー（日本） in Japanese): id `ball:volleyball-japan`, a ball turned in 3D.
  * @example
@@ -93,7 +94,7 @@ export const BALL_VOLLEYBALL_BRAZIL = /* @__PURE__ */ nation("ball:volleyball-br
  * console.log(BALL_VOLLEYBALL_JAPAN.id, BALL_VOLLEYBALL_JAPAN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_JAPAN = /* @__PURE__ */ nation("ball:volleyball-japan", "Volleyball, Japan", "バレー（日本）", VOLLEYBALL_PLANS.japan);
+export const BALL_VOLLEYBALL_JAPAN = /* @__PURE__ */ nation("ball:volleyball-japan", "Volleyball, Japan", "バレー（日本）", "Volleyball, Japon", VOLLEYBALL_PLANS.japan);
 /**
  * The Volleyball, Canada emblem (バレー（カナダ） in Japanese): id `ball:volleyball-canada`, a ball turned in 3D.
  * @example
@@ -102,7 +103,7 @@ export const BALL_VOLLEYBALL_JAPAN = /* @__PURE__ */ nation("ball:volleyball-jap
  * console.log(BALL_VOLLEYBALL_CANADA.id, BALL_VOLLEYBALL_CANADA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_CANADA = /* @__PURE__ */ nation("ball:volleyball-canada", "Volleyball, Canada", "バレー（カナダ）", VOLLEYBALL_PLANS.canada);
+export const BALL_VOLLEYBALL_CANADA = /* @__PURE__ */ nation("ball:volleyball-canada", "Volleyball, Canada", "バレー（カナダ）", "Volleyball, Canada", VOLLEYBALL_PLANS.canada);
 /**
  * The Volleyball, USA emblem (バレー（アメリカ） in Japanese): id `ball:volleyball-usa`, a ball turned in 3D.
  * @example
@@ -111,7 +112,7 @@ export const BALL_VOLLEYBALL_CANADA = /* @__PURE__ */ nation("ball:volleyball-ca
  * console.log(BALL_VOLLEYBALL_USA.id, BALL_VOLLEYBALL_USA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_USA = /* @__PURE__ */ nation("ball:volleyball-usa", "Volleyball, USA", "バレー（アメリカ）", VOLLEYBALL_PLANS.usa);
+export const BALL_VOLLEYBALL_USA = /* @__PURE__ */ nation("ball:volleyball-usa", "Volleyball, USA", "バレー（アメリカ）", "Volleyball, États-Unis", VOLLEYBALL_PLANS.usa);
 /**
  * The Volleyball, Italy emblem (バレー（イタリア） in Japanese): id `ball:volleyball-italy`, a ball turned in 3D.
  * @example
@@ -120,7 +121,7 @@ export const BALL_VOLLEYBALL_USA = /* @__PURE__ */ nation("ball:volleyball-usa",
  * console.log(BALL_VOLLEYBALL_ITALY.id, BALL_VOLLEYBALL_ITALY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_ITALY = /* @__PURE__ */ nation("ball:volleyball-italy", "Volleyball, Italy", "バレー（イタリア）", VOLLEYBALL_PLANS.italy);
+export const BALL_VOLLEYBALL_ITALY = /* @__PURE__ */ nation("ball:volleyball-italy", "Volleyball, Italy", "バレー（イタリア）", "Volleyball, Italie", VOLLEYBALL_PLANS.italy);
 /**
  * The Volleyball, Poland emblem (バレー（ポーランド） in Japanese): id `ball:volleyball-poland`, a ball turned in 3D.
  * @example
@@ -129,7 +130,7 @@ export const BALL_VOLLEYBALL_ITALY = /* @__PURE__ */ nation("ball:volleyball-ita
  * console.log(BALL_VOLLEYBALL_POLAND.id, BALL_VOLLEYBALL_POLAND.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_POLAND = /* @__PURE__ */ nation("ball:volleyball-poland", "Volleyball, Poland", "バレー（ポーランド）", VOLLEYBALL_PLANS.poland);
+export const BALL_VOLLEYBALL_POLAND = /* @__PURE__ */ nation("ball:volleyball-poland", "Volleyball, Poland", "バレー（ポーランド）", "Volleyball, Pologne", VOLLEYBALL_PLANS.poland);
 /**
  * The Volleyball, France emblem (バレー（フランス） in Japanese): id `ball:volleyball-france`, a ball turned in 3D.
  * @example
@@ -138,7 +139,7 @@ export const BALL_VOLLEYBALL_POLAND = /* @__PURE__ */ nation("ball:volleyball-po
  * console.log(BALL_VOLLEYBALL_FRANCE.id, BALL_VOLLEYBALL_FRANCE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_FRANCE = /* @__PURE__ */ nation("ball:volleyball-france", "Volleyball, France", "バレー（フランス）", VOLLEYBALL_PLANS.france);
+export const BALL_VOLLEYBALL_FRANCE = /* @__PURE__ */ nation("ball:volleyball-france", "Volleyball, France", "バレー（フランス）", "Volleyball, France", VOLLEYBALL_PLANS.france);
 /**
  * The Volleyball, Serbia emblem (バレー（セルビア） in Japanese): id `ball:volleyball-serbia`, a ball turned in 3D.
  * @example
@@ -147,7 +148,7 @@ export const BALL_VOLLEYBALL_FRANCE = /* @__PURE__ */ nation("ball:volleyball-fr
  * console.log(BALL_VOLLEYBALL_SERBIA.id, BALL_VOLLEYBALL_SERBIA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_SERBIA = /* @__PURE__ */ nation("ball:volleyball-serbia", "Volleyball, Serbia", "バレー（セルビア）", VOLLEYBALL_PLANS.serbia);
+export const BALL_VOLLEYBALL_SERBIA = /* @__PURE__ */ nation("ball:volleyball-serbia", "Volleyball, Serbia", "バレー（セルビア）", "Volleyball, Serbie", VOLLEYBALL_PLANS.serbia);
 /**
  * The Volleyball, Netherlands emblem (バレー（オランダ） in Japanese): id `ball:volleyball-netherlands`, a ball turned in 3D.
  * @example
@@ -156,7 +157,7 @@ export const BALL_VOLLEYBALL_SERBIA = /* @__PURE__ */ nation("ball:volleyball-se
  * console.log(BALL_VOLLEYBALL_NETHERLANDS.id, BALL_VOLLEYBALL_NETHERLANDS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_NETHERLANDS = /* @__PURE__ */ nation("ball:volleyball-netherlands", "Volleyball, Netherlands", "バレー（オランダ）", VOLLEYBALL_PLANS.netherlands);
+export const BALL_VOLLEYBALL_NETHERLANDS = /* @__PURE__ */ nation("ball:volleyball-netherlands", "Volleyball, Netherlands", "バレー（オランダ）", "Volleyball, Pays-Bas", VOLLEYBALL_PLANS.netherlands);
 /**
  * The Volleyball, Germany emblem (バレー（ドイツ） in Japanese): id `ball:volleyball-germany`, a ball turned in 3D.
  * @example
@@ -165,4 +166,4 @@ export const BALL_VOLLEYBALL_NETHERLANDS = /* @__PURE__ */ nation("ball:volleyba
  * console.log(BALL_VOLLEYBALL_GERMANY.id, BALL_VOLLEYBALL_GERMANY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_VOLLEYBALL_GERMANY = /* @__PURE__ */ nation("ball:volleyball-germany", "Volleyball, Germany", "バレー（ドイツ）", VOLLEYBALL_PLANS.germany);
+export const BALL_VOLLEYBALL_GERMANY = /* @__PURE__ */ nation("ball:volleyball-germany", "Volleyball, Germany", "バレー（ドイツ）", "Volleyball, Allemagne", VOLLEYBALL_PLANS.germany);

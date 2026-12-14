@@ -12,7 +12,7 @@ import { seamedBall } from "./ball.family.seamed.ts";
 export const BALL_SLIOTAR = /* @__PURE__ */ seamedBall({
   id: "ball:sliotar",
   en: "Sliotar",
-  ja: "シリター",
+  ja: "シリター", fr: "Sliotar",
   size: { extentMm: 70.5, diameterMm: 70.5, massG: [110, 116], rule: "GAA Official Guide Part 2, Rules of Specification, Rule 4.4(i)", note: "The rule gives a diameter that leaves out the raised rib." },
   base: "#efe8d4",
   b: 0.36,

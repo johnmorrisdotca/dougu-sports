@@ -9,7 +9,7 @@ import { circlePath, defineIcon } from "../emblem.shapes.ts";
  * console.log(AWARD_CROWN.id, AWARD_CROWN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const AWARD_CROWN = /* @__PURE__ */ defineIcon("award:crown", "Crown", "王冠", "ours", {
+export const AWARD_CROWN = /* @__PURE__ */ defineIcon("award:crown", "Crown", "王冠", "Couronne", "ours", {
   metal: "gold",
   ribbon: "#c0392b",
   front: [

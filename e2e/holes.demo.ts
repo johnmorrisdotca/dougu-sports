@@ -13,6 +13,7 @@ const THROUGH = defineBall({
   id: "ball:test-through",
   en: "Through",
   ja: "貫通",
+  fr: "Traversant",
   size: { extentMm: 74, rule: "test" },
   spec: {
     view: { yaw: 0, pitch: 0, roll: 0 },

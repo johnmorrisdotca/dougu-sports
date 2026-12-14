@@ -10,7 +10,7 @@ import { circlePath, defineFlat } from "../emblem.shapes.ts";
  * console.log(TROPHY_CY_YOUNG_AWARD.id, TROPHY_CY_YOUNG_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CY_YOUNG_AWARD = /* @__PURE__ */ defineFlat("trophy:cy-young-award", "Cy Young Award", "サイ・ヤング賞", "ours", {
+export const TROPHY_CY_YOUNG_AWARD = /* @__PURE__ */ defineFlat("trophy:cy-young-award", "Cy Young Award", "サイ・ヤング賞", "Prix Cy Young", "ours", {
   metal: "silver",
   ribbon: "#1f2125",
   front: [

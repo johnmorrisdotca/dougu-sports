@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_WOODLAWN_VASE.id, TROPHY_WOODLAWN_VASE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WOODLAWN_VASE = /* @__PURE__ */ defineLathe("trophy:woodlawn-vase", "Woodlawn Vase", "ウッドローン・ヴェース", "ours", {
+export const TROPHY_WOODLAWN_VASE = /* @__PURE__ */ defineLathe("trophy:woodlawn-vase", "Woodlawn Vase", "ウッドローン・ヴェース", "Vase Woodlawn", "ours", {
   metal: "silver",
   turnBox: "-5.3 0 74.6 74.6",
   tilt: 9,

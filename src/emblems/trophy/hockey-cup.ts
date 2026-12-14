@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_HOCKEY_CUP.id, TROPHY_HOCKEY_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_HOCKEY_CUP = /* @__PURE__ */ defineLathe("trophy:hockey-cup", "Banded silver cup", "段付きの銀カップ", "ours", {
+export const TROPHY_HOCKEY_CUP = /* @__PURE__ */ defineLathe("trophy:hockey-cup", "Banded silver cup", "段付きの銀カップ", "Coupe d'argent à bandes", "ours", {
   metal: "silver",
   box: "-0.4 -0.8 64.8 64.8",
   turnBox: "-8.8 -9.2 81.6 81.6",

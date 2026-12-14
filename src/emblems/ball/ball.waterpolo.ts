@@ -20,7 +20,7 @@ const OFFSETS = [0.17];
 export const BALL_WATER_POLO = /* @__PURE__ */ defineBall({
   id: "ball:water-polo",
   en: "Water polo ball",
-  ja: "水球ボール",
+  ja: "水球ボール", fr: "Ballon de water-polo",
   size: { extentMm: 221.2, diameterMm: 221.2, circumferenceMm: 695.0, massG: [400, 450], rule: "World Aquatics Competition Regulations, Part Six Water Polo Rules, Appendix 4 Field of Play & Equipment, 20.4.3 Ball (20.4.3.1-20.4.3.4); Part Six rule 1.1 points to Appendix 4", note: "Men's ball. Diameter worked out from the middle of the circumference range. Colour is not regulated." },
   spec: {
     view: { yaw: 30, pitch: 24, roll: 0 },

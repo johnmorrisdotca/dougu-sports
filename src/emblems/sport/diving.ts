@@ -12,7 +12,7 @@ const wave = (y: number): string => `M3 ${y}q7-6 14 0t14 0 14 0 14 0`;
  * console.log(SPORT_DIVING.id, SPORT_DIVING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_DIVING = /* @__PURE__ */ defineIcon("sport:diving", "Diver", "飛込の選手", "ours", {
+export const SPORT_DIVING = /* @__PURE__ */ defineIcon("sport:diving", "Diver", "飛込の選手", "Plongeur", "ours", {
   box: "-0.3 0 64.6 64.6",
   metal: "flat",
   ink: true,

@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_GREY_CUP.id, TROPHY_GREY_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_GREY_CUP = /* @__PURE__ */ defineLathe("trophy:grey-cup", "Grey Cup", "グレイカップ", "ours", {
+export const TROPHY_GREY_CUP = /* @__PURE__ */ defineLathe("trophy:grey-cup", "Grey Cup", "グレイカップ", "Coupe Grey", "ours", {
   metal: "silver",
   turnBox: "-8.9 -7.6 81.7 81.7",
   tones: { dark: "#1c1d21" },

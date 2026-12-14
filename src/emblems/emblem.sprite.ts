@@ -112,8 +112,8 @@ export function emblemSprite(ids: readonly EmblemRef[], options?: SpriteOptions)
     const size = resolve({ size: o?.size }).size;
     const classes = [theme === "auto" ? prefix : "", typeof o?.class === "string" ? o.class.trim() : ""].filter(Boolean).join(" ");
     const { emblem } = emblemOf(ref);
-    const title = o?.title === false ? false : typeof o?.title === "string" && o.title.trim() !== "" ? o.title.trim().slice(0, 300) : o?.locale === "ja" ? emblem.ja : emblem.en;
-    const lang = o?.locale === "ja" && typeof o?.title !== "string" ? ' lang="ja"' : "";
+    const title = o?.title === false ? false : typeof o?.title === "string" && o.title.trim() !== "" ? o.title.trim().slice(0, 300) : o?.locale === "ja" || o?.locale === "fr" ? emblem[o.locale] : emblem.en;
+    const lang = (o?.locale === "ja" || o?.locale === "fr") && typeof o?.title !== "string" ? ` lang="${o.locale}"` : "";
     return (
       `<svg width="${size}" height="${size}"${title === false ? ' aria-hidden="true"' : ` role="img"${lang}`}${classes === "" ? "" : ` class="${escapeXml(classes)}"`}${color === "" ? "" : ` color="${color}"`}>` +
       `${title === false ? "" : `<title>${escapeXml(title)}</title>`}<use href="#${symbol}"/></svg>`

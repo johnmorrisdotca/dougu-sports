@@ -10,7 +10,7 @@ import { defineFlat } from "../emblem.shapes.ts";
  * console.log(TROPHY_HANK_AARON_AWARD.id, TROPHY_HANK_AARON_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_HANK_AARON_AWARD = /* @__PURE__ */ defineFlat("trophy:hank-aaron-award", "Hank Aaron Award", "ハンク・アーロン賞", "ours", {
+export const TROPHY_HANK_AARON_AWARD = /* @__PURE__ */ defineFlat("trophy:hank-aaron-award", "Hank Aaron Award", "ハンク・アーロン賞", "Prix Hank Aaron", "ours", {
   metal: "silver",
   ribbon: "#6b2f22",
   front: [

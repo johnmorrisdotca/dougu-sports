@@ -9,7 +9,7 @@ import { capsule, drawn, rect, seg } from "./gear.core.ts";
  * console.log(GEAR_HOCKEY_SKATE.id, GEAR_HOCKEY_SKATE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_HOCKEY_SKATE = /* @__PURE__ */ drawn("gear:hockey-skate", "Hockey skate", "アイスホッケースケート", {
+export const GEAR_HOCKEY_SKATE = /* @__PURE__ */ drawn("gear:hockey-skate", "Hockey skate", "アイスホッケースケート", "Patin de hockey", {
   box: "-0.9 -0.9 65.8 65.8",
   main: "#232a36",
   accent: "#d4202c",
@@ -32,7 +32,7 @@ export const GEAR_HOCKEY_SKATE = /* @__PURE__ */ drawn("gear:hockey-skate", "Hoc
  * console.log(GEAR_FIGURE_SKATE.id, GEAR_FIGURE_SKATE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_FIGURE_SKATE = /* @__PURE__ */ drawn("gear:figure-skate", "Figure skate", "フィギュアスケート靴", {
+export const GEAR_FIGURE_SKATE = /* @__PURE__ */ drawn("gear:figure-skate", "Figure skate", "フィギュアスケート靴", "Patin de patinage artistique", {
   box: "-1.4 -1.4 66.8 66.8",
   main: "#f6f2ea",
   accent: "#c8a26a",
@@ -55,7 +55,7 @@ export const GEAR_FIGURE_SKATE = /* @__PURE__ */ drawn("gear:figure-skate", "Fig
  * console.log(GEAR_SPEED_SKATE.id, GEAR_SPEED_SKATE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_SPEED_SKATE = /* @__PURE__ */ drawn("gear:speed-skate", "Speed skate", "スピードスケート靴", {
+export const GEAR_SPEED_SKATE = /* @__PURE__ */ drawn("gear:speed-skate", "Speed skate", "スピードスケート靴", "Patin de vitesse", {
   box: "-1.2 -1.2 66.4 66.4",
   main: "#2a5fb0",
   accent: "#1d1f24",

@@ -12,7 +12,7 @@ const S = "translate(50.5 50) rotate(48) scale(.95) translate(-32 -13)";
  * console.log(GEAR_BADMINTON_RACKET.id, GEAR_BADMINTON_RACKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BADMINTON_RACKET = /* @__PURE__ */ drawn("gear:badminton-racket", "Badminton racket", "バドミントンのラケット", {
+export const GEAR_BADMINTON_RACKET = /* @__PURE__ */ drawn("gear:badminton-racket", "Badminton racket", "バドミントンのラケット", "Raquette de badminton", {
   main: "#2f8fe0",
   accent: "#2a2f38",
   parts: [

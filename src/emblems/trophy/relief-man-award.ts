@@ -12,7 +12,7 @@ import { LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_RELIEF_MAN_AWARD.id, TROPHY_RELIEF_MAN_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_RELIEF_MAN_AWARD = /* @__PURE__ */ defineLathe("trophy:relief-man-award", "Relief Man Award", "リリーフマン賞", "ours", {
+export const TROPHY_RELIEF_MAN_AWARD = /* @__PURE__ */ defineLathe("trophy:relief-man-award", "Relief Man Award", "リリーフマン賞", "Prix du releveur", "ours", {
   extras: LATHE_EXTRAS,
   metal: "silver",
   tones: { wood: "#4d2b19", brass: "#cfa94a" },

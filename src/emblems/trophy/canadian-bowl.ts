@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CANADIAN_BOWL.id, TROPHY_CANADIAN_BOWL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CANADIAN_BOWL = /* @__PURE__ */ defineLathe("trophy:canadian-bowl", "Wide two-handled bowl", "取っ手が二つの広いボウル", "ours", {
+export const TROPHY_CANADIAN_BOWL = /* @__PURE__ */ defineLathe("trophy:canadian-bowl", "Wide two-handled bowl", "取っ手が二つの広いボウル", "Large bol à deux anses", "ours", {
   metal: "silver",
   turnBox: "-10.7 -9.6 85.3 85.3",
   tones: { dark: "#2b2f36" },

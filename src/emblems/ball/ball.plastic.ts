@@ -35,7 +35,7 @@ const DIRS: readonly V3[] = CENTRES.map((m) => [POLE[0] - m[0] * m[2], POLE[1] -
 export const BALL_PLASTIC_BASEBALL_SLOTTED = /* @__PURE__ */ defineBall({
   id: "ball:plastic-baseball-slotted",
   en: "Plastic baseball, slotted",
-  ja: "野球の穴あき練習球",
+  ja: "野球の穴あき練習球", fr: "Balle de baseball en plastique, à fentes",
   size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The eight oblong slots in one half, their dimensions and the shell thickness are drawing choices." },
   spec: {
     view: { yaw: -22, pitch: 22, roll: 0 },
@@ -66,12 +66,13 @@ const ALL = ([1, -1] as const).flatMap((sign) =>
 const PRACTICE_CENTRES: readonly V3[] = ALL.map((one) => one.m);
 const PRACTICE_DIRS: readonly V3[] = ALL.map((one) => one.dir);
 
-function practice(id: string, en: string, ja: string, colours: { first: string; second?: string }): Piece<BallSpec> {
+function practice(id: string, en: string, ja: string, fr: string, colours: { first: string; second?: string }): Piece<BallSpec> {
   const seam = greatCircle([0, 0, 1], 120).reverse();
   return defineBall({
     id,
     en,
     ja,
+    fr,
     size: { extentMm: 73.8, diameterMm: 73.8, rule: "Official Baseball Rules, Rule 3.01 The Ball (reference diameter)", note: "Diameter worked out from the middle of the regulation baseball circumference range. The slot count, layout and dimensions describe the drawing." },
     spec: {
       view: { yaw: -22, pitch: 26, roll: 0 },
@@ -94,7 +95,7 @@ function practice(id: string, en: string, ja: string, colours: { first: string; 
  * console.log(BALL_PLASTIC_BASEBALL_PRACTICE.id, BALL_PLASTIC_BASEBALL_PRACTICE.svg({ size: 48 }).includes("<mask"));
  * ```
  */
-export const BALL_PLASTIC_BASEBALL_PRACTICE = /* @__PURE__ */ practice("ball:plastic-baseball-practice", "Practice ball, two-tone", "穴あき練習球(二色)", { first: "#d4ee1a", second: "#1d1f24" });
+export const BALL_PLASTIC_BASEBALL_PRACTICE = /* @__PURE__ */ practice("ball:plastic-baseball-practice", "Practice ball, two-tone", "穴あき練習球(二色)", "Balle d'entraînement, bicolore", { first: "#d4ee1a", second: "#1d1f24" });
 
 /**
  * The Practice ball, white emblem (穴あき練習球(白)): id `ball:plastic-baseball-practice-white`, one colour, with slots on both halves, turned in 3D.
@@ -104,7 +105,7 @@ export const BALL_PLASTIC_BASEBALL_PRACTICE = /* @__PURE__ */ practice("ball:pla
  * console.log(BALL_PLASTIC_BASEBALL_PRACTICE_WHITE.id, BALL_PLASTIC_BASEBALL_PRACTICE_WHITE.svg({ size: 48 }).includes("<mask"));
  * ```
  */
-export const BALL_PLASTIC_BASEBALL_PRACTICE_WHITE = /* @__PURE__ */ practice("ball:plastic-baseball-practice-white", "Practice ball, white", "穴あき練習球(白)", { first: "#f4f4f0" });
+export const BALL_PLASTIC_BASEBALL_PRACTICE_WHITE = /* @__PURE__ */ practice("ball:plastic-baseball-practice-white", "Practice ball, white", "穴あき練習球(白)", "Balle d'entraînement, blanche", { first: "#f4f4f0" });
 
 /**
  * The Practice ball, orange emblem (穴あき練習球(橙)): id `ball:plastic-baseball-practice-orange`, one colour, with slots on both halves, turned in 3D.
@@ -114,4 +115,4 @@ export const BALL_PLASTIC_BASEBALL_PRACTICE_WHITE = /* @__PURE__ */ practice("ba
  * console.log(BALL_PLASTIC_BASEBALL_PRACTICE_ORANGE.id, BALL_PLASTIC_BASEBALL_PRACTICE_ORANGE.svg({ size: 48 }).includes("<mask"));
  * ```
  */
-export const BALL_PLASTIC_BASEBALL_PRACTICE_ORANGE = /* @__PURE__ */ practice("ball:plastic-baseball-practice-orange", "Practice ball, orange", "穴あき練習球(橙)", { first: "#f07a1c" });
+export const BALL_PLASTIC_BASEBALL_PRACTICE_ORANGE = /* @__PURE__ */ practice("ball:plastic-baseball-practice-orange", "Practice ball, orange", "穴あき練習球(橙)", "Balle d'entraînement, orange", { first: "#f07a1c" });

@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_HART_TROPHY.id, TROPHY_HART_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_HART_TROPHY = /* @__PURE__ */ defineLathe("trophy:hart-trophy", "Hart Trophy", "ハート賞", "ours", {
+export const TROPHY_HART_TROPHY = /* @__PURE__ */ defineLathe("trophy:hart-trophy", "Hart Trophy", "ハート賞", "Trophée Hart", "ours", {
   metal: "silver",
   turnBox: "-2.8 0 69.6 69.6",
   tones: { gilt: "#d19a4a", wood: "#43301f" },

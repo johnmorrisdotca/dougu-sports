@@ -13,7 +13,7 @@ import { NBA_TONES, eastBase, eastTop } from "../nba.parts.ts";
  * console.log(TROPHY_NBA_EASTERN_CONFERENCE_2001.id, TROPHY_NBA_EASTERN_CONFERENCE_2001.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_NBA_EASTERN_CONFERENCE_2001 = /* @__PURE__ */ defineLathe("trophy:nba-eastern-conference-2001", "Eastern Conference Trophy", "イースタン・カンファレンス・トロフィー", "ours", {
+export const TROPHY_NBA_EASTERN_CONFERENCE_2001 = /* @__PURE__ */ defineLathe("trophy:nba-eastern-conference-2001", "Eastern Conference Trophy", "イースタン・カンファレンス・トロフィー", "Trophée de la Conférence de l'Est", "ours", {
   ballExtras: LATHE_BALL,
   metal: "gold",
   tones: NBA_TONES,

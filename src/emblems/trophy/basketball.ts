@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_BASKETBALL.id, TROPHY_BASKETBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BASKETBALL = /* @__PURE__ */ defineLathe("trophy:basketball", "Basketball trophy", "バスケットボールのトロフィー", "ours", {
+export const TROPHY_BASKETBALL = /* @__PURE__ */ defineLathe("trophy:basketball", "Basketball trophy", "バスケットボールのトロフィー", "Trophée de basketball", "ours", {
   metal: "gold",
   turnBox: "-5 0 74 74",
   solids: [

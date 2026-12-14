@@ -53,7 +53,7 @@ const POLES: Array<(g: ReturnType<typeof gores>) => V3> = [(g) => g.seams[0][0],
 export const BALL_SOCCER_1870_HAND_STITCHED = /* @__PURE__ */ defineBall({
   id: "ball:soccer-1870-hand-stitched",
   en: "Soccer ball, hand-stitched",
-  ja: "手縫いのサッカーボール",
+  ja: "手縫いのサッカーボール", fr: "Ballon de soccer cousu main",
   size: OLD_SIZE,
   spec: spec("#b98a55", { yaw: 20, pitch: 28, roll: -8 }, (s, base, accent) => {
     const g = gores(8, 0, [0, 28, 0], 24, 4);
@@ -80,7 +80,7 @@ export const BALL_SOCCER_1870_HAND_STITCHED = /* @__PURE__ */ defineBall({
 export const BALL_SOCCER_1900_LACED = /* @__PURE__ */ defineBall({
   id: "ball:soccer-1900-laced",
   en: "Soccer ball, laced",
-  ja: "紐つきのサッカーボール",
+  ja: "紐つきのサッカーボール", fr: "Ballon de soccer lacé",
   size: OLD_SIZE,
   spec: spec("#8a5a30", { yaw: 24, pitch: 22, roll: 6 }, (s, base, accent) => {
     const g = gores(8, 0, [0, 18, 0], 24, 4);
@@ -114,7 +114,7 @@ export const BALL_SOCCER_1900_LACED = /* @__PURE__ */ defineBall({
 export const BALL_SOCCER_1930_18_PANEL = /* @__PURE__ */ defineBall({
   id: "ball:soccer-1930-18-panel",
   en: "Soccer ball, 18 strips",
-  ja: "18枚貼りの革ボール",
+  ja: "18枚貼りの革ボール", fr: "Ballon de soccer, 18 bandes",
   size: OLD_SIZE,
   spec: spec("#9c4f26", { yaw: 28, pitch: 22, roll: 0 }, (s, base, accent) => {
     const light = blend(base, "#d9a56a", 0.55);
@@ -138,7 +138,7 @@ export const BALL_SOCCER_1930_18_PANEL = /* @__PURE__ */ defineBall({
 export const BALL_SOCCER_1950_12_PANEL = /* @__PURE__ */ defineBall({
   id: "ball:soccer-1950-12-panel",
   en: "Soccer ball, 12 panels",
-  ja: "12枚貼りの革ボール",
+  ja: "12枚貼りの革ボール", fr: "Ballon de soccer, 12 panneaux",
   size: OLD_SIZE,
   spec: spec("#7a3a1c", { yaw: 30, pitch: 24, roll: 8 }, (s, base, accent) => {
     const g = dodecahedron();
@@ -165,7 +165,7 @@ export const BALL_SOCCER_1950_12_PANEL = /* @__PURE__ */ defineBall({
 export const BALL_SOCCER_1960_32_PANEL_LEATHER = /* @__PURE__ */ defineBall({
   id: "ball:soccer-1960-32-panel-leather",
   en: "Soccer ball, 32 leather",
-  ja: "32枚貼りの革ボール",
+  ja: "32枚貼りの革ボール", fr: "Soccer, 32 panneaux de cuir",
   size: SOCCER_SIZE,
   spec: {
     ...spec("#6e3517", { yaw: 30, pitch: 24, roll: 8 }, (s, base, accent) => {

@@ -13,7 +13,7 @@ import { greatCircle } from "./ball.math.ts";
 export const BALL_LACROSSE = /* @__PURE__ */ defineBall({
   id: "ball:lacrosse",
   en: "Lacrosse ball",
-  ja: "ラクロスボール",
+  ja: "ラクロスボール", fr: "Balle de crosse",
   size: { extentMm: 63.7, diameterMm: 63.7, circumferenceMm: 200.05, massG: [141.75, 148.83], rule: "World Lacrosse Rules of Men's Field Lacrosse 2025-2027 (Ver 1.0), Section 2 Equipment, Rule 14 The Ball, 14.1", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 0, pitch: 0, roll: 0 },
@@ -34,7 +34,7 @@ export const BALL_LACROSSE = /* @__PURE__ */ defineBall({
 export const BALL_RACQUETBALL = /* @__PURE__ */ defineBall({
   id: "ball:racquetball",
   en: "Racquetball",
-  ja: "ラケットボール",
+  ja: "ラケットボール", fr: "Balle de racquetball",
   size: { extentMm: 57.1, diameterMm: 57.1, massG: [39.7, 39.7], rule: "USA Racquetball Rules, Rule 2.2 Ball Specifications (a)-(b); Rule 2.3 Ball Selection", note: "Nominal values; the rule gives no tolerance." },
   spec: {
     view: { yaw: 25, pitch: 30, roll: 0 },
@@ -55,7 +55,7 @@ export const BALL_RACQUETBALL = /* @__PURE__ */ defineBall({
 export const BALL_TABLE_TENNIS = /* @__PURE__ */ defineBall({
   id: "ball:table-tennis",
   en: "Table-tennis ball",
-  ja: "卓球ボール",
+  ja: "卓球ボール", fr: "Balle de tennis de table",
   size: { extentMm: 40.0, diameterMm: 40.0, massG: [2.7, 2.7], rule: "Laws of Table Tennis, 2.3 The Ball, 2.3.1-2.3.3" },
   spec: {
     view: { yaw: 25, pitch: 30, roll: 0 },
@@ -76,7 +76,7 @@ export const BALL_TABLE_TENNIS = /* @__PURE__ */ defineBall({
 export const BALL_SHOT = /* @__PURE__ */ defineBall({
   id: "ball:shot",
   en: "Shot",
-  ja: "砲丸",
+  ja: "砲丸", fr: "Poids",
   size: { extentMm: 120, diameterMm: 120, massG: [7260, 7260], rule: "World Athletics Technical Rules (C2.1), Rule 33 Shot Put - implement specification ('Shot'); smooth finish N7 (Ra <= 1.6 micrometres)", note: "Men's shot, 110 to 130 mm across; 7.260 kg is a minimum." },
   spec: {
     view: { yaw: 0, pitch: 0, roll: 0 },

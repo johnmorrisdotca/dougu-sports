@@ -9,7 +9,7 @@ import { capsule, drawn, ellipse, rect } from "./gear.core.ts";
  * console.log(GEAR_DIVING_BOARD.id, GEAR_DIVING_BOARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_DIVING_BOARD = /* @__PURE__ */ drawn("gear:diving-board", "Diving board", "飛び込み板", {
+export const GEAR_DIVING_BOARD = /* @__PURE__ */ drawn("gear:diving-board", "Diving board", "飛び込み板", "Plongeoir", {
   box: "-1.4 -0.8 66.8 66.8",
   main: "#4b84b8",
   accent: "#8a949f",
@@ -29,7 +29,7 @@ export const GEAR_DIVING_BOARD = /* @__PURE__ */ drawn("gear:diving-board", "Div
  * console.log(GEAR_SWIM_GOGGLES.id, GEAR_SWIM_GOGGLES.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_SWIM_GOGGLES = /* @__PURE__ */ drawn("gear:swim-goggles", "Swim goggles", "水泳のゴーグル", {
+export const GEAR_SWIM_GOGGLES = /* @__PURE__ */ drawn("gear:swim-goggles", "Swim goggles", "水泳のゴーグル", "Lunettes de natation", {
   box: "-2.1 -2.1 68.2 68.2",
   main: "#2a7fd0",
   accent: "#1d1f24",

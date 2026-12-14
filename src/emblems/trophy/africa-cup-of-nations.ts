@@ -20,7 +20,7 @@ const AFRICAN_COAST = [
  * console.log(TROPHY_AFRICA_CUP_OF_NATIONS.id, TROPHY_AFRICA_CUP_OF_NATIONS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_AFRICA_CUP_OF_NATIONS = /* @__PURE__ */ defineLathe("trophy:africa-cup-of-nations", "Africa Cup of Nations", "AFCON優勝杯", "ours", {
+export const TROPHY_AFRICA_CUP_OF_NATIONS = /* @__PURE__ */ defineLathe("trophy:africa-cup-of-nations", "Africa Cup of Nations", "AFCON優勝杯", "Coupe d'Afrique des nations", "ours", {
   metal: "gold",
   tones: { stone: "#263c68" },
   tilt: 5,

@@ -9,7 +9,7 @@ import { capsule, drawn, poly, rect, seg } from "./gear.core.ts";
  * console.log(GEAR_STARTING_BLOCKS.id, GEAR_STARTING_BLOCKS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_STARTING_BLOCKS = /* @__PURE__ */ drawn("gear:starting-blocks", "Starting blocks", "スターティングブロック", {
+export const GEAR_STARTING_BLOCKS = /* @__PURE__ */ drawn("gear:starting-blocks", "Starting blocks", "スターティングブロック", "Blocs de départ", {
   main: "#f08a1c",
   accent: "#3a3f48",
   parts: [
@@ -30,7 +30,7 @@ export const GEAR_STARTING_BLOCKS = /* @__PURE__ */ drawn("gear:starting-blocks"
  * console.log(GEAR_RELAY_BATON.id, GEAR_RELAY_BATON.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_RELAY_BATON = /* @__PURE__ */ drawn("gear:relay-baton", "Relay baton", "リレーのバトン", {
+export const GEAR_RELAY_BATON = /* @__PURE__ */ drawn("gear:relay-baton", "Relay baton", "リレーのバトン", "Témoin de relais", {
   main: "#f2a31c",
   accent: "#ffffff",
   parts: [
@@ -47,7 +47,7 @@ export const GEAR_RELAY_BATON = /* @__PURE__ */ drawn("gear:relay-baton", "Relay
  * console.log(GEAR_JAVELIN.id, GEAR_JAVELIN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_JAVELIN = /* @__PURE__ */ drawn("gear:javelin", "Javelin", "やり投げのやり", {
+export const GEAR_JAVELIN = /* @__PURE__ */ drawn("gear:javelin", "Javelin", "やり投げのやり", "Javelot", {
   main: "#e9e6dd",
   accent: "#8a5a2a",
   parts: [
@@ -65,7 +65,7 @@ export const GEAR_JAVELIN = /* @__PURE__ */ drawn("gear:javelin", "Javelin", "�
  * console.log(GEAR_HURDLES.id, GEAR_HURDLES.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_HURDLES = /* @__PURE__ */ drawn("gear:hurdles", "Hurdle", "ハードル", {
+export const GEAR_HURDLES = /* @__PURE__ */ drawn("gear:hurdles", "Hurdle", "ハードル", "Haie", {
   main: "#f4f1ea",
   accent: "#1d1f24",
   parts: [

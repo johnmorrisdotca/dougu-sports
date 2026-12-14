@@ -12,4 +12,4 @@ import { BALL_ON_RODS } from "../lathe.ballrods.ts";
  * console.log(TROPHY_WNBA_CHAMPIONSHIP_TROPHY.id, TROPHY_WNBA_CHAMPIONSHIP_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WNBA_CHAMPIONSHIP_TROPHY = /* @__PURE__ */ defineLathe("trophy:wnba-championship-trophy", "WNBA Championship Trophy", "WNBA優勝トロフィー", "ours", BALL_ON_RODS);
+export const TROPHY_WNBA_CHAMPIONSHIP_TROPHY = /* @__PURE__ */ defineLathe("trophy:wnba-championship-trophy", "WNBA Championship Trophy", "WNBA優勝トロフィー", "Trophée de championnat de la WNBA", "ours", BALL_ON_RODS);

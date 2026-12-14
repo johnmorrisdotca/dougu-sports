@@ -12,7 +12,7 @@ import { LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_LARRY_OBRIEN_TROPHY_1977.id, TROPHY_LARRY_OBRIEN_TROPHY_1977.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LARRY_OBRIEN_TROPHY_1977 = /* @__PURE__ */ defineLathe("trophy:larry-obrien-trophy-1977", "Larry O'Brien Trophy 1977", "ラリー・オブライエン・トロフィー(旧デザイン)", "ours", {
+export const TROPHY_LARRY_OBRIEN_TROPHY_1977 = /* @__PURE__ */ defineLathe("trophy:larry-obrien-trophy-1977", "Larry O'Brien Trophy 1977", "ラリー・オブライエン・トロフィー(旧デザイン)", "Trophée Larry O'Brien 1977", "ours", {
   extras: LATHE_EXTRAS,
   metal: "gold",
   tones: { dark: "#16171b" },

@@ -21,11 +21,12 @@ const BROWN = "#8b4a21";
 const VIEW = { yaw: -20, pitch: 35, roll: -35 };
 const MAT = { gloss: 0.5, shade: "#2a1006", grain: { f: 0.95, a: 0.42 } };
 
-function football(id: string, en: string, ja: string, size: BallDef["size"], shape: { width: number; point: number }, stripes: "none" | "ring" | "top", colour: string) {
+function football(id: string, en: string, ja: string, fr: string, size: BallDef["size"], shape: { width: number; point: number }, stripes: "none" | "ring" | "top", colour: string) {
   return defineBall({
     id,
     en,
     ja,
+    fr,
     size,
     spec: {
       axes: [1, shape.width, shape.width],
@@ -56,7 +57,7 @@ const SIZE: BallDef["size"] = { extentMm: 282.6, lengthMm: 282.6, circumferenceM
  * console.log(BALL_FOOTBALL.id, BALL_FOOTBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_FOOTBALL = /* @__PURE__ */ football("ball:football", "Football (NFL)", "アメフトボール（NFL）", SIZE, NFL_SHAPE, "none", BROWN);
+export const BALL_FOOTBALL = /* @__PURE__ */ football("ball:football", "Football (NFL)", "アメフトボール（NFL）", "Ballon de football (NFL)", SIZE, NFL_SHAPE, "none", BROWN);
 /**
  * The Football (CFL) emblem (フットボール（CFL） in Japanese): id `ball:football-cfl`, a ball turned in 3D.
  * @example
@@ -65,7 +66,7 @@ export const BALL_FOOTBALL = /* @__PURE__ */ football("ball:football", "Football
  * console.log(BALL_FOOTBALL_CFL.id, BALL_FOOTBALL_CFL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_FOOTBALL_CFL = /* @__PURE__ */ football("ball:football-cfl", "Football (CFL)", "フットボール（CFL）", { extentMm: 282.6, lengthMm: 282.6, circumferenceMm: 536.58, longCircumferenceMm: 717.55, massG: [396.89, 425.24], rule: "CFL Official Playing Rules, Rule 1 Conduct of the Game, Section 2 The Ball" }, NFL_SHAPE, "ring", BROWN);
+export const BALL_FOOTBALL_CFL = /* @__PURE__ */ football("ball:football-cfl", "Football (CFL)", "フットボール（CFL）", "Ballon de football (LCF)", { extentMm: 282.6, lengthMm: 282.6, circumferenceMm: 536.58, longCircumferenceMm: 717.55, massG: [396.89, 425.24], rule: "CFL Official Playing Rules, Rule 1 Conduct of the Game, Section 2 The Ball" }, NFL_SHAPE, "ring", BROWN);
 /**
  * The Football (IFAF) emblem (アメフトボール（IFAF） in Japanese): id `ball:football-ifaf`, a ball turned in 3D.
  * @example
@@ -74,4 +75,4 @@ export const BALL_FOOTBALL_CFL = /* @__PURE__ */ football("ball:football-cfl", "
  * console.log(BALL_FOOTBALL_IFAF.id, BALL_FOOTBALL_IFAF.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_FOOTBALL_IFAF = /* @__PURE__ */ football("ball:football-ifaf", "Football (IFAF)", "アメフトボール（IFAF）", { extentMm: 283.4, lengthMm: 283.4, circumferenceMm: 533.4, longCircumferenceMm: 714.38, massG: [396.89, 425.24], rule: "IFAF Football Rules and Interpretations 2026, Rule 1 (The Game, Field, Players and Equipment), Section 3 The Ball, Article 1 a-i", note: "The IFAF figures are in a diagram of the rules, read from the rendered page." }, { width: 0.599, point: 0.567 }, "top", "#a8693a");
+export const BALL_FOOTBALL_IFAF = /* @__PURE__ */ football("ball:football-ifaf", "Football (IFAF)", "アメフトボール（IFAF）", "Ballon de football (IFAF)", { extentMm: 283.4, lengthMm: 283.4, circumferenceMm: 533.4, longCircumferenceMm: 714.38, massG: [396.89, 425.24], rule: "IFAF Football Rules and Interpretations 2026, Rule 1 (The Game, Field, Players and Equipment), Section 3 The Ball, Article 1 a-i", note: "The IFAF figures are in a diagram of the rules, read from the rendered page." }, { width: 0.599, point: 0.567 }, "top", "#a8693a");

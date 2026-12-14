@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_FIFA_WORLD_CUP.id, TROPHY_FIFA_WORLD_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_FIFA_WORLD_CUP = /* @__PURE__ */ defineLathe("trophy:fifa-world-cup", "FIFA World Cup", "FIFAワールドカップ", "ours", {
+export const TROPHY_FIFA_WORLD_CUP = /* @__PURE__ */ defineLathe("trophy:fifa-world-cup", "FIFA World Cup", "FIFAワールドカップ", "Coupe du monde de la FIFA", "ours", {
   metal: "gold",
   turnBox: "-3 0 69.9 69.9",
   tones: { green: "#1f6b4a" },

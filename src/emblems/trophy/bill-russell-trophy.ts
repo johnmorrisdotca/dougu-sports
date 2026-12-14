@@ -13,7 +13,7 @@ import { LATHE_BALL, LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_BILL_RUSSELL_TROPHY.id, TROPHY_BILL_RUSSELL_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BILL_RUSSELL_TROPHY = /* @__PURE__ */ defineLathe("trophy:bill-russell-trophy", "Bill Russell Trophy", "ビル・ラッセル・トロフィー", "ours", {
+export const TROPHY_BILL_RUSSELL_TROPHY = /* @__PURE__ */ defineLathe("trophy:bill-russell-trophy", "Bill Russell Trophy", "ビル・ラッセル・トロフィー", "Trophée Bill Russell", "ours", {
   extras: LATHE_EXTRAS,
   ballExtras: LATHE_BALL,
   metal: "gold",

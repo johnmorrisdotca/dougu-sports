@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_SELKE_TROPHY.id, TROPHY_SELKE_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_SELKE_TROPHY = /* @__PURE__ */ defineLathe("trophy:selke-trophy", "Selke Trophy", "セルキー賞", "ours", {
+export const TROPHY_SELKE_TROPHY = /* @__PURE__ */ defineLathe("trophy:selke-trophy", "Selke Trophy", "セルキー賞", "Trophée Selke", "ours", {
   metal: "silver",
   box: "-2.3 -1.6 68.5 68.5",
   turnBox: "-18.8 -15.4 101.6 101.6",

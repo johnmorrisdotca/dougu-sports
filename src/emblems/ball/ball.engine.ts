@@ -532,6 +532,7 @@ export interface BallDef {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   spec: BallSpec;
   size: PieceSize;
 }
@@ -547,11 +548,12 @@ export function defineBall(def: BallDef): Piece<BallSpec> {
     id: def.id,
     en: def.en,
     ja: def.ja,
+    fr: def.fr,
     source: "generated",
     kind: "ball",
     model: def.spec,
     size: def.size,
-    svg: labelled(def.en, def.ja, (o?: PieceOptions) => render(o, false)),
-    frame: labelled(def.en, def.ja, (o?: BallFrameOptions) => render(o, true)),
+    svg: labelled(def.en, def.ja, def.fr, (o?: PieceOptions) => render(o, false)),
+    frame: labelled(def.en, def.ja, def.fr, (o?: BallFrameOptions) => render(o, true)),
   };
 }

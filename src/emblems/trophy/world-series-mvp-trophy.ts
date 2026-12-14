@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_WORLD_SERIES_MVP_TROPHY.id, TROPHY_WORLD_SERIES_MVP_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WORLD_SERIES_MVP_TROPHY = /* @__PURE__ */ defineLathe("trophy:world-series-mvp-trophy", "World Series MVP Trophy", "ワールドシリーズMVP賞", "ours", {
+export const TROPHY_WORLD_SERIES_MVP_TROPHY = /* @__PURE__ */ defineLathe("trophy:world-series-mvp-trophy", "World Series MVP Trophy", "ワールドシリーズMVP賞", "Trophée MVP de la Série mondiale", "ours", {
   metal: "silver",
   box: "-0.5 0 65 65",
   turnBox: "-6.5 0 76.9 76.9",

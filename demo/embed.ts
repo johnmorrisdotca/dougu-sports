@@ -1,6 +1,6 @@
 // The frame a page puts in an iframe. The address says what it shows, and the frame fetches nothing but its own files:
 //   ?emblem=trophy:cup (or id=)   the emblem, by id or short name
-//   &variant=metal|line|color     &size=160   &tint=#c8102e   &accent=#f2c230   &initials=AB   &theme=inherit|auto|light|dark   &locale=en|ja
+//   &variant=metal|line|color     &size=160   &tint=#c8102e   &accent=#f2c230   &initials=AB   &theme=inherit|auto|light|dark   &locale=en|ja|fr
 //   &yaw=40 &pitch=10 &roll=0     the angle it is drawn at
 //   &turnable=1                   a drag, the arrow keys and Space turn it
 //   &autoplay=1&speed=24          it turns by itself (not for a reader who prefers reduced motion), with a small Pause button
@@ -25,8 +25,8 @@ if (on("autoplay")) element.setAttribute("autoplay", "");
 frame.append(element);
 
 if (on("autoplay")) {
-  const ja = query.get("locale") === "ja";
-  const words = ja ? { stop: "一時停止", play: "再生" } : { stop: "Pause", play: "Play" };
+  const language = query.get("locale");
+  const words = language === "ja" ? { stop: "一時停止", play: "再生" } : language === "fr" ? { stop: "Pause", play: "Lecture" } : { stop: "Pause", play: "Play" };
   pause.hidden = false;
   const show = () => {
     const playing = element.turner?.playing ?? false;

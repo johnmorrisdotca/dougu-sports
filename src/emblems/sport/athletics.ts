@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_ATHLETICS.id, SPORT_ATHLETICS.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_ATHLETICS = /* @__PURE__ */ defineIcon("sport:athletics", "Running track", "陸上競技のトラック", "ours", {
+export const SPORT_ATHLETICS = /* @__PURE__ */ defineIcon("sport:athletics", "Running track", "陸上競技のトラック", "Piste de course", "ours", {
   box: "-3.7 -3.7 71.4 71.4",
   metal: "flat",
   ink: true,

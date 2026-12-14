@@ -32,7 +32,7 @@ const back: readonly Shape[] = [["o", annulus(32, 44, 19, 11)], ["o", HEAD], ["e
  * console.log(TROPHY_RING.id, TROPHY_RING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_RING = /* @__PURE__ */ defineFlat("trophy:ring", "Championship ring", "優勝リング", "ours", {
+export const TROPHY_RING = /* @__PURE__ */ defineFlat("trophy:ring", "Championship ring", "優勝リング", "Bague de championnat", "ours", {
   metal: "gold",
   ribbon: "#b3262e",
   front,

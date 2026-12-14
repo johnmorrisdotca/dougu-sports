@@ -9,7 +9,7 @@ import { circlePath, defineIcon, starPath } from "../emblem.shapes.ts";
  * console.log(AWARD_BADGE.id, AWARD_BADGE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const AWARD_BADGE = /* @__PURE__ */ defineIcon("award:badge", "Badge", "バッジ", "ours", {
+export const AWARD_BADGE = /* @__PURE__ */ defineIcon("award:badge", "Badge", "バッジ", "Insigne", "ours", {
   metal: "gold",
   ribbon: "#c0392b",
   front: [

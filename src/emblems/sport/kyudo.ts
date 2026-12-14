@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_KYUDO.id, SPORT_KYUDO.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_KYUDO = /* @__PURE__ */ defineIcon("sport:kyudo", "Kyudo", "弓道", "ours", {
+export const SPORT_KYUDO = /* @__PURE__ */ defineIcon("sport:kyudo", "Kyudo", "弓道", "Kyudo", "ours", {
   metal: "flat",
   ink: true,
   front: [

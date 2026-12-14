@@ -9,7 +9,7 @@ import { defineIcon, ellipsePath as ell } from "../emblem.shapes.ts";
  * console.log(SPORT_KENDO.id, SPORT_KENDO.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_KENDO = /* @__PURE__ */ defineIcon("sport:kendo", "Kendo", "剣道", "ours", {
+export const SPORT_KENDO = /* @__PURE__ */ defineIcon("sport:kendo", "Kendo", "剣道", "Kendo", "ours", {
   metal: "flat",
   ink: true,
   front: [

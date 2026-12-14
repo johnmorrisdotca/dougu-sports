@@ -9,7 +9,7 @@ import { defineFlat, starPath } from "../emblem.shapes.ts";
  * console.log(CREST_PENNANT.id, CREST_PENNANT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const CREST_PENNANT = /* @__PURE__ */ defineFlat("crest:pennant", "Pennant crest", "ペナント形のエンブレム", "ours", {
+export const CREST_PENNANT = /* @__PURE__ */ defineFlat("crest:pennant", "Pennant crest", "ペナント形のエンブレム", "Écusson en fanion", "ours", {
   metal: "flat",
   color: "#2d5a8c",
   ribbon: "#f4f0e4",

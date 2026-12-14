@@ -13,7 +13,7 @@ const strips = (a: number) => [-2.6, 2.6].map((d) => ({ a: a + d, w: 2.2, pts: B
  * console.log(TROPHY_MLS_CUP.id, TROPHY_MLS_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_MLS_CUP = /* @__PURE__ */ defineLathe("trophy:mls-cup", "MLS Cup", "MLSカップ", "ours", {
+export const TROPHY_MLS_CUP = /* @__PURE__ */ defineLathe("trophy:mls-cup", "MLS Cup", "MLSカップ", "Coupe MLS", "ours", {
   metal: "silver",
   box: "-1.8 -2 67.6 67.6",
   turnBox: "-14.6 -16.8 93.1 93.1",

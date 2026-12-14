@@ -13,7 +13,7 @@ const figure = skater(3, 23.8, "bronze", "skin", 1.3);
  * console.log(TROPHY_TED_LINDSAY_AWARD.id, TROPHY_TED_LINDSAY_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_TED_LINDSAY_AWARD = /* @__PURE__ */ defineLathe("trophy:ted-lindsay-award", "Ted Lindsay Award", "テッド・リンゼイ賞", "ours", {
+export const TROPHY_TED_LINDSAY_AWARD = /* @__PURE__ */ defineLathe("trophy:ted-lindsay-award", "Ted Lindsay Award", "テッド・リンゼイ賞", "Trophée Ted-Lindsay", "ours", {
   metal: "silver",
   box: "-0.3 0 64.6 64.6",
   turnBox: "-5.2 0 74.4 74.4",

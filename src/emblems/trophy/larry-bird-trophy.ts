@@ -14,7 +14,7 @@ const POST = (deg: number) => ({ at: [8.6, deg] as const, p: [[18.6, 0.8, 1], [2
  * console.log(TROPHY_LARRY_BIRD_TROPHY.id, TROPHY_LARRY_BIRD_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LARRY_BIRD_TROPHY = /* @__PURE__ */ defineLathe("trophy:larry-bird-trophy", "Larry Bird Trophy", "ラリー・バード・トロフィー", "ours", {
+export const TROPHY_LARRY_BIRD_TROPHY = /* @__PURE__ */ defineLathe("trophy:larry-bird-trophy", "Larry Bird Trophy", "ラリー・バード・トロフィー", "Trophée Larry Bird", "ours", {
   extras: LATHE_EXTRAS,
   ballExtras: LATHE_BALL,
   metal: "gold",

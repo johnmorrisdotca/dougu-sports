@@ -11,7 +11,7 @@ const T = "rotate(28 32 32)";
  * console.log(GEAR_HOCKEY_STICK.id, GEAR_HOCKEY_STICK.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_HOCKEY_STICK = /* @__PURE__ */ drawn("gear:hockey-stick", "Hockey stick and puck", "スティックとパック", {
+export const GEAR_HOCKEY_STICK = /* @__PURE__ */ drawn("gear:hockey-stick", "Hockey stick and puck", "スティックとパック", "Bâton et rondelle de hockey", {
   main: "#c8202c",
   accent: "#f2efe8",
   parts: [

@@ -9,7 +9,7 @@ import { defineFlat } from "../emblem.shapes.ts";
  * console.log(AWARD_RIBBON.id, AWARD_RIBBON.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const AWARD_RIBBON = /* @__PURE__ */ defineFlat("award:ribbon", "Ribbon", "リボン", "ours", {
+export const AWARD_RIBBON = /* @__PURE__ */ defineFlat("award:ribbon", "Ribbon", "リボン", "Ruban", "ours", {
   metal: "gold",
   ribbon: "#c0392b",
   front: [

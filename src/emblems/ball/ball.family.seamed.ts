@@ -14,6 +14,7 @@ export interface SeamedOptions {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   size: BallDef["size"];
   base: string;
   /** The seam's parameter b. */
@@ -86,5 +87,5 @@ export function seamedBall(o: SeamedOptions): Piece<BallSpec> {
       return out;
     },
   };
-  return defineBall({ id: o.id, en: o.en, ja: o.ja, spec, size: o.size });
+  return defineBall({ id: o.id, en: o.en, ja: o.ja, fr: o.fr, spec, size: o.size });
 }

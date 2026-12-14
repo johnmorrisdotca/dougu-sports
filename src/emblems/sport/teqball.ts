@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_TEQBALL.id, SPORT_TEQBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_TEQBALL = /* @__PURE__ */ defineIcon("sport:teqball", "Curved table", "テックボールの台", "ours", {
+export const SPORT_TEQBALL = /* @__PURE__ */ defineIcon("sport:teqball", "Curved table", "テックボールの台", "Table courbée", "ours", {
   metal: "flat",
   ink: true,
   front: [

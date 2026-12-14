@@ -10,4 +10,4 @@ import { footballModel } from "./nfl.ts";
  * console.log(SPORT_IFAF.id, SPORT_IFAF.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_IFAF = /* @__PURE__ */ defineIcon("sport:ifaf", "International football", "国際アメフト", "ours", footballModel("top"));
+export const SPORT_IFAF = /* @__PURE__ */ defineIcon("sport:ifaf", "International football", "国際アメフト", "Football international", "ours", footballModel("top"));

@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CALDER_TROPHY.id, TROPHY_CALDER_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CALDER_TROPHY = /* @__PURE__ */ defineLathe("trophy:calder-trophy", "Calder Trophy", "カルダー賞", "ours", {
+export const TROPHY_CALDER_TROPHY = /* @__PURE__ */ defineLathe("trophy:calder-trophy", "Calder Trophy", "カルダー賞", "Trophée Calder", "ours", {
   metal: "silver",
   box: "-0.4 0 64.7 64.7",
   turnBox: "-10.2 -4.2 84.2 84.2",

@@ -28,6 +28,7 @@ export interface ObjectDef<Model extends object> {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   size: PieceSize;
   view: ObjectView;
   /** How much of the box the object takes: its own unit is `46 * scale` box units. */
@@ -56,5 +57,5 @@ export function defineObject<Model extends object>(def: ObjectDef<Model>): Piece
     const { defs, body } = def.draw({ rot, opts, turning, id, spin: def.view.yaw + finite(o?.yaw), minWidth: 80 / opts.size, at });
     return wrapPiece({ title: escapeXml(def.en), size: opts.size, theme: opts.theme, defs, body });
   };
-  return { id: def.id, en: def.en, ja: def.ja, source: "generated", kind: "ball", model: { ...def.model, view: def.view }, size: def.size, svg: labelled(def.en, def.ja, (o?: PieceOptions) => render(o, false)), frame: labelled(def.en, def.ja, (o?: BallFrameOptions) => render(o, true)) };
+  return { id: def.id, en: def.en, ja: def.ja, fr: def.fr, source: "generated", kind: "ball", model: { ...def.model, view: def.view }, size: def.size, svg: labelled(def.en, def.ja, def.fr, (o?: PieceOptions) => render(o, false)), frame: labelled(def.en, def.ja, def.fr, (o?: BallFrameOptions) => render(o, true)) };
 }

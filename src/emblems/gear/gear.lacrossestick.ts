@@ -19,7 +19,7 @@ const NET = ((): string => {
  * console.log(GEAR_LACROSSE_STICK.id, GEAR_LACROSSE_STICK.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_LACROSSE_STICK = /* @__PURE__ */ drawn("gear:lacrosse-stick", "Lacrosse stick and ball", "ラクロスのクロスとボール", {
+export const GEAR_LACROSSE_STICK = /* @__PURE__ */ drawn("gear:lacrosse-stick", "Lacrosse stick and ball", "ラクロスのクロスとボール", "Bâton et balle de crosse", {
   main: "#aeb6c0",
   accent: "#1f4f9c",
   parts: [

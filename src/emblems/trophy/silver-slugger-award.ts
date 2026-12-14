@@ -10,7 +10,7 @@ import { bar, defineFlat, ellipsePath } from "../emblem.shapes.ts";
  * console.log(TROPHY_SILVER_SLUGGER_AWARD.id, TROPHY_SILVER_SLUGGER_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_SILVER_SLUGGER_AWARD = /* @__PURE__ */ defineFlat("trophy:silver-slugger-award", "Silver Slugger Award", "シルバースラッガー賞", "ours", {
+export const TROPHY_SILVER_SLUGGER_AWARD = /* @__PURE__ */ defineFlat("trophy:silver-slugger-award", "Silver Slugger Award", "シルバースラッガー賞", "Prix du bâton d'argent", "ours", {
   metal: "silver",
   ribbon: "#17181c",
   front: [

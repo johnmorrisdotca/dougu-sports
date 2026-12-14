@@ -12,6 +12,7 @@ interface PuckDef {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   design: PuckDesign;
   /** What this puck starts with, over the design's own words and colours. */
   own?: PuckFace;
@@ -23,6 +24,7 @@ function definePuck(def: PuckDef): Piece<{ slices: number; design: PuckDesign; v
     id: def.id,
     en: def.en,
     ja: def.ja,
+    fr: def.fr,
     size: PUCK_SIZE,
     view: { yaw: 0, pitch: 50, roll: -6 },
     model: { slices: 1, design: def.design },
@@ -53,7 +55,7 @@ function definePuck(def: PuckDef): Piece<{ slices: number; design: PuckDesign; v
  * console.log(PUCK_CANADA.id, PUCK_CANADA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_CANADA = /* @__PURE__ */ definePuck({ id: "puck:canada", en: "Canada flag puck", ja: "カナダ国旗のパック", design: "canada" });
+export const PUCK_CANADA = /* @__PURE__ */ definePuck({ id: "puck:canada", en: "Canada flag puck", ja: "カナダ国旗のパック", fr: "Rondelle au drapeau du Canada", design: "canada" });
 /**
  * The Canada red puck emblem (カナダ赤地のパック in Japanese): id `puck:canada-red`, a ball turned in 3D.
  * @example
@@ -62,7 +64,7 @@ export const PUCK_CANADA = /* @__PURE__ */ definePuck({ id: "puck:canada", en: "
  * console.log(PUCK_CANADA_RED.id, PUCK_CANADA_RED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_CANADA_RED = /* @__PURE__ */ definePuck({ id: "puck:canada-red", en: "Canada red puck", ja: "カナダ赤地のパック", design: "canada-red" });
+export const PUCK_CANADA_RED = /* @__PURE__ */ definePuck({ id: "puck:canada-red", en: "Canada red puck", ja: "カナダ赤地のパック", fr: "Rondelle rouge du Canada", design: "canada-red" });
 /**
  * The Canada white puck emblem (カナダ白地のパック in Japanese): id `puck:canada-white`, a ball turned in 3D.
  * @example
@@ -71,7 +73,7 @@ export const PUCK_CANADA_RED = /* @__PURE__ */ definePuck({ id: "puck:canada-red
  * console.log(PUCK_CANADA_WHITE.id, PUCK_CANADA_WHITE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_CANADA_WHITE = /* @__PURE__ */ definePuck({ id: "puck:canada-white", en: "Canada white puck", ja: "カナダ白地のパック", design: "canada-white" });
+export const PUCK_CANADA_WHITE = /* @__PURE__ */ definePuck({ id: "puck:canada-white", en: "Canada white puck", ja: "カナダ白地のパック", fr: "Rondelle blanche du Canada", design: "canada-white" });
 /**
  * The USA stripes puck emblem (アメリカ星条旗のパック in Japanese): id `puck:usa`, a ball turned in 3D.
  * @example
@@ -80,7 +82,7 @@ export const PUCK_CANADA_WHITE = /* @__PURE__ */ definePuck({ id: "puck:canada-w
  * console.log(PUCK_USA.id, PUCK_USA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_USA = /* @__PURE__ */ definePuck({ id: "puck:usa", en: "USA stripes puck", ja: "アメリカ星条旗のパック", design: "usa" });
+export const PUCK_USA = /* @__PURE__ */ definePuck({ id: "puck:usa", en: "USA stripes puck", ja: "アメリカ星条旗のパック", fr: "Rondelle aux rayures des États-Unis", design: "usa" });
 /**
  * The USA navy puck emblem (アメリカ紺地のパック in Japanese): id `puck:usa-navy`, a ball turned in 3D.
  * @example
@@ -89,7 +91,7 @@ export const PUCK_USA = /* @__PURE__ */ definePuck({ id: "puck:usa", en: "USA st
  * console.log(PUCK_USA_NAVY.id, PUCK_USA_NAVY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_USA_NAVY = /* @__PURE__ */ definePuck({ id: "puck:usa-navy", en: "USA navy puck", ja: "アメリカ紺地のパック", design: "usa-navy" });
+export const PUCK_USA_NAVY = /* @__PURE__ */ definePuck({ id: "puck:usa-navy", en: "USA navy puck", ja: "アメリカ紺地のパック", fr: "Rondelle marine des États-Unis", design: "usa-navy" });
 /**
  * The Player number puck emblem (選手名と背番号のパック in Japanese): id `puck:player`, a ball turned in 3D.
  * @example
@@ -98,7 +100,7 @@ export const PUCK_USA_NAVY = /* @__PURE__ */ definePuck({ id: "puck:usa-navy", e
  * console.log(PUCK_PLAYER.id, PUCK_PLAYER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_PLAYER = /* @__PURE__ */ definePuck({ id: "puck:player", en: "Player number puck", ja: "選手名と背番号のパック", design: "player" });
+export const PUCK_PLAYER = /* @__PURE__ */ definePuck({ id: "puck:player", en: "Player number puck", ja: "選手名と背番号のパック", fr: "Rondelle au numéro de joueur", design: "player" });
 /**
  * The Signed puck emblem (サイン入りパック in Japanese): id `puck:signed`, a ball turned in 3D.
  * @example
@@ -107,7 +109,7 @@ export const PUCK_PLAYER = /* @__PURE__ */ definePuck({ id: "puck:player", en: "
  * console.log(PUCK_SIGNED.id, PUCK_SIGNED.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_SIGNED = /* @__PURE__ */ definePuck({ id: "puck:signed", en: "Signed puck", ja: "サイン入りパック", design: "usa-navy", own: { signature: 7, text: "" } });
+export const PUCK_SIGNED = /* @__PURE__ */ definePuck({ id: "puck:signed", en: "Signed puck", ja: "サイン入りパック", fr: "Rondelle signée", design: "usa-navy", own: { signature: 7, text: "" } });
 /**
  * The Souvenir puck emblem (記念パック in Japanese): id `puck:souvenir`, a ball turned in 3D.
  * @example
@@ -116,7 +118,7 @@ export const PUCK_SIGNED = /* @__PURE__ */ definePuck({ id: "puck:signed", en: "
  * console.log(PUCK_SOUVENIR.id, PUCK_SOUVENIR.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const PUCK_SOUVENIR = /* @__PURE__ */ definePuck({ id: "puck:souvenir", en: "Souvenir puck", ja: "記念パック", design: "souvenir" });
+export const PUCK_SOUVENIR = /* @__PURE__ */ definePuck({ id: "puck:souvenir", en: "Souvenir puck", ja: "記念パック", fr: "Rondelle souvenir", design: "souvenir" });
 
 /** Every printed puck, in the order a gallery shows them. */
 export const PUCKS: readonly Piece[] = [PUCK_CANADA, PUCK_CANADA_RED, PUCK_CANADA_WHITE, PUCK_USA, PUCK_USA_NAVY, PUCK_PLAYER, PUCK_SIGNED, PUCK_SOUVENIR];

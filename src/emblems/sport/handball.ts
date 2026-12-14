@@ -10,7 +10,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_HANDBALL.id, SPORT_HANDBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_HANDBALL = /* @__PURE__ */ defineIcon("sport:handball", "Handball", "ハンドボール", "ours", {
+export const SPORT_HANDBALL = /* @__PURE__ */ defineIcon("sport:handball", "Handball", "ハンドボール", "Handball", "ours", {
   metal: "flat",
   ink: true,
   front: [

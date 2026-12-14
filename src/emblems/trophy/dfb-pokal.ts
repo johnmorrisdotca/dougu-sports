@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_DFB_POKAL.id, TROPHY_DFB_POKAL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_DFB_POKAL = /* @__PURE__ */ defineLathe("trophy:dfb-pokal", "DFB-Pokal", "DFBポカール", "ours", {
+export const TROPHY_DFB_POKAL = /* @__PURE__ */ defineLathe("trophy:dfb-pokal", "DFB-Pokal", "DFBポカール", "DFB-Pokal", "ours", {
   metal: "gold",
   turnBox: "-9.7 -10.1 83.4 83.4",
   tones: { green: "#2a8a5a" },

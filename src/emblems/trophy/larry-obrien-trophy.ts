@@ -13,7 +13,7 @@ import { LATHE_BALL, LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_LARRY_OBRIEN_TROPHY.id, TROPHY_LARRY_OBRIEN_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LARRY_OBRIEN_TROPHY = /* @__PURE__ */ defineLathe("trophy:larry-obrien-trophy", "Larry O'Brien Trophy", "ラリー・オブライエン・トロフィー", "ours", {
+export const TROPHY_LARRY_OBRIEN_TROPHY = /* @__PURE__ */ defineLathe("trophy:larry-obrien-trophy", "Larry O'Brien Trophy", "ラリー・オブライエン・トロフィー", "Trophée Larry O'Brien", "ours", {
   extras: LATHE_EXTRAS,
   ballExtras: LATHE_BALL,
   metal: "gold",

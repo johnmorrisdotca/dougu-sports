@@ -11,7 +11,7 @@ import { LATHE_EXTRAS } from "../lathe.extras.ts";
  * console.log(TROPHY_WALTER_A_BROWN_TROPHY.id, TROPHY_WALTER_A_BROWN_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WALTER_A_BROWN_TROPHY = /* @__PURE__ */ defineLathe("trophy:walter-a-brown-trophy", "Walter A. Brown Trophy", "ウォルター・ブラウン杯", "ours", {
+export const TROPHY_WALTER_A_BROWN_TROPHY = /* @__PURE__ */ defineLathe("trophy:walter-a-brown-trophy", "Walter A. Brown Trophy", "ウォルター・ブラウン杯", "Trophée Walter A. Brown", "ours", {
   metal: "silver",
   tones: { wood: "#533326", plate: "#a29a87" },
   tilt: 11,

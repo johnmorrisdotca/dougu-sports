@@ -11,7 +11,7 @@ const T = "rotate(34 32 32)";
  * console.log(GEAR_CRICKET_BAT.id, GEAR_CRICKET_BAT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_CRICKET_BAT = /* @__PURE__ */ drawn("gear:cricket-bat", "Cricket bat", "クリケットのバット", {
+export const GEAR_CRICKET_BAT = /* @__PURE__ */ drawn("gear:cricket-bat", "Cricket bat", "クリケットのバット", "Batte de cricket", {
   main: "#e6b96e",
   accent: "#2a2f38",
   parts: [

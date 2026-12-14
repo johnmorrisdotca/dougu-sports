@@ -12,7 +12,7 @@ import { dottedBall } from "./ball.family.dotted.ts";
 export const BALL_FIELD_HOCKEY = /* @__PURE__ */ dottedBall({
   id: "ball:field-hockey",
   en: "Field hockey ball",
-  ja: "フィールドホッケーボール",
+  ja: "フィールドホッケーボール", fr: "Balle de hockey sur gazon",
   size: { extentMm: 73.0, diameterMm: 73.0, circumferenceMm: 229.5, massG: [156, 163], rule: "FIH Rules of Hockey, Equipment section 3 Ball, 3.1 a-e", note: "Diameter worked out from the middle of the circumference range." },
   base: "#f6f6f2",
   count: 110,

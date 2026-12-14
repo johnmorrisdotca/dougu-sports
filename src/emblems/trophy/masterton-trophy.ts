@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_MASTERTON_TROPHY.id, TROPHY_MASTERTON_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_MASTERTON_TROPHY = /* @__PURE__ */ defineLathe("trophy:masterton-trophy", "Masterton Trophy", "マスタートン賞", "ours", {
+export const TROPHY_MASTERTON_TROPHY = /* @__PURE__ */ defineLathe("trophy:masterton-trophy", "Masterton Trophy", "マスタートン賞", "Trophée Masterton", "ours", {
   metal: "silver",
   box: "-0.4 0 64.7 64.7",
   turnBox: "-6.1 -0.1 76 76",

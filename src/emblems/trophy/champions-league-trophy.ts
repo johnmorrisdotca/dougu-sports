@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CHAMPIONS_LEAGUE_TROPHY.id, TROPHY_CHAMPIONS_LEAGUE_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CHAMPIONS_LEAGUE_TROPHY = /* @__PURE__ */ defineLathe("trophy:champions-league-trophy", "Champions League Trophy", "CLトロフィー", "ours", {
+export const TROPHY_CHAMPIONS_LEAGUE_TROPHY = /* @__PURE__ */ defineLathe("trophy:champions-league-trophy", "Champions League Trophy", "CLトロフィー", "Trophée de la Ligue des champions", "ours", {
   metal: "silver",
   turnBox: "-7.7 -9.1 79.3 79.3",
   tilt: 8,

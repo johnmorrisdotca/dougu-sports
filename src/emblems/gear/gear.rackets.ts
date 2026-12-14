@@ -9,7 +9,7 @@ import { capsule, circle, drawn, ellipse, rect, seg, strings } from "./gear.core
  * console.log(GEAR_SQUASH_RACKET.id, GEAR_SQUASH_RACKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_SQUASH_RACKET = /* @__PURE__ */ drawn("gear:squash-racket", "Squash racket", "スカッシュのラケット", {
+export const GEAR_SQUASH_RACKET = /* @__PURE__ */ drawn("gear:squash-racket", "Squash racket", "スカッシュのラケット", "Raquette de squash", {
   main: "#2b3a52",
   accent: "#e0502a",
   parts: [
@@ -29,7 +29,7 @@ export const GEAR_SQUASH_RACKET = /* @__PURE__ */ drawn("gear:squash-racket", "S
  * console.log(GEAR_RACQUETBALL_RACKET.id, GEAR_RACQUETBALL_RACKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_RACQUETBALL_RACKET = /* @__PURE__ */ drawn("gear:racquetball-racket", "Racquetball racket", "ラケットボールのラケット", {
+export const GEAR_RACQUETBALL_RACKET = /* @__PURE__ */ drawn("gear:racquetball-racket", "Racquetball racket", "ラケットボールのラケット", "Raquette de racquetball", {
   main: "#2a63c8",
   accent: "#1b1f27",
   parts: [
@@ -58,7 +58,7 @@ const holes = (): string => {
  * console.log(GEAR_PADEL_RACKET.id, GEAR_PADEL_RACKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_PADEL_RACKET = /* @__PURE__ */ drawn("gear:padel-racket", "Padel racket", "パデルのラケット", {
+export const GEAR_PADEL_RACKET = /* @__PURE__ */ drawn("gear:padel-racket", "Padel racket", "パデルのラケット", "Raquette de padel", {
   main: "#2a2f38",
   accent: "#f2701d",
   parts: [
@@ -83,7 +83,7 @@ const dimples = (): string => {
  * console.log(GEAR_PICKLEBALL_PADDLE.id, GEAR_PICKLEBALL_PADDLE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_PICKLEBALL_PADDLE = /* @__PURE__ */ drawn("gear:pickleball-paddle", "Pickleball paddle", "ピックルボールのパドル", {
+export const GEAR_PICKLEBALL_PADDLE = /* @__PURE__ */ drawn("gear:pickleball-paddle", "Pickleball paddle", "ピックルボールのパドル", "Raquette de pickleball", {
   main: "#1fa3a8",
   accent: "#f2701d",
   parts: [

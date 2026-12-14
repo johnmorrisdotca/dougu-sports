@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_LACROSSE.id, SPORT_LACROSSE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_LACROSSE = /* @__PURE__ */ defineIcon("sport:lacrosse", "Lacrosse stick", "ラクロスのスティック", "ours", {
+export const SPORT_LACROSSE = /* @__PURE__ */ defineIcon("sport:lacrosse", "Lacrosse stick", "ラクロスのスティック", "Bâton de crosse", "ours", {
   metal: "flat",
   ink: true,
   front: [

@@ -10,7 +10,7 @@ import { bar, circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_CRICKET.id, SPORT_CRICKET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_CRICKET = /* @__PURE__ */ defineIcon("sport:cricket", "Cricket", "クリケット", "ours", {
+export const SPORT_CRICKET = /* @__PURE__ */ defineIcon("sport:cricket", "Cricket", "クリケット", "Cricket", "ours", {
   metal: "flat",
   ink: true,
   front: [

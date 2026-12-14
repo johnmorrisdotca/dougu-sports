@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_SOCCER_GLOBE.id, TROPHY_SOCCER_GLOBE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_SOCCER_GLOBE = /* @__PURE__ */ defineLathe("trophy:soccer-globe", "Globe on a column", "柱の上の地球儀", "ours", {
+export const TROPHY_SOCCER_GLOBE = /* @__PURE__ */ defineLathe("trophy:soccer-globe", "Globe on a column", "柱の上の地球儀", "Globe sur colonne", "ours", {
   metal: "gold",
   turnBox: "-3.8 -0.4 71.6 71.6",
   tones: { green: "#1f8a5b" },

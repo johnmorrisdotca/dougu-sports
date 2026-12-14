@@ -18,7 +18,7 @@ const cloth: readonly Shape[] = [
  * console.log(TROPHY_BANNER.id, TROPHY_BANNER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BANNER = /* @__PURE__ */ defineFlat("trophy:banner", "Rafter banner", "優勝バナー", "ours", {
+export const TROPHY_BANNER = /* @__PURE__ */ defineFlat("trophy:banner", "Rafter banner", "優勝バナー", "Bannière suspendue", "ours", {
   metal: "flat",
   color: "#1f4e8c",
   ribbon: "#f4f0e4",

@@ -9,7 +9,7 @@ import { capsule, circle, drawn, seg } from "./gear.core.ts";
  * console.log(GEAR_GUNBAI.id, GEAR_GUNBAI.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_GUNBAI = /* @__PURE__ */ drawn("gear:gunbai", "Referee's war fan", "軍配", {
+export const GEAR_GUNBAI = /* @__PURE__ */ drawn("gear:gunbai", "Referee's war fan", "軍配", "Éventail de guerre de l'arbitre", {
   box: "-0.4 0 64.7 64.7",
   main: "#4a2428",
   accent: "#f0dca6",
@@ -48,7 +48,7 @@ const CORDS = ((): { cords: string; ends: string } => {
  * console.log(GEAR_MAWASHI.id, GEAR_MAWASHI.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_MAWASHI = /* @__PURE__ */ drawn("gear:mawashi", "Sumo belt", "廻し", {
+export const GEAR_MAWASHI = /* @__PURE__ */ drawn("gear:mawashi", "Sumo belt", "廻し", "Ceinture de sumo", {
   main: "#3b3f8c",
   accent: "#d9a620",
   parts: [

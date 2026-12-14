@@ -13,7 +13,7 @@ import { NBA_TONES, WEST_BAND, westBase } from "../nba.parts.ts";
  * console.log(TROPHY_NBA_WESTERN_CONFERENCE_2001.id, TROPHY_NBA_WESTERN_CONFERENCE_2001.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_NBA_WESTERN_CONFERENCE_2001 = /* @__PURE__ */ defineLathe("trophy:nba-western-conference-2001", "Western Conference Trophy", "ウェスタン・カンファレンス・トロフィー", "ours", {
+export const TROPHY_NBA_WESTERN_CONFERENCE_2001 = /* @__PURE__ */ defineLathe("trophy:nba-western-conference-2001", "Western Conference Trophy", "ウェスタン・カンファレンス・トロフィー", "Trophée de la Conférence de l'Ouest", "ours", {
   ballExtras: LATHE_BALL,
   metal: "gold",
   tones: NBA_TONES,

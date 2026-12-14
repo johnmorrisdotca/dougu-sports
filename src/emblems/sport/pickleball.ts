@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_PICKLEBALL.id, SPORT_PICKLEBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_PICKLEBALL = /* @__PURE__ */ defineIcon("sport:pickleball", "Pickleball paddle", "ピックルボールのパドル", "ours", {
+export const SPORT_PICKLEBALL = /* @__PURE__ */ defineIcon("sport:pickleball", "Pickleball paddle", "ピックルボールのパドル", "Raquette de pickleball", "ours", {
   metal: "flat",
   ink: true,
   front: [

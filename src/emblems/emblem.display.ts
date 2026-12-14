@@ -101,6 +101,7 @@ export interface AwardCaseOptions extends DisplayOptions {
 const WORDS = {
   en: { podium: "Podium", case: "Award case", places: ["1st", "2nd", "3rd"] },
   ja: { podium: "表彰台", case: "トロフィーケース", places: ["1位", "2位", "3位"] },
+  fr: { podium: "Podium", case: "Vitrine de trophées", places: ["1re place", "2e place", "3e place"] },
 } as const;
 
 const FONT = 'font-family="system-ui,sans-serif"';
@@ -147,14 +148,14 @@ function inner(ref: EmblemRef, style: EmblemStyle | undefined, space: IdSpace): 
 function document(o: DisplayOptions, kind: "podium" | "case", box: readonly [number, number, number, number], defs: readonly string[], body: string, desc: string, defaultWidth: number): string {
   const [x, y, w, h] = box;
   const width = typeof o.width === "number" && Number.isFinite(o.width) && o.width > 0 ? Math.min(Math.round(o.width * 100) / 100, 4096) : defaultWidth;
-  const locale = o.locale === "ja" ? "ja" : "en";
+  const locale = o.locale === "ja" || o.locale === "fr" ? o.locale : "en";
   const theme = o.theme === "auto" || o.theme === "light" || o.theme === "dark" ? o.theme : "inherit";
   const colour = theme === "dark" ? EMBLEM_INK.dark : theme === "inherit" ? "" : EMBLEM_INK.light;
   const auto = theme === "auto" ? `<style>@media(prefers-color-scheme:dark){svg{color:${EMBLEM_INK.dark}}}</style>` : "";
   const hidden = o.title === false;
   const title = typeof o.title === "string" && o.title.trim() !== "" ? o.title.trim().slice(0, 300) : WORDS[locale][kind === "case" ? "case" : "podium"];
   const text = typeof o.desc === "string" && o.desc.trim() !== "" ? o.desc.trim().slice(0, 1000) : desc;
-  const lang = locale === "ja" && typeof o.title !== "string" && !hidden ? ' lang="ja"' : "";
+  const lang = locale !== "en" && typeof o.title !== "string" && !hidden ? ` lang="${locale}"` : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(x)} ${n2(y)} ${n2(w)} ${n2(h)}" width="${n2(width)}" height="${n2((width * h) / w)}"${hidden ? ' aria-hidden="true"' : ` role="img"${lang}`}${colour === "" ? "" : ` color="${colour}"`}>` +
     `${hidden ? "" : `<title>${escapeXml(title)}</title><desc>${escapeXml(text)}</desc>`}${auto}${defs.length === 0 ? "" : `<defs>${defs.join("")}</defs>`}` +
@@ -162,7 +163,7 @@ function document(o: DisplayOptions, kind: "podium" | "case", box: readonly [num
   );
 }
 
-const NAME_OF = (ref: EmblemRef, locale: EmblemLocale): string => (locale === "ja" ? emblemOf(ref).emblem.ja : emblemOf(ref).emblem.en);
+const NAME_OF = (ref: EmblemRef, locale: EmblemLocale): string => emblemOf(ref).emblem[locale];
 
 /** A step: the three metals tint the steps in the metal and colour styles; in the line style they are outlines. */
 function step(style: EmblemStyle, place: number, x: number, y: number, w: number, h: number, defs: string[]): string {
@@ -194,7 +195,7 @@ function step(style: EmblemStyle, place: number, x: number, y: number, w: number
  */
 export function podium(places: readonly (PodiumPlace | null | undefined)[], options: PodiumOptions = {}): string {
   const style: EmblemStyle = options.style === "line" || options.style === "color" ? options.style : "metal";
-  const locale: EmblemLocale = options.locale === "ja" ? "ja" : "en";
+  const locale: EmblemLocale = options.locale === "ja" || options.locale === "fr" ? options.locale : "en";
   const space = new IdSpace();
   const stepDefs: string[] = [];
   const base = 206;
@@ -234,7 +235,7 @@ export function podium(places: readonly (PodiumPlace | null | undefined)[], opti
     const who = name !== "" ? (typeof entry.name === "string" ? entry.name.replace(/\s+/g, " ").trim() : name) : NAME_OF(ref, locale);
     const line = typeof entry.label === "string" ? entry.label.replace(/\s+/g, " ").trim() : "";
     // Japanese writes its description with full-width punctuation and 、 between the places.
-    said[place] = locale === "ja" ? `${WORDS.ja.places[place]}：${who}${line !== "" ? `（${line}）` : ""}` : `${WORDS.en.places[place]}: ${who}${line !== "" ? ` (${line})` : ""}`;
+    said[place] = locale === "ja" ? `${WORDS.ja.places[place]}：${who}${line !== "" ? `（${line}）` : ""}` : `${WORDS[locale].places[place]}${locale === "fr" ? "\u00a0" : ""}: ${who}${line !== "" ? ` (${line})` : ""}`;
   }
   top = Math.max(0, Math.min(top, base - 100 - 62) - 6);
   const desc = said.filter(Boolean).join(locale === "ja" ? "、" : "; ");
@@ -257,7 +258,7 @@ export function podium(places: readonly (PodiumPlace | null | undefined)[], opti
  */
 export function awardCase(items: readonly AwardItem[], options: AwardCaseOptions = {}): string {
   const style: EmblemStyle = options.style === "line" || options.style === "color" ? options.style : "metal";
-  const locale: EmblemLocale = options.locale === "ja" ? "ja" : "en";
+  const locale: EmblemLocale = options.locale === "ja" || options.locale === "fr" ? options.locale : "en";
   const perRow = typeof options.perRow === "number" && Number.isFinite(options.perRow) ? Math.max(1, Math.min(12, Math.floor(options.perRow))) : 5;
   const size = typeof options.size === "number" && Number.isFinite(options.size) ? Math.max(24, Math.min(128, options.size)) : 56;
   const shelf = options.layout !== "row";

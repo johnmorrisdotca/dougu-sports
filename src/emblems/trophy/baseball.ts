@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_BASEBALL.id, TROPHY_BASEBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BASEBALL = /* @__PURE__ */ defineLathe("trophy:baseball", "Baseball trophy", "野球のトロフィー", "ours", {
+export const TROPHY_BASEBALL = /* @__PURE__ */ defineLathe("trophy:baseball", "Baseball trophy", "野球のトロフィー", "Trophée de baseball", "ours", {
   metal: "silver",
   turnBox: "-9.3 -7.3 82.6 82.6",
   tones: { gilt: "#d9a620", pole: "#aab2bc", accent: "#e0b030" },

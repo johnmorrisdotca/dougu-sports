@@ -21,7 +21,7 @@ function ribbon(): Shape[] {
 }
 
 /** A medal on a ribbon. */
-export function defineMedal(id: string, en: string, ja: string, metal: Extract<Metal, "gold" | "silver" | "bronze">): Emblem<FlatModel> {
+export function defineMedal(id: string, en: string, ja: string, fr: string, metal: Extract<Metal, "gold" | "silver" | "bronze">): Emblem<FlatModel> {
   const disc: Shape[] = [
     ["m", "M27.5 23h9v8h-9z"],
     ["o", circlePath(32, 43, 17.5)],
@@ -35,14 +35,14 @@ export function defineMedal(id: string, en: string, ja: string, metal: Extract<M
   ];
   // From behind the ribbon is still there (the straps cross the other way, as the turn mirrors them) and the disc is plain, with a ring where a name is cut.
   const back: readonly Shape[] = [...ribbon(), ...disc, ["E", circlePath(32, 43, 8.4), "1.4"]];
-  return defineFlat(id, en, ja, "ours", { metal, front, back, rim: 3, engrave: { front: { x: 32, y: 43, w: 19, h: 15 }, back: { x: 32, y: 43, w: 20, h: 13 } } });
+  return defineFlat(id, en, ja, fr, "ours", { metal, front, back, rim: 3, engrave: { front: { x: 32, y: 43, w: 19, h: 15 }, back: { x: 32, y: 43, w: 20, h: 13 } } });
 }
 
 /** The numerals 1, 2 and 3 as strokes. */
 const NUMERALS = { 1: "M26 28l7-5v20", 2: "M25 28c1-9 15-9 15 0 0 6-14 9-15 15h16", 3: "M25 26c4-6 14-4 13 2-1 5-6 6-9 6 3 0 9 1 9 7 0 8-14 9-16 2" } as const;
 
 /** A plain badge for a place: a bevelled disc with its numeral. */
-export function definePlace(id: string, en: string, ja: string, place: 1 | 2 | 3, metal: Extract<Metal, "gold" | "silver" | "bronze">): Emblem<FlatModel> {
+export function definePlace(id: string, en: string, ja: string, fr: string, place: 1 | 2 | 3, metal: Extract<Metal, "gold" | "silver" | "bronze">): Emblem<FlatModel> {
   const base: Shape[] = [["o", circlePath(32, 32, 27.5)], ["e", circlePath(32, 32, 24.2), "2.2"]];
-  return defineFlat(id, en, ja, "ours", { metal, front: [...base, ["D", NUMERALS[place]], ["l", "M10.4 28a22 22 0 0 1 16.6-17 24 24 0 0 0-11 22z"]], back: [...base, ["E", circlePath(32, 32, 14), "1.6"]], rim: 3, engrave: { front: { x: 32, y: 32, w: 30, h: 28 }, back: { x: 32, y: 32, w: 30, h: 20 }, rank: String(place) } });
+  return defineFlat(id, en, ja, fr, "ours", { metal, front: [...base, ["D", NUMERALS[place]], ["l", "M10.4 28a22 22 0 0 1 16.6-17 24 24 0 0 0-11 22z"]], back: [...base, ["E", circlePath(32, 32, 14), "1.6"]], rim: 3, engrave: { front: { x: 32, y: 32, w: 30, h: 28 }, back: { x: 32, y: 32, w: 30, h: 20 }, rank: String(place) } });
 }

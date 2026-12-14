@@ -22,7 +22,7 @@ const PANEL = "#3b2b1e";
  * console.log(TROPHY_JACKIE_ROBINSON_AWARD.id, TROPHY_JACKIE_ROBINSON_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_JACKIE_ROBINSON_AWARD = /* @__PURE__ */ defineFlat("trophy:jackie-robinson-award", "Jackie Robinson Award", "ジャッキー・ロビンソン賞", "ours", {
+export const TROPHY_JACKIE_ROBINSON_AWARD = /* @__PURE__ */ defineFlat("trophy:jackie-robinson-award", "Jackie Robinson Award", "ジャッキー・ロビンソン賞", "Prix Jackie Robinson", "ours", {
   metal: "gold",
   ribbon: "#8a4a22",
   front: [

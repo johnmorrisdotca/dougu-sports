@@ -2,7 +2,7 @@
 
 [README に戻る](../README.md) · 日本語 · [English](emblems.md)
 
-エンブレムには `<グループ>:<名前>` の形の id があり、英語と日本語の名前が付いています。[日本語のギャラリー](gallery.ja.md)に全項目を掲載しています。実際の表示は[デモのギャラリー](https://johnmorrisdotca.github.io/dougu-sports/gallery.html)で確認できます。
+エンブレムには `<グループ>:<名前>` の形の id があり、英語、日本語、フランス語の名前が付いています。[日本語のギャラリー](gallery.ja.md)に全項目を掲載しています。実際の表示は[デモのギャラリー](https://johnmorrisdotca.github.io/dougu-sports/gallery.html)で確認できます。
 
 ## スタイル
 

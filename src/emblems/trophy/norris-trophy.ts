@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_NORRIS_TROPHY.id, TROPHY_NORRIS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_NORRIS_TROPHY = /* @__PURE__ */ defineLathe("trophy:norris-trophy", "Norris Trophy", "ノリス賞", "ours", {
+export const TROPHY_NORRIS_TROPHY = /* @__PURE__ */ defineLathe("trophy:norris-trophy", "Norris Trophy", "ノリス賞", "Trophée Norris", "ours", {
   metal: "silver",
   turnBox: "-6.2 0 76.4 76.4",
   tones: { wood: "#c47b22" },

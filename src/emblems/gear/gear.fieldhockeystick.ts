@@ -11,7 +11,7 @@ const T = "rotate(24 32 32)";
  * console.log(GEAR_FIELD_HOCKEY_STICK.id, GEAR_FIELD_HOCKEY_STICK.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_FIELD_HOCKEY_STICK = /* @__PURE__ */ drawn("gear:field-hockey-stick", "Field hockey stick", "ホッケーのスティック", {
+export const GEAR_FIELD_HOCKEY_STICK = /* @__PURE__ */ drawn("gear:field-hockey-stick", "Field hockey stick", "ホッケーのスティック", "Bâton de hockey sur gazon", {
   main: "#dcb06a",
   accent: "#2a2f38",
   parts: [

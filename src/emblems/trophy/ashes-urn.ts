@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_ASHES_URN.id, TROPHY_ASHES_URN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_ASHES_URN = /* @__PURE__ */ defineLathe("trophy:ashes-urn", "The Ashes urn", "アッシズの壺", "ours", {
+export const TROPHY_ASHES_URN = /* @__PURE__ */ defineLathe("trophy:ashes-urn", "The Ashes urn", "アッシズの壺", "Urne des Ashes", "ours", {
   metal: "bronze",
   turnBox: "-6.7 -3.1 77.4 77.4",
   color: "#7a1f26",

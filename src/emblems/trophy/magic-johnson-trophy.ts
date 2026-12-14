@@ -15,7 +15,7 @@ const BAND = [[0, 22.9], [2.4, 22.5], [4.9, 21.5], [7.1, 20.1], [8.7, 18.6], [9.
  * console.log(TROPHY_MAGIC_JOHNSON_TROPHY.id, TROPHY_MAGIC_JOHNSON_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_MAGIC_JOHNSON_TROPHY = /* @__PURE__ */ defineLathe("trophy:magic-johnson-trophy", "Magic Johnson Trophy", "マジック・ジョンソン・トロフィー", "ours", {
+export const TROPHY_MAGIC_JOHNSON_TROPHY = /* @__PURE__ */ defineLathe("trophy:magic-johnson-trophy", "Magic Johnson Trophy", "マジック・ジョンソン・トロフィー", "Trophée Magic Johnson", "ours", {
   extras: LATHE_EXTRAS,
   ballExtras: LATHE_BALL,
   metal: "gold",

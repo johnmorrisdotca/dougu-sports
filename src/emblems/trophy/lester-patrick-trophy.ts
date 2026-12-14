@@ -13,7 +13,7 @@ const figure = skater(3, 28.2, "bronze", "bronze", 0.8, false);
  * console.log(TROPHY_LESTER_PATRICK_TROPHY.id, TROPHY_LESTER_PATRICK_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LESTER_PATRICK_TROPHY = /* @__PURE__ */ defineLathe("trophy:lester-patrick-trophy", "Lester Patrick Trophy", "レスター・パトリック賞", "ours", {
+export const TROPHY_LESTER_PATRICK_TROPHY = /* @__PURE__ */ defineLathe("trophy:lester-patrick-trophy", "Lester Patrick Trophy", "レスター・パトリック賞", "Trophée Lester-Patrick", "ours", {
   metal: "silver",
   turnBox: "-4.4 0 72.8 72.8",
   tones: { bronze: "#4d3b2d", dark: "#2b2420", wood: "#7a3a1e" },

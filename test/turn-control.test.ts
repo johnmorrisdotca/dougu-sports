@@ -289,6 +289,14 @@ test("the Japanese words come with locale: ja", () => {
   assert.match(el.innerHTML, /<title>サッカーボール<\/title>/);
 });
 
+test("the French words come with locale: fr", () => {
+  const el = new Fake();
+  bindTurn(el, "ball:soccer", { locale: "fr" });
+  assert.match(el.getAttribute("aria-roledescription") ?? "", /pivotant/);
+  assert.match(el.getAttribute("aria-description") ?? "", /touches fléchées/);
+  assert.match(el.innerHTML, /<title>Ballon de soccer<\/title>/);
+});
+
 test("an emblem that cannot turn is drawn as it is, and drag, keys and play do nothing", () => {
   const el = new Fake();
   const turns: unknown[] = [];

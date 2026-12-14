@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_LADY_BYNG_TROPHY.id, TROPHY_LADY_BYNG_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_LADY_BYNG_TROPHY = /* @__PURE__ */ defineLathe("trophy:lady-byng-trophy", "Lady Byng Trophy", "レディ・ビング賞", "ours", {
+export const TROPHY_LADY_BYNG_TROPHY = /* @__PURE__ */ defineLathe("trophy:lady-byng-trophy", "Lady Byng Trophy", "レディ・ビング賞", "Trophée Lady-Byng", "ours", {
   metal: "silver",
   turnBox: "-7.1 0 78.2 78.2",
   tones: { wood: "#9a5a22", ivory: "#dfe3d2" },

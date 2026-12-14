@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CRICKET_URN.id, TROPHY_CRICKET_URN.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CRICKET_URN = /* @__PURE__ */ defineLathe("trophy:cricket-urn", "Urn", "取っ手付きの壺", "ours", {
+export const TROPHY_CRICKET_URN = /* @__PURE__ */ defineLathe("trophy:cricket-urn", "Urn", "取っ手付きの壺", "Urne", "ours", {
   metal: "flat",
   turnBox: "-2.2 0 68.4 68.4",
   color: "#a8442f",

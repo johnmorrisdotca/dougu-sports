@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_CAMPBELL_BOWL.id, TROPHY_CAMPBELL_BOWL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CAMPBELL_BOWL = /* @__PURE__ */ defineLathe("trophy:campbell-bowl", "Campbell Bowl", "キャンベル・ボウル", "ours", {
+export const TROPHY_CAMPBELL_BOWL = /* @__PURE__ */ defineLathe("trophy:campbell-bowl", "Campbell Bowl", "キャンベル・ボウル", "Trophée Clarence-S.-Campbell", "ours", {
   metal: "silver",
   turnBox: "-5.4 0 74.7 74.7",
   tones: { wood: "#3a1a12", copper: "#9c5a32" },

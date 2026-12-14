@@ -9,7 +9,7 @@ import { defineFlat, ellipsePath, starPath } from "../emblem.shapes.ts";
  * console.log(TROPHY_BELT.id, TROPHY_BELT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BELT = /* @__PURE__ */ defineFlat("trophy:belt", "Championship belt", "チャンピオンベルト", "ours", {
+export const TROPHY_BELT = /* @__PURE__ */ defineFlat("trophy:belt", "Championship belt", "チャンピオンベルト", "Ceinture de championnat", "ours", {
   metal: "gold",
   ribbon: "#2b2f36",
   front: [

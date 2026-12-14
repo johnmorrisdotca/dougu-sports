@@ -26,7 +26,7 @@ const STITCHES = ((): string => {
  * console.log(SPORT_MLB.id, SPORT_MLB.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_MLB = /* @__PURE__ */ defineIcon("sport:mlb", "Baseball", "野球", "ours", {
+export const SPORT_MLB = /* @__PURE__ */ defineIcon("sport:mlb", "Baseball", "野球", "Baseball", "ours", {
   metal: "flat",
   ink: true,
   front: [

@@ -9,7 +9,7 @@ import { circlePath, defineFlat, starPath } from "../emblem.shapes.ts";
  * console.log(CREST_ROUNDEL.id, CREST_ROUNDEL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const CREST_ROUNDEL = /* @__PURE__ */ defineFlat("crest:roundel", "Round crest", "丸形のエンブレム", "ours", {
+export const CREST_ROUNDEL = /* @__PURE__ */ defineFlat("crest:roundel", "Round crest", "丸形のエンブレム", "Écusson rond", "ours", {
   metal: "flat",
   color: "#2d5a8c",
   ribbon: "#f4f0e4",

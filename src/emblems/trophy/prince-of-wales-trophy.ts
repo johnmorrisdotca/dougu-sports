@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_PRINCE_OF_WALES_TROPHY.id, TROPHY_PRINCE_OF_WALES_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_PRINCE_OF_WALES_TROPHY = /* @__PURE__ */ defineLathe("trophy:prince-of-wales-trophy", "Prince of Wales Trophy", "ウェールズ杯", "ours", {
+export const TROPHY_PRINCE_OF_WALES_TROPHY = /* @__PURE__ */ defineLathe("trophy:prince-of-wales-trophy", "Prince of Wales Trophy", "ウェールズ杯", "Trophée Prince-de-Galles", "ours", {
   metal: "silver",
   turnBox: "-5 0 74 74",
   tones: { glass: "#d6eaf0", dark: "#191b20", gilt: "#c9974a" },

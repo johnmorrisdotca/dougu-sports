@@ -29,7 +29,7 @@ const EDGE = ((): string => {
  * console.log(SPORT_SOCCER.id, SPORT_SOCCER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_SOCCER = /* @__PURE__ */ defineIcon("sport:soccer", "Soccer", "サッカー", "ours", {
+export const SPORT_SOCCER = /* @__PURE__ */ defineIcon("sport:soccer", "Soccer", "サッカー", "Soccer", "ours", {
   metal: "flat",
   ink: true,
   front: [

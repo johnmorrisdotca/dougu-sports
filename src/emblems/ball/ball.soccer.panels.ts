@@ -149,37 +149,37 @@ function specOf(construction: Construction, way: Way, view: BallSpec["view"]): B
   };
 }
 
-/** The id, and the English and Japanese names, of each construction in each colourway (short, because the name is the accessible name: 26 characters in English and 12 in Japanese at most). */
-const NAMES: Record<Construction, Record<Way, { id: string; en: string; ja: string }>> = {
+/** The id, and the English, Japanese and French names, of each construction in each colourway (short, because the name is the accessible name: 26 characters in English and 12 in Japanese at most). */
+const NAMES: Record<Construction, Record<Way, { id: string; en: string; ja: string; fr: string }>> = {
   classic: {
-    white: { id: "soccer", en: "Soccer ball", ja: "サッカーボール" },
-    orange: { id: "soccer-orange", en: "Soccer ball, orange", ja: "32枚貼り・オレンジ" },
-    yellow: { id: "soccer-yellow", en: "Soccer ball, yellow", ja: "32枚貼り・蛍光イエロー" },
+    white: { id: "soccer", en: "Soccer ball", ja: "サッカーボール", fr: "Ballon de soccer" },
+    orange: { id: "soccer-orange", en: "Soccer ball, orange", ja: "32枚貼り・オレンジ", fr: "Ballon de soccer, orange" },
+    yellow: { id: "soccer-yellow", en: "Soccer ball, yellow", ja: "32枚貼り・蛍光イエロー", fr: "Ballon de soccer, jaune" },
   },
   26: {
-    white: { id: "soccer-26", en: "Soccer ball, 26 panels", ja: "26枚貼りサッカーボール" },
-    orange: { id: "soccer-26-orange", en: "Soccer 26 panels, orange", ja: "26枚貼り・オレンジ" },
-    yellow: { id: "soccer-26-yellow", en: "Soccer 26 panels, yellow", ja: "26枚貼り・蛍光イエロー" },
+    white: { id: "soccer-26", en: "Soccer ball, 26 panels", ja: "26枚貼りサッカーボール", fr: "Ballon de soccer, 26 panneaux" },
+    orange: { id: "soccer-26-orange", en: "Soccer 26 panels, orange", ja: "26枚貼り・オレンジ", fr: "Soccer 26 panneaux, orange" },
+    yellow: { id: "soccer-26-yellow", en: "Soccer 26 panels, yellow", ja: "26枚貼り・蛍光イエロー", fr: "Soccer 26 panneaux, jaune" },
   },
   18: {
-    white: { id: "soccer-18", en: "Soccer ball, 18 panels", ja: "18枚貼りサッカーボール" },
-    orange: { id: "soccer-18-orange", en: "Soccer 18 panels, orange", ja: "18枚貼り・オレンジ" },
-    yellow: { id: "soccer-18-yellow", en: "Soccer 18 panels, yellow", ja: "18枚貼り・蛍光イエロー" },
+    white: { id: "soccer-18", en: "Soccer ball, 18 panels", ja: "18枚貼りサッカーボール", fr: "Ballon de soccer, 18 panneaux" },
+    orange: { id: "soccer-18-orange", en: "Soccer 18 panels, orange", ja: "18枚貼り・オレンジ", fr: "Soccer 18 panneaux, orange" },
+    yellow: { id: "soccer-18-yellow", en: "Soccer 18 panels, yellow", ja: "18枚貼り・蛍光イエロー", fr: "Soccer 18 panneaux, jaune" },
   },
   14: {
-    white: { id: "soccer-14", en: "Soccer ball, 14 panels", ja: "14枚貼りサッカーボール" },
-    orange: { id: "soccer-14-orange", en: "Soccer 14 panels, orange", ja: "14枚貼り・オレンジ" },
-    yellow: { id: "soccer-14-yellow", en: "Soccer 14 panels, yellow", ja: "14枚貼り・蛍光イエロー" },
+    white: { id: "soccer-14", en: "Soccer ball, 14 panels", ja: "14枚貼りサッカーボール", fr: "Ballon de soccer, 14 panneaux" },
+    orange: { id: "soccer-14-orange", en: "Soccer 14 panels, orange", ja: "14枚貼り・オレンジ", fr: "Soccer 14 panneaux, orange" },
+    yellow: { id: "soccer-14-yellow", en: "Soccer 14 panels, yellow", ja: "14枚貼り・蛍光イエロー", fr: "Soccer 14 panneaux, jaune" },
   },
   12: {
-    white: { id: "soccer-12", en: "Soccer ball, 12 panels", ja: "12枚貼りサッカーボール" },
-    orange: { id: "soccer-12-orange", en: "Soccer 12 panels, orange", ja: "12枚貼り・オレンジ" },
-    yellow: { id: "soccer-12-yellow", en: "Soccer 12 panels, yellow", ja: "12枚貼り・蛍光イエロー" },
+    white: { id: "soccer-12", en: "Soccer ball, 12 panels", ja: "12枚貼りサッカーボール", fr: "Ballon de soccer, 12 panneaux" },
+    orange: { id: "soccer-12-orange", en: "Soccer 12 panels, orange", ja: "12枚貼り・オレンジ", fr: "Soccer 12 panneaux, orange" },
+    yellow: { id: "soccer-12-yellow", en: "Soccer 12 panels, yellow", ja: "12枚貼り・蛍光イエロー", fr: "Soccer 12 panneaux, jaune" },
   },
   6: {
-    white: { id: "soccer-6", en: "Soccer ball, 6 panels", ja: "6枚貼りサッカーボール" },
-    orange: { id: "soccer-6-orange", en: "Soccer 6 panels, orange", ja: "6枚貼り・オレンジ" },
-    yellow: { id: "soccer-6-yellow", en: "Soccer 6 panels, yellow", ja: "6枚貼り・蛍光イエロー" },
+    white: { id: "soccer-6", en: "Soccer ball, 6 panels", ja: "6枚貼りサッカーボール", fr: "Ballon de soccer, 6 panneaux" },
+    orange: { id: "soccer-6-orange", en: "Soccer 6 panels, orange", ja: "6枚貼り・オレンジ", fr: "Soccer 6 panneaux, orange" },
+    yellow: { id: "soccer-6-yellow", en: "Soccer 6 panels, yellow", ja: "6枚貼り・蛍光イエロー", fr: "Soccer 6 panneaux, jaune" },
   },
 };
 
@@ -194,7 +194,7 @@ const VIEWS: Record<Construction, BallSpec["view"]> = {
 
 function make(construction: Construction, way: Way): ReturnType<typeof defineBall> {
   const n = NAMES[construction][way];
-  return defineBall({ id: `ball:${n.id}`, en: n.en, ja: n.ja, size: SOCCER_SIZE, spec: specOf(construction, way, VIEWS[construction]) });
+  return defineBall({ id: `ball:${n.id}`, en: n.en, ja: n.ja, fr: n.fr, size: SOCCER_SIZE, spec: specOf(construction, way, VIEWS[construction]) });
 }
 
 /**

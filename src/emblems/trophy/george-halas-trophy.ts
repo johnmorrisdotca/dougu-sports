@@ -11,4 +11,4 @@ import { NFL_CONFERENCE } from "../lathe.conference.ts";
  * console.log(TROPHY_GEORGE_HALAS_TROPHY.id, TROPHY_GEORGE_HALAS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_GEORGE_HALAS_TROPHY = /* @__PURE__ */ defineLathe("trophy:george-halas-trophy", "George Halas Trophy", "ハラス・トロフィー", "ours", NFL_CONFERENCE);
+export const TROPHY_GEORGE_HALAS_TROPHY = /* @__PURE__ */ defineLathe("trophy:george-halas-trophy", "George Halas Trophy", "ハラス・トロフィー", "Trophée George Halas", "ours", NFL_CONFERENCE);

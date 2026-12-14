@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_AVCO_WORLD_TROPHY.id, TROPHY_AVCO_WORLD_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_AVCO_WORLD_TROPHY = /* @__PURE__ */ defineLathe("trophy:avco-world-trophy", "Avco World Trophy", "アブコ・トロフィー", "ours", {
+export const TROPHY_AVCO_WORLD_TROPHY = /* @__PURE__ */ defineLathe("trophy:avco-world-trophy", "Avco World Trophy", "アブコ・トロフィー", "Trophée Avco World", "ours", {
   metal: "silver",
   turnBox: "-7.4 -7.4 78.8 78.8",
   tones: { dark: "#17181c", glass: "#d6e6ee" },

@@ -8,7 +8,7 @@ import { drawn, ellipse, poly, rect } from "./gear.core.ts";
  * console.log(GEAR_BOXING_GLOVE.id, GEAR_BOXING_GLOVE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BOXING_GLOVE = /* @__PURE__ */ drawn("gear:boxing-glove", "Boxing glove", "ボクシンググローブ", {
+export const GEAR_BOXING_GLOVE = /* @__PURE__ */ drawn("gear:boxing-glove", "Boxing glove", "ボクシンググローブ", "Gant de boxe", {
   main: "#c52e3c",
   accent: "#731d2a",
   parts: [
@@ -29,7 +29,7 @@ export const GEAR_BOXING_GLOVE = /* @__PURE__ */ drawn("gear:boxing-glove", "Box
  * console.log(GEAR_MMA_GLOVE.id, GEAR_MMA_GLOVE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_MMA_GLOVE = /* @__PURE__ */ drawn("gear:mma-glove", "MMA glove", "総合格闘技グローブ", {
+export const GEAR_MMA_GLOVE = /* @__PURE__ */ drawn("gear:mma-glove", "MMA glove", "総合格闘技グローブ", "Gant de MMA", {
   main: "#285d9a",
   accent: "#536c8b",
   parts: [
@@ -51,7 +51,7 @@ export const GEAR_MMA_GLOVE = /* @__PURE__ */ drawn("gear:mma-glove", "MMA glove
  * console.log(GEAR_WRESTLING_MAT.id, GEAR_WRESTLING_MAT.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_WRESTLING_MAT = /* @__PURE__ */ drawn("gear:wrestling-mat", "Wrestling mat", "レスリングマット", {
+export const GEAR_WRESTLING_MAT = /* @__PURE__ */ drawn("gear:wrestling-mat", "Wrestling mat", "レスリングマット", "Tapis de lutte", {
   main: "#427fb7",
   accent: "#ee852f",
   parts: [
@@ -71,7 +71,7 @@ export const GEAR_WRESTLING_MAT = /* @__PURE__ */ drawn("gear:wrestling-mat", "W
  * console.log(GEAR_WRESTLING_RING.id, GEAR_WRESTLING_RING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_WRESTLING_RING = /* @__PURE__ */ drawn("gear:wrestling-ring", "Pro wrestling ring", "プロレスのリング", {
+export const GEAR_WRESTLING_RING = /* @__PURE__ */ drawn("gear:wrestling-ring", "Pro wrestling ring", "プロレスのリング", "Ring de lutte professionnelle", {
   main: "#38587a",
   accent: "#bc4650",
   parts: [

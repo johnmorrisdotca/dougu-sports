@@ -9,7 +9,7 @@ import { circlePath as circ, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_RACQUETBALL.id, SPORT_RACQUETBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_RACQUETBALL = /* @__PURE__ */ defineIcon("sport:racquetball", "Racquetball racket", "ラケットボールのラケット", "ours", {
+export const SPORT_RACQUETBALL = /* @__PURE__ */ defineIcon("sport:racquetball", "Racquetball racket", "ラケットボールのラケット", "Raquette de racquetball", "ours", {
   box: "-0.3 0 64.6 64.6",
   metal: "flat",
   ink: true,

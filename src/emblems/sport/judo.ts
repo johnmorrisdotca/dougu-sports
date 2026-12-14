@@ -10,7 +10,7 @@ import { bar, defineIcon } from "../emblem.shapes.ts";
  * console.log(SPORT_JUDO.id, SPORT_JUDO.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_JUDO = /* @__PURE__ */ defineIcon("sport:judo", "Judo", "柔道", "ours", {
+export const SPORT_JUDO = /* @__PURE__ */ defineIcon("sport:judo", "Judo", "柔道", "Judo", "ours", {
   metal: "flat",
   ink: true,
   front: [

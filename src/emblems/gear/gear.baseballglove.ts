@@ -9,7 +9,7 @@ import { capsule, circle, drawn, ellipse } from "./gear.core.ts";
  * console.log(GEAR_BASEBALL_GLOVE.id, GEAR_BASEBALL_GLOVE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_BASEBALL_GLOVE = /* @__PURE__ */ drawn("gear:baseball-glove", "Baseball glove", "野球のグラブ", {
+export const GEAR_BASEBALL_GLOVE = /* @__PURE__ */ drawn("gear:baseball-glove", "Baseball glove", "野球のグラブ", "Gant de baseball", {
   main: "#b5702f",
   accent: "#e6cfa0",
   parts: [

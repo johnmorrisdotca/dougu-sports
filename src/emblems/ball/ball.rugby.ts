@@ -20,7 +20,7 @@ const WHITE = "#f4f2ec";
 export const BALL_RUGBY = /* @__PURE__ */ defineBall({
   id: "ball:rugby",
   en: "Rugby ball",
-  ja: "ラグビーボール",
+  ja: "ラグビーボール", fr: "Ballon de rugby",
   size: { extentMm: 290.0, lengthMm: 290.0, circumferenceMm: 600.0, longCircumferenceMm: 755.0, massG: [410, 460], rule: "World Rugby Laws of the Game (Rugby Union), Law 2 The ball, clauses 1-7" },
   spec: {
     // Worked out from the Laws' 600 mm girth, 290 mm length and 755 mm long girth.

@@ -10,4 +10,4 @@ import { footballModel } from "./nfl.ts";
  * console.log(SPORT_CFL.id, SPORT_CFL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_CFL = /* @__PURE__ */ defineIcon("sport:cfl", "Canadian football", "カナディアンフットボール", "ours", footballModel("ring"));
+export const SPORT_CFL = /* @__PURE__ */ defineIcon("sport:cfl", "Canadian football", "カナディアンフットボール", "Football canadien", "ours", footballModel("ring"));

@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_BORG_WARNER_TROPHY.id, TROPHY_BORG_WARNER_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_BORG_WARNER_TROPHY = /* @__PURE__ */ defineLathe("trophy:borg-warner-trophy", "Borg-Warner Trophy", "ボルグ・ワーナー", "ours", {
+export const TROPHY_BORG_WARNER_TROPHY = /* @__PURE__ */ defineLathe("trophy:borg-warner-trophy", "Borg-Warner Trophy", "ボルグ・ワーナー", "Trophée Borg-Warner", "ours", {
   metal: "silver",
   turnBox: "-3.8 -2 71.7 71.7",
   tones: { dark: "#1d1e22" },

@@ -31,7 +31,7 @@ const crossings = (i: number, j: number): V3[] => {
 export const BALL_SEPAK_TAKRAW = /* @__PURE__ */ defineBall({
   id: "ball:sepak-takraw",
   en: "Sepak takraw ball",
-  ja: "セパタクローボール",
+  ja: "セパタクローボール", fr: "Balle de sepak takraw",
   size: { extentMm: 133.7, diameterMm: 133.7, circumferenceMm: 420, massG: [170, 180], rule: "ISTAF Law of the Game (Rules of the Game), Law 4 The Ball (Sepaktakraw Ball), 4.1-4.5", note: "Men's ball (410 to 430 mm round); diameter worked out from the middle of the range. The 2013 edition of the law, the newest found." },
   spec: {
     view: { yaw: 14, pitch: 20, roll: 0 },

@@ -9,7 +9,7 @@ import { drawn, ellipse } from "./gear.core.ts";
  * console.log(GEAR_FOOTBALL_HELMET.id, GEAR_FOOTBALL_HELMET.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_FOOTBALL_HELMET = /* @__PURE__ */ drawn("gear:football-helmet", "Football helmet", "アメフトのヘルメット", {
+export const GEAR_FOOTBALL_HELMET = /* @__PURE__ */ drawn("gear:football-helmet", "Football helmet", "アメフトのヘルメット", "Casque de football", {
   main: "#cfd6de",
   accent: "#c8202c",
   parts: [

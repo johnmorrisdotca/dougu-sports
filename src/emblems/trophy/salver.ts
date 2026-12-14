@@ -9,7 +9,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_SALVER.id, TROPHY_SALVER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_SALVER = /* @__PURE__ */ defineLathe("trophy:salver", "Salver", "足付きの丸盆", "ours", {
+export const TROPHY_SALVER = /* @__PURE__ */ defineLathe("trophy:salver", "Salver", "足付きの丸盆", "Plateau", "ours", {
   metal: "gold",
   turnBox: "-4.5 -8.4 72.9 72.9",
   tilt: 24,

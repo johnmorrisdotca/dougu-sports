@@ -10,7 +10,7 @@ import { circlePath as circ, defineIcon, ellipsePath } from "../emblem.shapes.ts
  * console.log(SPORT_WRESTLING.id, SPORT_WRESTLING.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_WRESTLING = /* @__PURE__ */ defineIcon("sport:wrestling", "Wrestling", "レスリング", "ours", {
+export const SPORT_WRESTLING = /* @__PURE__ */ defineIcon("sport:wrestling", "Wrestling", "レスリング", "Lutte", "ours", {
   metal: "flat",
   ink: true,
   front: [

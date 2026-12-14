@@ -22,7 +22,7 @@ function scallops(cx: number, cy: number, r: number, n: number): string {
  * console.log(TROPHY_ROSETTE.id, TROPHY_ROSETTE.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_ROSETTE = /* @__PURE__ */ defineFlat("trophy:rosette", "Rosette with ribbons", "リボン付きのロゼット", "ours", {
+export const TROPHY_ROSETTE = /* @__PURE__ */ defineFlat("trophy:rosette", "Rosette with ribbons", "リボン付きのロゼット", "Rosette à rubans", "ours", {
   metal: "gold",
   ribbon: "#2f6fb3",
   front: [

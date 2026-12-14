@@ -12,7 +12,7 @@ import { LATHE_SCULPT } from "../lathe.sculpt.ts";
  * console.log(TROPHY_MESSIER_LEADERSHIP_AWARD.id, TROPHY_MESSIER_LEADERSHIP_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_MESSIER_LEADERSHIP_AWARD = /* @__PURE__ */ defineLathe("trophy:messier-leadership-award", "Messier Leadership Award", "メシエ・リーダーシップ賞", "ours", {
+export const TROPHY_MESSIER_LEADERSHIP_AWARD = /* @__PURE__ */ defineLathe("trophy:messier-leadership-award", "Messier Leadership Award", "メシエ・リーダーシップ賞", "Prix Messier du leadership", "ours", {
   metal: "silver",
   sculptor: LATHE_SCULPT,
   tones: { steel: "#b9c0c8", black: "#15161a", plate: "#aab1b9", jersey: "#dfe3e6", rim: "#c9d0d8" },

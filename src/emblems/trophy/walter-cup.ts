@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_WALTER_CUP.id, TROPHY_WALTER_CUP.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_WALTER_CUP = /* @__PURE__ */ defineLathe("trophy:walter-cup", "Walter Cup", "ウォルター・カップ", "ours", {
+export const TROPHY_WALTER_CUP = /* @__PURE__ */ defineLathe("trophy:walter-cup", "Walter Cup", "ウォルター・カップ", "Coupe Walter", "ours", {
   metal: "silver",
   box: "-0.5 0 65 65",
   turnBox: "-14.3 -16.2 92.6 92.6",

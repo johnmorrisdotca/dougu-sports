@@ -11,7 +11,7 @@ import { LATHE_SCULPT } from "../lathe.sculpt.ts";
  * console.log(TROPHY_FOUNDATION_PLAYER_AWARD.id, TROPHY_FOUNDATION_PLAYER_AWARD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_FOUNDATION_PLAYER_AWARD = /* @__PURE__ */ defineLathe("trophy:foundation-player-award", "Foundation Player Award", "NHL財団選手賞", "ours", {
+export const TROPHY_FOUNDATION_PLAYER_AWARD = /* @__PURE__ */ defineLathe("trophy:foundation-player-award", "Foundation Player Award", "NHL財団選手賞", "Prix du joueur de la Fondation", "ours", {
   metal: "silver",
   sculptor: LATHE_SCULPT,
   tones: { glass: "#8fb3c9", copper: "#b98660", cream: "#d9d2bc" },

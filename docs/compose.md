@@ -10,7 +10,7 @@ Every emblem is `role="img"` with a `<title>`. Two options change it, and they w
 
 | Option | Does |
 | --- | --- |
-| `locale: "ja"` | The `<title>` is the emblem's Japanese name (`emblemName(id, "ja")`), and the drawing says `lang="ja"`. `"en"` is the default. |
+| `locale: "ja"` or `"fr"` | The `<title>` is the emblem's Japanese or French name (`emblemName(id, "ja")`, `emblemName(id, "fr")`), and the drawing says `lang="ja"` or `lang="fr"`. `"en"` is the default. |
 | `title: "…"` | The `<title>` is your text, escaped (at most 300 characters). It wins over `locale`. An empty string is ignored. |
 | `title: false` | No `<title>`; the drawing is `aria-hidden="true"` and not `role="img"`. For an emblem next to text that says the same. |
 
@@ -136,7 +136,7 @@ console.log(podium([{ name: "青木" }], { locale: "ja" }).includes("<title>表�
 | `width` | Pixels; the height follows | `320` |
 | `style` | `"metal"`, `"line"`, `"color"`: the emblems and the steps | `"metal"` |
 | `theme` | `"inherit"`, `"auto"`, `"light"`, `"dark"` | `"inherit"` |
-| `locale` | `"en"`, `"ja"`: the default title and description | `"en"` |
+| `locale` | `"en"`, `"ja"`, `"fr"`: the default title and description | `"en"` |
 | `title`, `desc` | Your own title and description; `title: false` hides the drawing from a screen reader | "Podium", and who stands where |
 
 **A flag is an image.** SVG markup is made a `data:image/svg+xml` address and drawn with `<image>`, and an SVG used as an image cannot run script or load anything, whatever it contains; a missing `xmlns` is added. A URL is accepted when it is `https:` with no credentials, a path on your own site (`/flags/fr.svg`, `./fr.svg`), or a `data:image/png|jpeg|gif|webp|avif|svg+xml` address. Anything else (`javascript:`, `http:`, `//host`, `file:`, a quote or a space) is left out and the place is drawn without a flag. Names, labels, titles and descriptions are escaped.

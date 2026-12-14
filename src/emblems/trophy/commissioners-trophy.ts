@@ -11,7 +11,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_COMMISSIONERS_TROPHY.id, TROPHY_COMMISSIONERS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_COMMISSIONERS_TROPHY = /* @__PURE__ */ defineLathe("trophy:commissioners-trophy", "Commissioner's Trophy", "MLB優勝トロフィー", "ours", {
+export const TROPHY_COMMISSIONERS_TROPHY = /* @__PURE__ */ defineLathe("trophy:commissioners-trophy", "Commissioner's Trophy", "MLB優勝トロフィー", "Trophée du commissaire", "ours", {
   metal: "silver",
   turnBox: "-9 -6.5 81.9 81.9",
   tones: { gilt: "#d9a620", pole: "#c2c9d0", accent: "#e0b030" },

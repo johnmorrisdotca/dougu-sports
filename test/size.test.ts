@@ -27,7 +27,8 @@ const one = (constant: string, path: string): Promise<{ text: string; bytes: num
 // Measured 2026-10-21 with the pickleball's real holes in (ball.holes.ts, taken by the pickleballs alone): a pickleball 8.0 kB, held to 8.6 kB; the other balls did not change.
 // Measured 2026-10-30 with the hook for cut-outs and ribbons in the body of revolution (its drawing is `lathe.sculpt.ts`, taken only by a model that has parts): a cup 7.3 kB (was 7.1), held to 7.3 kB.
 // Measured 2026-10-30 with the NBA balls' hook in the body of revolution (a ball set forward from the axis and handed to the model's own `ballExtras`, which the cups do not carry): a cup 7.2 to 7.3 kB (was 7.1 to 7.2), held to 7.4 kB.
-const LIMITS = { holed: 8.6 * 1024, puck: 12.5 * 1024, ball: 7.6 * 1024, printed: 21 * 1024, twoTone: 9.6 * 1024, flat: 5.8 * 1024, lathe: 7.5 * 1024, icon: 4.3 * 1024, pennant: 3.6 * 1024, turn: 3 * 1024, turned: 10 * 1024 };
+// Measured 2026-12-15 with the French names in (each emblem carries a third name, and every title goes through one `relabel` that picks the language): an item grew by 30 to 100 bytes; the pennant, which had no title of its own to pick, takes `relabel` too: 3.7 kB (was 3.5), held to 3.8 kB.
+const LIMITS = { holed: 8.6 * 1024, puck: 12.5 * 1024, ball: 7.6 * 1024, printed: 21 * 1024, twoTone: 9.6 * 1024, flat: 5.8 * 1024, lathe: 7.5 * 1024, icon: 4.3 * 1024, pennant: 3.8 * 1024, turn: 3 * 1024, turned: 10 * 1024 };
 
 test("one named ball, bundled by itself, stays small and leaves the other emblems out", async () => {
   const b = await one("BALL_SOCCER", "ball/ball.soccer");
@@ -97,7 +98,7 @@ test("one icon and one pictogram, bundled by themselves, take only their own dra
   for (const b of [cup, nhl, stone, crown, sumo, handball]) assert.ok(b.gzip < LIMITS.icon, `${b.gzip} bytes gzipped`);
   // A pictogram carries its own name and none of the other sports'.
   assert.ok(nhl.text.includes("sport:nhl") && !nhl.text.includes("sport:curling") && !nhl.text.includes("trophy:cup"), "the hockey pictogram took another drawing");
-  assert.ok(nhl.bytes < 8900, `${nhl.bytes} bytes`);
+  assert.ok(nhl.bytes < 9000, `${nhl.bytes} bytes`);
 });
 
 test("one pennant, bundled by itself, stays small and leaves the other emblems out", async () => {

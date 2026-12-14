@@ -11,7 +11,7 @@ const SEAM = "#6b7180";
 export const BALL_SOCCER = /* @__PURE__ */ defineBall({
   id: "ball:soccer",
   en: "Soccer ball",
-  ja: "サッカーボール",
+  ja: "サッカーボール", fr: "Ballon de soccer",
   size: SOCCER_SIZE,
   spec: {
     view: { yaw: 30, pitch: 24, roll: 8 },
@@ -34,7 +34,7 @@ export const BALL_SOCCER = /* @__PURE__ */ defineBall({
 export const BALL_SOCCER_COLOUR = /* @__PURE__ */ defineBall({
   id: "ball:soccer-colour",
   en: "Soccer ball, coloured",
-  ja: "サッカーボール（カラー）",
+  ja: "サッカーボール（カラー）", fr: "Ballon de soccer coloré",
   size: SOCCER_SIZE,
   spec: {
     view: { yaw: 30, pitch: 24, roll: 8 },

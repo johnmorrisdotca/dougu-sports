@@ -12,7 +12,7 @@ import { seamedBall } from "./ball.family.seamed.ts";
 export const BALL_PADEL = /* @__PURE__ */ seamedBall({
   id: "ball:padel",
   en: "Padel ball",
-  ja: "パデルボール",
+  ja: "パデルボール", fr: "Balle de padel",
   size: { extentMm: 65.6, diameterMm: 65.6, massG: [56.0, 59.4], rule: "FIP Rules of Padel, 'The Ball' article (as extracted in FIP Game Ball Certification Process, section B) and Appendix 'Technical specifications of the padel ball'" },
   base: "#ecdc2c",
   b: 0.36,

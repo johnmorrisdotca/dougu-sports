@@ -43,4 +43,4 @@ const SIZE7: PieceSize = { extentMm: 241.9, diameterMm: 241.9, circumferenceMm: 
  * console.log(BALL_BASKETBALL.id, BALL_BASKETBALL.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const BALL_BASKETBALL = /* @__PURE__ */ defineBall({ id: "ball:basketball", en: "Basketball", ja: "バスケットボール", size: SIZE7, spec: basketballSpec("#e0701f") });
+export const BALL_BASKETBALL = /* @__PURE__ */ defineBall({ id: "ball:basketball", en: "Basketball", ja: "バスケットボール", fr: "Ballon de basketball", size: SIZE7, spec: basketballSpec("#e0701f") });

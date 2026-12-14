@@ -12,7 +12,7 @@ const BOW = swell([44, 2], [12, 10], [16, 52], [38, 62], (t) => 1.6 + 2.6 * Math
  * console.log(GEAR_YUMI.id, GEAR_YUMI.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_YUMI = /* @__PURE__ */ drawn("gear:yumi", "Long bow", "弓道の弓", {
+export const GEAR_YUMI = /* @__PURE__ */ drawn("gear:yumi", "Long bow", "弓道の弓", "Arc long", {
   main: "#4a2e1e",
   accent: "#d9b66a",
   parts: [
@@ -35,7 +35,7 @@ const T = "rotate(40 32 32) translate(32 33) scale(1.22) translate(-32 -33)";
  * console.log(GEAR_YA.id, GEAR_YA.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const GEAR_YA = /* @__PURE__ */ drawn("gear:ya", "Arrow", "弓道の矢", {
+export const GEAR_YA = /* @__PURE__ */ drawn("gear:ya", "Arrow", "弓道の矢", "Flèche", {
   main: "#d6ae63",
   accent: "#f4f1ea",
   parts: [

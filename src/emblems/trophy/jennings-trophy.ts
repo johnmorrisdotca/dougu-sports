@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_JENNINGS_TROPHY.id, TROPHY_JENNINGS_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_JENNINGS_TROPHY = /* @__PURE__ */ defineLathe("trophy:jennings-trophy", "Jennings Trophy", "ジェニングス賞", "ours", {
+export const TROPHY_JENNINGS_TROPHY = /* @__PURE__ */ defineLathe("trophy:jennings-trophy", "Jennings Trophy", "ジェニングス賞", "Trophée Jennings", "ours", {
   metal: "silver",
   box: "-2.1 -1.7 68.2 68.2",
   turnBox: "-19.5 -14.4 103.1 103.1",

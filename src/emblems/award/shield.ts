@@ -9,7 +9,7 @@ import { defineIcon } from "../emblem.shapes.ts";
  * console.log(AWARD_SHIELD.id, AWARD_SHIELD.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const AWARD_SHIELD = /* @__PURE__ */ defineIcon("award:shield", "Shield", "盾", "ours", {
+export const AWARD_SHIELD = /* @__PURE__ */ defineIcon("award:shield", "Shield", "盾", "Bouclier", "ours", {
   metal: "silver",
   front: [
     ["m", "M32 4L10 12v18c0 14 9 25 22 30 13-5 22-16 22-30V12z"],

@@ -12,7 +12,7 @@ const wave = (y: number): string => `M3 ${y}q7-6 14 0t14 0 14 0 14 0`;
  * console.log(SPORT_WATERPOLO.id, SPORT_WATERPOLO.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const SPORT_WATERPOLO = /* @__PURE__ */ defineIcon("sport:waterpolo", "Water polo ball", "水球のボール", "ours", {
+export const SPORT_WATERPOLO = /* @__PURE__ */ defineIcon("sport:waterpolo", "Water polo ball", "水球のボール", "Ballon de water-polo", "ours", {
   metal: "gold",
   ink: true,
   front: [

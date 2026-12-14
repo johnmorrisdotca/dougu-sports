@@ -10,7 +10,7 @@ import { defineLathe } from "../emblem.lathe.ts";
  * console.log(TROPHY_VEZINA_TROPHY.id, TROPHY_VEZINA_TROPHY.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_VEZINA_TROPHY = /* @__PURE__ */ defineLathe("trophy:vezina-trophy", "Vezina Trophy", "ベジーナ賞", "ours", {
+export const TROPHY_VEZINA_TROPHY = /* @__PURE__ */ defineLathe("trophy:vezina-trophy", "Vezina Trophy", "ベジーナ賞", "Trophée Vézina", "ours", {
   metal: "silver",
   turnBox: "-7.9 0 79.8 79.8",
   tones: { dark: "#25282d", wood: "#5b2c1f" },

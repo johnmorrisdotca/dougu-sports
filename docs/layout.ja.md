@@ -19,7 +19,7 @@
 
 1. グループのフォルダーに図を追加します。ボールや用具は、該当する種類のモジュールとインデックスを更新します。
 2. `emblem.ids.ts` に id を追加し、一覧とメインエントリーから使えるようにします。
-3. 短い英語名と日本語名を付けます。名前だけでは伝わらない特徴は `emblem.descriptions.ts` に書きます。
+3. 短い英語名、日本語名、フランス語名を付けます。名前だけでは伝わらない特徴は `emblem.descriptions.ts` に書きます。
 4. `scripts/emblem-sheet.ts` で大きさ、明暗、回転を確認します。特定のトロフィーの場合は、[作画手順](likeness.md)に沿って実物の資料と比べます。
 5. その図の特徴を検証するテストを用意し、`pnpm build` と `pnpm revisions` で改訂履歴を更新します。
 6. `pnpm gallery` で英語と日本語の一覧を作り直します。`pnpm check`、`pnpm test:readme`、`pnpm test:demo` を実行します。

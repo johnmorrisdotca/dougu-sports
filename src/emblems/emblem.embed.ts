@@ -84,7 +84,7 @@ export function emblemEmbedCode(ref: EmblemRef, options: EmbedOptions = {}): Emb
   if (options.accent) pairs.push(["accent", options.accent]);
   if (options.initials) pairs.push(["initials", options.initials]);
   if (options.theme !== undefined && options.theme !== "inherit") pairs.push(["theme", options.theme]);
-  if (options.locale === "ja") pairs.push(["locale", "ja"]);
+  if (options.locale === "ja" || options.locale === "fr") pairs.push(["locale", options.locale]);
   for (const name of ["yaw", "pitch", "roll", "speed"] as const) if (options[name] !== undefined && Number.isFinite(options[name])) pairs.push([name, String(options[name])]);
   const attributes = pairs.map(([name, value]) => ` ${name}="${escapeHtml(value)}"`).join("");
   const element = `<dougu-emblem${attributes}${options.turnable ? " turnable" : ""}${options.autoplay ? " autoplay" : ""}></dougu-emblem>`;
@@ -93,7 +93,7 @@ export function emblemEmbedCode(ref: EmblemRef, options: EmbedOptions = {}): Emb
   if (options.turnable) query.set("turnable", "1");
   if (options.autoplay) query.set("autoplay", "1");
   const address = `${site}embed.html?${query.toString()}`;
-  const name = options.locale === "ja" ? emblem.ja : emblem.en;
+  const name = options.locale === "ja" || options.locale === "fr" ? emblem[options.locale] : emblem.en;
   const frame = Math.ceil(size) + 16;
   const draw = { ...options } as Record<string, unknown>;
   for (const key of ["yaw", "pitch", "roll", "turnable", "autoplay", "speed", "site", "cdn"]) delete draw[key];

@@ -11,6 +11,7 @@ export interface DottedOptions {
   id: string;
   en: string;
   ja: string;
+  fr: string;
   size: BallDef["size"];
   base: string;
   count: number;
@@ -51,5 +52,5 @@ export function dottedBall(o: DottedOptions): Piece<BallSpec> {
     },
     holes: o.hollow === undefined ? undefined : (s, id, base, shape, minWidth) => o.hollow!(s, id, { centres, radius: o.radius }, base, shape, minWidth),
   };
-  return defineBall({ id: o.id, en: o.en, ja: o.ja, spec, size: o.size });
+  return defineBall({ id: o.id, en: o.en, ja: o.ja, fr: o.fr, spec, size: o.size });
 }

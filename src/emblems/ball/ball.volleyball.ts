@@ -17,7 +17,7 @@ const WHITE = "#f6f4ee";
 export const BALL_VOLLEYBALL = /* @__PURE__ */ defineBall({
   id: "ball:volleyball",
   en: "Volleyball",
-  ja: "バレーボール",
+  ja: "バレーボール", fr: "Ballon de volleyball",
   size: { extentMm: 210.1, diameterMm: 210.1, circumferenceMm: 660.0, massG: [260, 280], rule: "FIVB Official Volleyball Rules 2025-2028, Rule 3 Balls, 3.1 Standards", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 28, pitch: 22, roll: 0 },
@@ -50,7 +50,7 @@ export const BALL_VOLLEYBALL = /* @__PURE__ */ defineBall({
 export const BALL_VOLLEYBALL_8 = /* @__PURE__ */ defineBall({
   id: "ball:volleyball-8",
   en: "Volleyball, 8 panels",
-  ja: "バレーボール（8枚貼り）",
+  ja: "バレーボール（8枚貼り）", fr: "Volleyball, 8 panneaux",
   size: { extentMm: 210.1, diameterMm: 210.1, circumferenceMm: 660.0, massG: [260, 280], rule: "FIVB Official Volleyball Rules 2025-2028, Rule 3 Balls, 3.1 Standards", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 32, pitch: 26, roll: 0 },
@@ -71,7 +71,7 @@ export const BALL_VOLLEYBALL_8 = /* @__PURE__ */ defineBall({
 export const BALL_BEACH_VOLLEYBALL = /* @__PURE__ */ defineBall({
   id: "ball:beach-volleyball",
   en: "Beach volleyball",
-  ja: "ビーチバレーボール",
+  ja: "ビーチバレーボール", fr: "Ballon de volleyball de plage",
   size: { extentMm: 213.3, diameterMm: 213.3, circumferenceMm: 670.0, massG: [260, 280], rule: "FIVB Official Beach Volleyball Rules 2025-2028, Rule 3 Balls, 3.1 Standards", note: "Diameter worked out from the middle of the circumference range." },
   spec: {
     view: { yaw: 28, pitch: 22, roll: 0 },

@@ -41,7 +41,7 @@ const FINIAL = ["r", "M9.2 1.4L12.4 8.4H6z"] as const;
  * console.log(TROPHY_CHAMPIONSHIP_BANNER.id, TROPHY_CHAMPIONSHIP_BANNER.svg({ size: 48 }).startsWith("<svg"));
  * ```
  */
-export const TROPHY_CHAMPIONSHIP_BANNER = /* @__PURE__ */ defineFlat("trophy:championship-banner", "Championship banner", "優勝旗", "ours", {
+export const TROPHY_CHAMPIONSHIP_BANNER = /* @__PURE__ */ defineFlat("trophy:championship-banner", "Championship banner", "優勝旗", "Bannière de championnat", "ours", {
   metal: "flat",
   color: "#4b2a6b",
   ribbon: "#d9a620",

@@ -33,7 +33,7 @@ export const puckSpec = (extra?: Partial<StackSpec>): StackSpec => ({
 export const BALL_PUCK = /* @__PURE__ */ defineObject({
   id: "ball:puck",
   en: "Hockey puck",
-  ja: "アイスホッケーのパック",
+  ja: "アイスホッケーのパック", fr: "Rondelle de hockey",
   size: PUCK_SIZE,
   view: { yaw: 0, pitch: 36, roll: -8 },
   model: { slices: 1 },
