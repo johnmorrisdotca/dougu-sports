@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
 - Add Canadian French: `locale: "fr"` on every emblem, the podium, the award case, `<dougu-emblem>` and `bindTurn`, `emblemName(id, "fr")`, and the `fr` field of `emblemInfo` and `EMBLEM_DESCRIPTIONS`.
 - Run Biome and Vitest with a coverage floor, add Playwright screenshots and accessibility checks, and require a seven-day dependency release age in pnpm.
 - Move the demo's shared view controls to `@johnmorrisdotca/kazoku-ui` 1.3.3 and run the family's gesture check on the playground's emblem.
