@@ -262,7 +262,7 @@ test("the header's language picker and theme switch answer, and keep their choic
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
 
-// The owner, 2026-11-02 (MODULES-112): the playground opened three folds of code before the next demo. Each demo has one fold beside it, closed.
+// Each demo has one code fold beside it, closed by default so the next demo stays easy to reach (MODULES-112).
 test("the playground page has one closed fold for the call beside each demo, and none open", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#stage-view > svg")).toBeVisible();

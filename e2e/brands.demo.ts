@@ -44,7 +44,7 @@ test("a card's call is copied", async ({ page }) => {
   await expect(card.getByRole("button", { name: /Copy the call/ })).toHaveText("Copied");
 });
 
-// The owner, 2026-11-02 (MODULES-112): twenty-three folds, one in every card, were a long page of them. One panel shows the call of the card chosen.
+// One panel shows the selected card's call, so the page needs no stack of twenty-three folds (MODULES-112).
 test("no card holds a fold: one panel shows the call of the maker or team chosen", async ({ page }) => {
   await page.goto("/brands.html");
   await expect(page.getByTestId("maker-ostrel")).toBeVisible();

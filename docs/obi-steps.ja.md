@@ -37,4 +37,4 @@ console.log(obiStep(6, { accent: "#7a4a24" }).includes("#7a4a24")); // true
 console.log(renderEmblem("gear:obi-step-3", { tint: "#1456b6" }).includes("#1456b6")); // true
 ```
 
-どの手順も、ほかの柔道衣と同じように回転し、どの角度でも枠からはみ出しません。結ぶ順序は、作者が参考にした手順図に従っています（[参考資料](references.md#judo-and-karate-suits-and-belts)）。IJF の規則が求めるのは、結び目が「正しくしっかり結ばれている」ことと、帯の先が結び目から 20〜30 cm であることだけです。
+どの手順も、ほかの柔道衣と同じように回転し、どの角度でも枠からはみ出しません。結ぶ順序は、[参考資料](references.md#judo-and-karate-suits-and-belts)で説明している手順図に従っています。IJF の規則が求めるのは、結び目が「正しくしっかり結ばれている」ことと、帯の先が結び目から 20〜30 cm であることだけです。
