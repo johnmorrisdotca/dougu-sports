@@ -10,6 +10,10 @@ export { AWARD_IDS, BALL_IDS, CREST_IDS, CREST_SHAPES, EMBLEM_ALIASES, EMBLEM_FO
 export type { AwardId, BallId, CrestId, CrestShape, EmblemGroup, EmblemId, GearId, JapaneseId, MedalId, MedalKind, PennantId, PuckId, SportEmblemId, SportName, TrophyId } from "./emblems/emblem.ids.ts";
 export { EMBLEM_INK, EMBLEM_PAGE, EMBLEM_STYLES, METALS } from "./emblems/emblem.core.ts";
 export type { Emblem, EmblemKind, EmblemLocale, EmblemOptions, EmblemSource, EmblemStyle, EmblemTheme, FrameOptions } from "./emblems/emblem.core.ts";
+export { TAGS, emblemTagCounts, emblemTags } from "./emblems/emblem.tags.ts";
+export type { EmblemTag } from "./emblems/emblem.tags.ts";
+export { findEmblems } from "./emblems/emblem.find.ts";
+export type { FindOptions } from "./emblems/emblem.find.ts";
 export { lineup } from "./emblems/ball/ball.index.ts";
 export type { LineupOptions } from "./emblems/ball/ball.index.ts";
 export type { Backnumber, PieceSize } from "./emblems/ball/ball.core.ts";
