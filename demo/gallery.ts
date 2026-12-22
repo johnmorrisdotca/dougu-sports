@@ -31,9 +31,11 @@ $("sections").innerHTML = sections
 
 function filter() {
   const words = $<HTMLInputElement>("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+  // Beside the words on the card: the names of the kinds, in either language.
+  const found = new Set<string>(words.length === 0 ? [] : D.findEmblems(words.join(" ")));
   let shown = 0;
   for (const li of document.querySelectorAll<HTMLElement>(".cards li")) {
-    const match = words.every((w) => (li.dataset.text ?? "").includes(w));
+    const match = found.has(li.dataset.id ?? "") || words.every((w) => (li.dataset.text ?? "").includes(w));
     li.hidden = !match;
     if (match) shown++;
   }

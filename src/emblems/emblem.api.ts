@@ -6,6 +6,7 @@ import { BALL_IDS, CREST_SHAPES, EMBLEM_ALIASES, EMBLEM_IDS, PUCK_IDS, type Ball
 import type { PieceSize } from "./ball/ball.core.ts";
 import { EMBLEM_DESCRIPTIONS, type EmblemDescription } from "./emblem.descriptions.ts";
 import { EMBLEM_TABLE } from "./emblem.registry.ts";
+import { emblemTags, type EmblemTag } from "./emblem.tags.ts";
 
 /**
  * What can name an emblem: an id, a short name (`"cup"` for `"trophy:cup"`), either with a style (`"trophy:cup/line"`), or the emblem itself.
@@ -206,10 +207,12 @@ export interface EmblemInfo {
   size?: PieceSize;
   /** What is drawn, in more words than the short name (which is the accessible name), for the docs and a gallery; not every emblem has one. */
   description?: EmblemDescription;
+  /** The kinds it is, broader kinds included (`TAGS` names them). */
+  tags: readonly EmblemTag[];
 }
 
 /**
- * The names, source and kind of an emblem.
+ * The names, source, kind and tags of an emblem.
  * @param id - An emblem id, such as `ball:soccer`.
  * @returns The emblem's id, names, source and kind, with its official size and description where it has them.
  * @example
@@ -223,7 +226,7 @@ export function emblemInfo(id: EmblemId): EmblemInfo {
   const e = EMBLEM_TABLE[id];
   const size = (e as { size?: PieceSize }).size;
   const description = EMBLEM_DESCRIPTIONS[id];
-  return { id, en: e.en, ja: e.ja, fr: e.fr, source: e.source, kind: e.kind, ...(size === undefined ? {} : { size }), ...(description === undefined ? {} : { description }) };
+  return { id, en: e.en, ja: e.ja, fr: e.fr, source: e.source, kind: e.kind, ...(size === undefined ? {} : { size }), ...(description === undefined ? {} : { description }), tags: emblemTags(id) };
 }
 
 /**

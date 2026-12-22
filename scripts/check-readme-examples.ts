@@ -1,9 +1,9 @@
-// Runs the examples of the README and of every page of docs/ (`pnpm test:readme`, after a build). Every fenced `js` block is
+// Runs the examples of the README, of every page of docs/ and of every guide (`pnpm test:readme`, after a build). Every fenced `js` block is
 // written to its own file under .readme-examples/, which imports the package by its name exactly as a reader would (the package
 // names itself through its `exports`, so this is the built package in this checkout), and run. A block's `console.log(x); // 4`
 // says what it prints, and the comment lines that end a block say what the block printed: both are compared with the output.
 // Flags on the fence: `no-run` does not run the block, `no-check` skips it (an excerpt). Every export of the package must be
-// named in the README. A block that fails is named by its page and line.
+// named in the README, the API guide or the gallery. A block that fails is named by its page and line.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -17,6 +17,7 @@ mkdirSync(work, { recursive: true });
 
 const pages: [string, string][] = [["README.md", readFileSync(join(root, "README.md"), "utf8")]];
 for (const name of readdirSync(join(root, "docs")).filter((n) => n.endsWith(".md"))) pages.push([`docs/${name}`, readFileSync(join(root, "docs", name), "utf8")]);
+for (const folder of ["docs/guides", "docs/guides/ja"]) for (const name of readdirSync(join(root, folder)).filter((n) => n.endsWith(".md"))) pages.push([`${folder}/${name}`, readFileSync(join(root, folder, name), "utf8")]);
 
 let failed = 0;
 let ran = 0;
@@ -63,8 +64,8 @@ for (const [file, text] of pages) {
 }
 console.log(`${ran} examples run, ${failed} failed`);
 
-// Every export of the package is in the README.
-const readme = pages[0][1];
+// Every export of the package is in the README or the API guide.
+const readme = pages[0][1] + readFileSync(join(root, "docs", "guides", "api-and-theming.md"), "utf8");
 const lib = (await import(new URL("../dist/index.js", import.meta.url).href)) as Record<string, { id?: string } | undefined> & { EMBLEM_IDS: readonly string[] };
 // An emblem's constant (`TROPHY_HOCKEY_CUP`) is not named one by one in docs/gallery.md: each gallery page states the rule once (the id in capitals, `:` and `-` made `_`) and names the one id that breaks it. So an
 // export that is an emblem is covered when the rule gives its name, or when the gallery names it; the rest of the exports are named in the README.
@@ -75,6 +76,6 @@ const byGallery = (name: string) => (rule && lib.EMBLEM_IDS.includes(lib[name]?.
 const missing = Object.keys(lib).filter((name) => !readme.includes(`\`${name}`) && !new RegExp(`\\b${name}\\b`).test(readme) && !byGallery(name));
 if (missing.length > 0) {
   failed++;
-  console.error(`FAIL neither the README nor docs/gallery.md names these exports: ${missing.join(", ")}`);
-} else console.log(`ok   the README, or the gallery's rule for an emblem's constant, names every export (${Object.keys(lib).length})`);
+  console.error(`FAIL neither the README, the API guide nor docs/gallery.md names these exports: ${missing.join(", ")}`);
+} else console.log(`ok   the README, the API guide or the gallery's rule for an emblem's constant, names every export (${Object.keys(lib).length})`);
 process.exit(failed > 0 ? 1 : 0);
