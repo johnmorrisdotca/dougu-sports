@@ -18,6 +18,7 @@ description: Every function, value, option and type, and how emblems take colour
 | `lineup(ids, options?)` | Several balls side by side, at their true relative sizes (or all as large as the largest) |
 | `emblemFrame(ref, options?)` | An emblem turned by `yaw` and `pitch` degrees (and `roll` for a ball) |
 | `bindTurn(element, ref, options?)` | Draws an emblem (the emblem itself, or its id) into an element and lets a drag, the arrow keys, Space or a clock turn it; returns a controller with `angles`, `playing`, `turnable`, `ready`, `setAngles`, `update`, `play`, `pause`, `togglePlay` and `destroy` |
+| `turnDirection(value)` | The check the turning direction goes through: anything but `"clockwise"` is `"counterclockwise"` |
 | `emblemDataUri(ref, options?)` | An emblem as a `data:image/svg+xml;utf8,…` address for an `<img>`, a CSS background or a canvas, with the ink made a colour (`color`, or the theme's) |
 | `emblemSprite(ids, options?)` | A hidden sheet of `<symbol>`s with unique ids, and `use(id, { size, class, title })` for the markup of each use |
 | `sportEquipment(sport)` | The ball, gear, trophy and medal of a sport, as ids of the registry |
@@ -40,6 +41,9 @@ description: Every function, value, option and type, and how emblems take colour
 | `obiStep(step, options?)`, `GEAR_OBI_STEP_1` to `GEAR_OBI_STEP_6`, `ObiStep` | One of the six steps of tying the judo belt, 1 to 6: the jacket in close-up with the belt at that stage and a red step number ([docs/obi-steps.md](../obi-steps.md), [日本語](../obi-steps.ja.md)); `tint` is the jacket and `accent` the belt |
 | `JUDOGI_WHITE`, `JUDOGI_BLUE` | The two colours the IJF allows a judogi to be ([docs/japanese-sports.md](../japanese-sports.md)) |
 | `findEmblems(query, options?)`, `emblemTags(id)`, `emblemTagCounts(ids?)`, `TAGS` | Emblems by kind or name, the kinds of one, how many there are of each, and the kinds themselves ([docs/tags.md](../tags.md), [日本語](../tags.ja.md)) |
+| `NAMED_TROPHIES`, `namedTrophy(id)` | The trophies that stand for one real trophy: what each honours, when it was first given and what the drawing was measured on ([famous trophies](../famous-trophies.md)) |
+| `emblemEmbedCode(ref, options?)` | The text that puts an emblem in a page: tag, iframe, ES module, image address and SVG |
+| `printed(ball)` | A ball taken from its own module, made able to take a print |
 | `EMBLEM_DESCRIPTIONS` | The longer description of an emblem, in English, Japanese and French; `emblemInfo(id).description` is the one of an id |
 | `EMBLEM_STYLES`, `EMBLEM_INK`, `EMBLEM_PAGE`, `METALS` | The styles, the ink and page colours the themes use, and the metals |
 | `VERSION` | The package's version |

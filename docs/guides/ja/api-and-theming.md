@@ -18,6 +18,7 @@ description: すべての関数、値、オプション、型と、色のつき�
 | `lineup(ids, options?)` | 複数のボールを、実際の大きさの比で（またはすべて最大の大きさで）横に並べます |
 | `emblemFrame(ref, options?)` | `yaw` と `pitch` の角度（ボールは `roll` も）で回したエンブレム |
 | `bindTurn(element, ref, options?)` | エンブレム（そのもの、または id）を要素に描き、ドラッグ、矢印キー、スペースキー、時間で回せるようにします。`angles`、`playing`、`turnable`、`ready`、`setAngles`、`update`、`play`、`pause`、`togglePlay`、`destroy` を持つ操作用オブジェクトを返します |
+| `turnDirection(value)` | 回る向きの指定を確かめます。`"clockwise"` 以外は `"counterclockwise"` です |
 | `emblemDataUri(ref, options?)` | `<img>`、CSS の背景、キャンバス用の `data:image/svg+xml;utf8,…` アドレス。線の色は具体的な色（`color`、またはテーマの色）にします |
 | `emblemSprite(ids, options?)` | 一意の id を持つ `<symbol>` をまとめた非表示のシートと、使うたびのマークアップを返す `use(id, { size, class, title })` |
 | `sportEquipment(sport)` | 競技のボール、用具、トロフィー、メダルを、一覧の id で返します |
@@ -40,6 +41,9 @@ description: すべての関数、値、オプション、型と、色のつき�
 | `obiStep(step, options?)`, `GEAR_OBI_STEP_1` to `GEAR_OBI_STEP_6`, `ObiStep` | 柔道の帯の結び方の6つの手順（1〜6）。上着の拡大図に、その段階の帯と赤い手順番号を描きます（[docs/obi-steps.ja.md](../../obi-steps.ja.md)）。`tint` は上着の色、`accent` は帯の色です |
 | `JUDOGI_WHITE`, `JUDOGI_BLUE` | IJF が柔道着に認めている2色（[docs/japanese-sports.ja.md](../../japanese-sports.ja.md)） |
 | `findEmblems(query, options?)`, `emblemTags(id)`, `emblemTagCounts(ids?)`, `TAGS` | 種類や名前でのエンブレム検索、1点の種類、種類ごとの数、種類の一覧（[docs/tags.ja.md](../../tags.ja.md)） |
+| `NAMED_TROPHIES`, `namedTrophy(id)` | 実在のトロフィーをもとにしたトロフィーの情報。何をたたえるか、最初に贈られた年、絵の寸法を測った資料です（[有名なトロフィー](../../famous-trophies.md)） |
+| `emblemEmbedCode(ref, options?)` | エンブレムをページに置くためのコード。タグ、iframe、ES モジュール、画像アドレス、SVG です |
+| `printed(ball)` | 単独のモジュールから読み込んだボールに、プリントできる機能を足します |
 | `EMBLEM_DESCRIPTIONS` | エンブレムの長めの説明（英語、日本語、フランス語）。`emblemInfo(id).description` は、その id の説明です |
 | `EMBLEM_STYLES`, `EMBLEM_INK`, `EMBLEM_PAGE`, `METALS` | スタイル、テーマが使う線の色とページの色、金属の色 |
 | `VERSION` | パッケージのバージョン |
