@@ -39,11 +39,11 @@ export const TAGS = [
   { id: "stick", en: "Stick", ja: "スティック", reading: "すてぃっく", fr: "Bâton", parent: "stick-and-bat", search: { en: ["sticks"], ja: ["競技用スティック"], fr: ["bâtons", "crosses"] } },
   { id: "bat", en: "Bat", ja: "バット", reading: "ばっと", fr: "Batte", parent: "stick-and-bat", search: { en: ["bats"], ja: ["打撃用バット"], fr: ["battes", "bâton de baseball"] } },
   { id: "racquet", en: "Racquet", ja: "ラケット", reading: "らけっと", fr: "Raquette", parent: "playing-gear", search: { en: ["racquets", "racket", "rackets", "paddle", "paddles"], ja: ["パドル"], fr: ["raquettes"] } },
-  { id: "footwear", en: "Footwear", ja: "靴", reading: "くつ", fr: "Chaussures", parent: "playing-gear", search: { en: ["shoes", "skate", "skates"], ja: ["シューズ", "スケート靴", "すけーとぐつ"], fr: ["patins"] } },
+  { id: "footwear", en: "Footwear", ja: "靴", reading: "くつ", fr: "Chaussures", parent: "playing-gear", search: { en: ["shoe", "shoes", "skate", "skates"], ja: ["シューズ", "スケート靴", "すけーとぐつ"], fr: ["patins"] } },
   { id: "protective-gear", en: "Protective gear", ja: "防具", reading: "ぼうぐ", fr: "Équipement de protection", parent: "playing-gear", search: { en: ["protective equipment", "protection"], ja: ["プロテクター"], fr: ["protections"] } },
   { id: "net", en: "Net", ja: "ネット", reading: "ねっと", fr: "Filet", parent: "playing-gear", search: { en: ["nets"], ja: ["網", "あみ"], fr: ["filets"] } },
   { id: "goal", en: "Goal or target", ja: "ゴール", reading: "ごーる", fr: "But ou cible", parent: "playing-gear", search: { en: ["goal", "goals", "target", "targets"], ja: ["的", "まと"], fr: ["but", "buts", "cible", "cibles"] } },
-  { id: "clothing", en: "Clothing", ja: "競技ウェア", reading: "きょうぎうぇあ", fr: "Tenue", parent: "playing-gear", search: { en: ["uniform", "uniforms", "sportswear", "apparel"], ja: ["ウェア", "道着", "どうぎ"], fr: ["tenues", "vêtements", "uniformes"] } },
+  { id: "clothing", en: "Clothing", ja: "競技ウェア", reading: "きょうぎうぇあ", fr: "Tenue", parent: "playing-gear", search: { en: ["uniform", "uniforms", "sportswear", "apparel"], ja: ["ウェア"], fr: ["tenues", "vêtements", "uniformes"] } },
 ] as const satisfies readonly TagDefinition[];
 
 type Definition = (typeof TAGS)[number];

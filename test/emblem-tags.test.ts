@@ -61,6 +61,9 @@ test("a broad or short word keeps to what it names", () => {
   for (const id of ["ball:shot", "ball:discus", "ball:shuttlecock-nylon", "ball:curling-stone", "ball:puck"] as const) assert.ok(!ball.includes(id), id);
   assert.ok(!findEmblems("bat").includes("gear:relay-baton"));
   assert.ok(!findEmblems("net").includes("ball:netball"));
+  assert.ok(findEmblems("gloves").includes("gear:boxing-glove"));
+  assert.ok(findEmblems("shoe").includes("gear:speed-skate"));
+  assert.ok(!findEmblems("どうぎ").includes("gear:baseball-cap"));
   assert.deepEqual(findEmblems("zzzx-no-such-kind"), []);
 });
 

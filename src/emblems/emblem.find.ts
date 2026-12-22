@@ -42,10 +42,10 @@ function wordsOf(id: EmblemId): { names: readonly string[]; text: string } {
   return { names, text: fold([id.slice(id.indexOf(":") + 1), emblem.en, emblem.ja, emblem.fr, trophy?.name ?? "", trophy?.sport ?? ""].join(" ")) };
 }
 
-/** Japanese is found inside a word, having no spaces. A short Latin word is a whole word or its plural, so that "bat" is no "baton"; a longer one may be the start of a word. */
+/** Japanese is found inside a word, having no spaces. A short Latin word is a whole word or its plural, so that "bat" is no "baton"; a longer one may be the start of a word, or the plural of one ("gloves" finds a glove). */
 function inText(text: string, word: string): boolean {
   if (JAPANESE.test(word)) return text.includes(word);
-  return text.split(" ").some((one) => (word.length > 3 ? one.startsWith(word) : one === word || one === `${word}s`));
+  return text.split(" ").some((one) => (word.length > 3 ? one.startsWith(word) || word === `${one}s` : one === word || one === `${word}s`));
 }
 
 /** The query as kinds and plain words: the longest run of words that names a kind is that kind, and each word left over is looked for in the emblem's own words. */
