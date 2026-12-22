@@ -35,4 +35,4 @@ description: エンブレムの種類、9つのグループ、42の競技、種�
 
 ## 種類から探す
 
-`findEmblems("防具")` のように、種類や名前でエンブレムを探せます。英語、日本語、フランス語が使えます。種類は `TAGS`、`emblemTags`、`emblemTagCounts` で分かります。[docs/tags.ja.md](../../tags.ja.md)（[日本語](../../tags.ja.md)）をご覧ください。
+`findEmblems("防具")` のように、種類や名前でエンブレムを探せます。英語、日本語、フランス語が使えます。種類は `TAGS`、`emblemTags`、`emblemTagCounts` で分かります。[docs/tags.ja.md](../../tags.ja.md)をご覧ください。

@@ -41,7 +41,7 @@ Trophies, medals, crests, sport icons, balls and gear, each one a function that 
 - **Scoreboards and brackets** that want a generic emblem for a team that has no logo, tinted in the team's colour.
   <br>**スコアボードやトーナメント表**。ロゴのないチームに、チームの色をつけた汎用のエンブレムを置けます。
 - **Anyone building a game or a card** who needs a ball or a piece of gear for a sport, in one style that matches the rest.
-  <br>**ゲームやカードを作る方**。競技のボールや用具が、ほかとそろった1つの画風でそろいます。
+  <br>**ゲームやカードを作る方**。競技のボールや用具を、ほかと同じ画風でそろえられます。
 - **Pages that care about weight**: one emblem is one module, 2 to 7 kB gzipped with the renderer for its kind (a medal about 4.5, a turning cup about 7, an icon 2 to 3.6), and the package declares a side effect only for the element registration.
   <br>**ページの軽さを大事にする方**。エンブレム1点が1モジュールです。種類ごとの描画処理を含めて gzip で 2〜7 kB です（メダルは約 4.5、回るカップは約 7、アイコンは 2〜3.6）。副作用があると宣言しているのは、要素の登録だけです。
 
@@ -194,7 +194,7 @@ More in [docs/turning.md](./docs/turning.md).
 
 `findEmblems("protective gear")` finds emblems by kind or name, in English, Japanese or French. `TAGS`, `emblemTags` and `emblemTagCounts` give the kinds: [docs/tags.md](./docs/tags.md) ([日本語](./docs/tags.ja.md)).
 
-`findEmblems("防具")` のように、種類や名前でエンブレムを探せます。英語、日本語、フランス語が使えます。種類は `TAGS`、`emblemTags`、`emblemTagCounts` で分かります。[docs/tags.ja.md](./docs/tags.ja.md)（[日本語](./docs/tags.ja.md)）をご覧ください。
+`findEmblems("防具")` のように、種類や名前でエンブレムを探せます。英語、日本語、フランス語が使えます。種類は `TAGS`、`emblemTags`、`emblemTagCounts` で分かります。[docs/tags.ja.md](./docs/tags.ja.md)をご覧ください。
 
 ## Guides / ガイド
 

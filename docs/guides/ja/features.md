@@ -61,7 +61,7 @@ description: Dougu Sports の中身を、トロフィー、ボール、用具の
 - **ボールの作り替え**。野球、ソフトボール、定番のサッカーボールには、`paint`（1色、または縫い目に沿って、もしくは半分ずつの2色。縫い目は見えたままです）、`decal`（自分の SVG や画像をロゴとして球面に貼り、ボールと一緒に回します）、`stamp`（小さな星の間の、縦長の太い文字。架空のサインも選べます）、`script`（独自の筆記体の単語）、`mark`（丸の中の1文字、または自分の SVG）が使えます。[docs/custom-balls.ja.md](../../custom-balls.ja.md) をご覧ください。このパッケージには他者のロゴは入っていません。ロゴやマークは、渡したものが使われます。
 - **タイトルは3つの言語**。`<title>` は英語、日本語、フランス語（`locale`）、好きな言葉（`title: "…"`）にできます。同じ内容の文章の隣に置くエンブレムでは省けます（`title: false`）。
 - **画像、スプライト、表彰台、ケースとして**。`<img>`、CSS の背景、キャンバスには `emblemDataUri`、同じエンブレムを50回軽く描くには `emblemSprite`、競技で使う道具を調べるには `sportEquipment`、結果やトロフィー棚には `podium` と `awardCase` があります。[docs/compose.ja.md](../../compose.ja.md) をご覧ください。
-- **1点が1モジュール**なので、バンドラーは読み込んだものだけを取り込みます。[プロジェクトで使う](installing.md)をご覧ください。
+- **1点が1モジュール**なので、バンドラーは読み込んだものだけを取り込みます。[エントリーポイントと入れ方](installing.md)をご覧ください。
 - **短い名前と補助関数**。`"cup"` は `"trophy:cup"`、`"trophy:cup/line"` は線画のスタイルです。`crest`、`medal`、`sportIcon`、`pennant` で、チームの紋章、メダル、競技のアイコン、優勝ペナントを描けます。
 - **名前のあるトロフィー**。実在の1つのトロフィーを表すものは、写真を測って（写し取らずに）とてもよく似せて描き、id に名前が入っています（`trophy:paterson-cup`）。`NAMED_TROPHIES` と `namedTrophy(id)` で、何をたたえる賞か、初めて贈られた時期、何を測って描いたかが分かります。どの絵にも文字、ロゴ、マークはありません。[有名なトロフィー](../../famous-trophies.ja.md)と [docs/likeness.ja.md](../../likeness.ja.md) をご覧ください。
 - **型のある id**。`EmblemId` は `award:*`、`trophy:*`、`medal:*`、`crest:*`、`ball:*`、`gear:*`、`sport:*`、`pennant:*` の id をまとめた型です。
@@ -82,4 +82,4 @@ description: Dougu Sports の中身を、トロフィー、ボール、用具の
 
 *7つの角度に回した様子*
 
-すべてのエンブレムは、両方のスタイルの id とコピーボタンつきで[ギャラリーページ](https://johnmorrisdotca.github.io/dougu-sports/gallery.html)に並んでいます。名前、種類、描き手、説明を文章にした同じ一覧が [docs/gallery.ja.md](../../gallery.ja.md)（[日本語](../../gallery.ja.md)）で、ビルドしたパッケージから作っています。絵の描き方は [docs/emblems.ja.md](../../emblems.ja.md) にあります。
+すべてのエンブレムは、両方のスタイルの id とコピーボタンつきで[ギャラリーページ](https://johnmorrisdotca.github.io/dougu-sports/gallery.html)に並んでいます。名前、種類、描き手、説明を文章にした同じ一覧が [docs/gallery.ja.md](../../gallery.ja.md) で、ビルドしたパッケージから作っています。絵の描き方は [docs/emblems.ja.md](../../emblems.ja.md) にあります。

@@ -30,16 +30,16 @@ description: すべての関数、値、オプション、型と、色のつき�
 | `emblemInfo(id)`, `emblemName(id, language?)`, `emblemModel(id)` | エンブレムの情報。短い名前（読み上げ用の名前でもあります）、種類、描き手、あるものは長めの `description`、絵の元データ |
 | `EMBLEMS` | すべてのエンブレムを、金属風、64ピクセルのマークアップにしたもの（id で引きます） |
 | `EMBLEM_TABLE` | すべてのエンブレムのオブジェクト（id で引きます） |
-| `TROPHY_HOCKEY_CUP`, `MEDAL_GOLD`, `CREST_SHIELD`, `SPORT_NHL`, `BALL_SOCCER`, `GEAR_HURLEY`... | エンブレムごとの定数。名前は id を大文字にしたものです（`trophy:hockey-cup`）。[docs/gallery.ja.md](../../gallery.ja.md)（[日本語](../../gallery.ja.md)）に全エンブレムと、定数の名前の決まり、1点だけを読み込むモジュールがあります |
+| `TROPHY_HOCKEY_CUP`, `MEDAL_GOLD`, `CREST_SHIELD`, `SPORT_NHL`, `BALL_SOCCER`, `GEAR_HURLEY`... | エンブレムごとの定数。名前は id を大文字にしたものです（`trophy:hockey-cup`）。[docs/gallery.ja.md](../../gallery.ja.md) に全エンブレムと、定数の名前の決まり、1点だけを読み込むモジュールがあります |
 | `EMBLEM_IDS`, `EMBLEM_GROUPS`, `EMBLEM_FOLDERS`, `EMBLEM_ALIASES`, `RENAMED_IDS` | すべての id、グループ、グループごとの絵のフォルダー、短い名前（`cup` は `trophy:cup`）、名前が変わっても使える古い id |
 | `AWARD_IDS`, `TROPHY_IDS`, `MEDAL_IDS`, `CREST_IDS`, `BALL_IDS`, `PUCK_IDS`, `GEAR_IDS`, `SPORT_IDS`, `PENNANT_IDS` | グループごとの id |
 | `MEDAL_KINDS`, `CREST_SHAPES` | メダルの種類と紋章の形 |
 | `SPORT_NAMES` | 42の競技 |
 | `JAPANESE_IDS` | 日本の競技と武道の id をまとめたもの。相撲、剣道、柔道、弓道、空手と、そのトロフィーと用具です（[docs/japanese-sports.ja.md](../../japanese-sports.ja.md)） |
 | `OBI_RANKS`, `obi(rank, options?)` | `white` から `red` までの帯の色（級、黒帯、紅白帯、赤帯）と、段級の帯、または2つの段級の帯（2色の帯）の絵。`women: true` は女子の黒帯の白線です |
-| `obiStep(step, options?)`, `GEAR_OBI_STEP_1` to `GEAR_OBI_STEP_6`, `ObiStep` | 柔道の帯の結び方の6つの手順（1〜6）。上着の拡大図に、その段階の帯と赤い手順番号を描きます（[docs/obi-steps.ja.md](../../obi-steps.ja.md)、[日本語](../../obi-steps.ja.md)）。`tint` は上着の色、`accent` は帯の色です |
+| `obiStep(step, options?)`, `GEAR_OBI_STEP_1` to `GEAR_OBI_STEP_6`, `ObiStep` | 柔道の帯の結び方の6つの手順（1〜6）。上着の拡大図に、その段階の帯と赤い手順番号を描きます（[docs/obi-steps.ja.md](../../obi-steps.ja.md)）。`tint` は上着の色、`accent` は帯の色です |
 | `JUDOGI_WHITE`, `JUDOGI_BLUE` | IJF が柔道着に認めている2色（[docs/japanese-sports.ja.md](../../japanese-sports.ja.md)） |
-| `findEmblems(query, options?)`, `emblemTags(id)`, `emblemTagCounts(ids?)`, `TAGS` | 種類や名前でのエンブレム検索、1点の種類、種類ごとの数、種類の一覧（[docs/tags.ja.md](../../tags.ja.md)、[日本語](../../tags.ja.md)） |
+| `findEmblems(query, options?)`, `emblemTags(id)`, `emblemTagCounts(ids?)`, `TAGS` | 種類や名前でのエンブレム検索、1点の種類、種類ごとの数、種類の一覧（[docs/tags.ja.md](../../tags.ja.md)） |
 | `EMBLEM_DESCRIPTIONS` | エンブレムの長めの説明（英語、日本語、フランス語）。`emblemInfo(id).description` は、その id の説明です |
 | `EMBLEM_STYLES`, `EMBLEM_INK`, `EMBLEM_PAGE`, `METALS` | スタイル、テーマが使う線の色とページの色、金属の色 |
 | `VERSION` | パッケージのバージョン |
@@ -62,7 +62,7 @@ description: すべての関数、値、オプション、型と、色のつき�
 | `backnumber` | `gear:judogi-back` と `gear:judogi-blue-back` の `{ name, code, band }`。大文字の姓、国内オリンピック委員会の3文字、帯の色 `"blue"`、`"gold"`、`"red"`（[docs/judogi-back.ja.md](../../judogi-back.ja.md)） | `TANAKA`、`JPN`、青 |
 | `numberColor` | ペナントの文字の色 | 縫い目の色 |
 | `view` | `"front"` か `"back"`。静止時に描くペナントの面 | `"front"` |
-| `locale` | `"en"`, `"ja"`。`<title>` の言語 | `"en"` |
+| `locale` | `"en"`, `"ja"`, `"fr"`。`<title>` の言語 | `"en"` |
 | `title` | 文字列（エスケープして `<title>` にします）、または `false`（`<title>` なしで `aria-hidden="true"`） | エンブレムの名前 |
 | `yaw`, `pitch`, `roll`（回すときだけ。`roll` はボール） | 静止時からの角度（度） | `0` |
 

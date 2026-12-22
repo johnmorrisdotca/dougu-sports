@@ -62,7 +62,7 @@ description: Every function, value, option and type, and how emblems take colour
 | `backnumber` | `{ name, code, band }` for `gear:judogi-back` and `gear:judogi-blue-back`: the family name in capitals, the three letters of the National Olympic Committee, and `"blue"`, `"gold"` or `"red"` for the band ([docs/judogi-back.md](../judogi-back.md)) | `TANAKA`, `JPN`, blue |
 | `numberColor` | The colour of a pennant's lettering | the stitching's colour |
 | `view` | `"front"` or `"back"`: which side of a pennant is drawn at rest | `"front"` |
-| `locale` | `"en"`, `"ja"`: the language of the `<title>` | `"en"` |
+| `locale` | `"en"`, `"ja"`, `"fr"`: the language of the `<title>` | `"en"` |
 | `title` | A string (written, escaped, as the `<title>`) or `false` (no `<title>`, and `aria-hidden="true"`) | the emblem's name |
 | `yaw`, `pitch`, `roll` (turning only; `roll` for a ball) | Degrees from the resting view | `0` |
 
