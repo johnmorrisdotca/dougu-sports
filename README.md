@@ -552,6 +552,10 @@ An emblem is a small object: `id`, `en` and `ja` names, a `source` (who drew it)
 
 The forty-two sports the ball, gear and sport emblems are made for are `SPORT_NAMES` (the five Japanese ones, sumo, kendo, judo, kyudo and karate, have a pictogram and their gear, and no ball; the four combat sports, MMA, boxing, wrestling and professional wrestling, have a pictogram and a piece of gear): NFL, CFL, IFAF, NHL, NBA, MLB, soccer, curling, tennis, volleyball, badminton, pickleball, table tennis, padel, squash, racquetball, sepak takraw, teqball, roundnet, netball, swimming, water polo, diving, artistic swimming, lacrosse, rugby, Australian football, Gaelic games, cricket, field hockey, handball, athletics, skating, sumo, kendo, judo, kyudo, karate, MMA, boxing, wrestling and professional wrestling. How the trophies are drawn, and what each stands for, is in [docs/emblems.md](./docs/emblems.md); the balls and the gear are described in [src/emblems/README.md](./src/emblems/README.md).
 
+## Find by kind
+
+`findEmblems("protective gear")` finds emblems by kind or name, in English, Japanese or French. `TAGS`, `emblemTags` and `emblemTagCounts` give the kinds: [docs/tags.md](./docs/tags.md) ([日本語](./docs/tags.ja.md)).
+
 ## API
 
 | Function or value | What it does |
