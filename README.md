@@ -590,6 +590,7 @@ The forty-two sports the ball, gear and sport emblems are made for are `SPORT_NA
 | `OBI_RANKS`, `obi(rank, options?)` | The colours of a belt from `white` to `red` (the kyu, black, the red-and-white belt, red), and the belt of a rank, or of a pair of ranks (a two-colour belt), drawn; `women: true` is the white stripe of the women's black belt |
 | `obiStep(step, options?)`, `GEAR_OBI_STEP_1` to `GEAR_OBI_STEP_6`, `ObiStep` | One of the six steps of tying the judo belt, 1 to 6: the jacket in close-up with the belt at that stage and a red step number ([docs/obi-steps.md](./docs/obi-steps.md), [日本語](./docs/obi-steps.ja.md)); `tint` is the jacket and `accent` the belt |
 | `JUDOGI_WHITE`, `JUDOGI_BLUE` | The two colours the IJF allows a judogi to be ([docs/japanese-sports.md](./docs/japanese-sports.md)) |
+| `findEmblems(query, options?)`, `emblemTags(id)`, `emblemTagCounts(ids?)`, `TAGS` | Emblems by kind or name, the kinds of one, how many there are of each, and the kinds themselves ([docs/tags.md](./docs/tags.md), [日本語](./docs/tags.ja.md)) |
 | `EMBLEM_DESCRIPTIONS` | The longer description of an emblem, in English, Japanese and French; `emblemInfo(id).description` is the one of an id |
 | `EMBLEM_STYLES`, `EMBLEM_INK`, `EMBLEM_PAGE`, `METALS` | The styles, the ink and page colours the themes use, and the metals |
 | `VERSION` | The package's version |
