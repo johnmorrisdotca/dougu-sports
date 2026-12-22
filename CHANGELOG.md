@@ -6,7 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
 - Every emblem has tags by kind: `findEmblems` searches by kind or name in English, Japanese and French, `TAGS`, `emblemTags` and `emblemTagCounts` give the kinds, and `emblemInfo` carries `tags`.
+- The README is a short front page in English and Japanese, and the detail is in guides in both languages.
 
 ## [1.2.0] - 2026-12-15
 
