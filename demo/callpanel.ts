@@ -1,5 +1,5 @@
-// One panel that shows the call of the card whose "Show the call" button was pressed, in place of a fold in every card (the owner, 2026-11-02:
-// no long pages of fold-open sections). It sits at the bottom of the window, over the page, so the card pressed stays in sight beside its
+// One panel shows the call for the selected card, so the page stays short even with many cards.
+// It sits at the bottom of the window, over the page, so the selected card stays in sight beside its
 // call, and it closes with its button or Escape. It is made here, so a page only needs `showCalls()` once and `refreshCall()` after each draw.
 
 let panel: HTMLElement | undefined;

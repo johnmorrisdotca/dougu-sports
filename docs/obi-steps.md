@@ -37,4 +37,4 @@ console.log(obiStep(6, { accent: "#7a4a24" }).includes("#7a4a24")); // true
 console.log(renderEmblem("gear:obi-step-3", { tint: "#1456b6" }).includes("#1456b6")); // true
 ```
 
-Each step turns like the other suits and fits its box at every angle. The tying order is the one the owner's reference diagrams show (see [the references](references.md#judo-and-karate-suits-and-belts)); the IJF's rule for the finished belt is only that the knot is "correctly and tightly made", with the tips 20 to 30 cm from it.
+Each step turns like the other suits and fits its box at every angle. The tying order follows the diagrams described in [the references](references.md#judo-and-karate-suits-and-belts). The IJF's rule for the finished belt is only that the knot is "correctly and tightly made", with the tips 20 to 30 cm from it.
