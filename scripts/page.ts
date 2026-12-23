@@ -6,11 +6,39 @@ import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import type { Plugin } from "esbuild";
 
+import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
 
 const id = "dougu-sports";
-const TITLE = "Dougu Sports 道具: sports emblems as SVG";
-const DESCRIPTION = "Trophies, medals, crests, and the ball and gear of every sport as SVG strings, in metal, line or flat colour, light and dark, with optional 3D turning. Zero dependencies.";
+const NOTICE = "https://github.com/johnmorrisdotca/dougu-sports/blob/main/NOTICE.md";
+
+const NAME = "Dougu Sports 道具";
+const NAME_JA = "道具 Dougu Sports";
+const frameText = (what: string, description: string, whatJa: string, descriptionJa: string) => ({ en: { name: NAME, what, description }, ja: { name: NAME_JA, what: whatJa, description: descriptionJa } });
+
+/** What each page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words. */
+const FRAME_TEXTS = {
+  index: frameText(
+    "sports emblems as SVG",
+    "Trophies, medals, crests, and the ball and gear of every sport as SVG strings, in metal, line or flat colour, light and dark, with optional 3D turning. Zero dependencies.",
+    "SVGのスポーツエンブレム",
+    "トロフィー、メダル、紋章、さまざまなスポーツのボールと用具をSVGで描きます。金属調、線画、単色を選べ、明るい配色と暗い配色があり、立体的に回すこともできます。依存パッケージはありません。",
+  ),
+  gallery: frameText("every emblem", "Every emblem of Dougu Sports in each style, and turned, with its id and a button that copies it.", "エンブレム一覧", "Dougu Sportsのすべてのエンブレムを、各スタイルと回した向きで表示します。IDと、それをコピーするボタンが付いています。"),
+  compose: frameText("podium, award case and sprites", "A podium, an award case, sprite sheets, data addresses and a sport's equipment, drawn from Dougu Sports.", "表彰台、トロフィーケース、スプライト", "表彰台、トロフィーケース、スプライトシート、データURL、競技の用具をDougu Sportsで描きます。"),
+  brands: frameText("made-up logos", "Twelve made-up maker marks and ten made-up team logos as SVG: each as a mark alone or with its name, in colour and in one colour, light and dark, on a ball and in a drawing.", "架空のロゴ", "架空のメーカーのマーク12種類と架空のチームのロゴ10種類をSVGで表示します。マークだけでも名前つきでも、カラーでも単色でも描け、ボールや図の中にも入れられます。"),
+  builder: frameText("build an emblem", "Choose a group and an emblem, its look, size, theme and tint, see it, and copy the code that puts it in a page: the tag, an iframe, a module, an image address or the SVG.", "エンブレムを作る", "分類とエンブレムを選び、見た目、大きさ、テーマ、色を決めて確かめ、ページに入れるコード（タグ、iframe、モジュール、画像のアドレス、SVG）をコピーできます。"),
+};
+
+const ART = {
+  en: "Every emblem is drawn for this package (MIT). No league's, team's or maker's mark is in any emblem.",
+  ja: "エンブレムはすべてこのパッケージで描いたものです（MIT）。リーグ、チーム、メーカーのマークは入っていません。",
+};
+const ART_AND_FLAGS = { en: `${ART.en} The demo's flags are from Hata (public domain).`, ja: `${ART.ja}デモの国旗はHataのものです（パブリックドメイン）。` };
+const MADE_UP = {
+  en: "Every mark and logo is made up for this package (MIT). None is a real company's or club's.",
+  ja: "マークとロゴはすべてこのパッケージのために作った架空のものです（MIT）。実在の会社やクラブのものはありません。",
+};
 
 /** The words the shared header and footer say for this page, in both languages. The playground below them is English. */
 const WORDS = {
@@ -57,21 +85,36 @@ const WORDS = {
 };
 
 /** A page's text with the family's blocks put in where its comments say. */
-function withFamily(html: string, { title, description }: { title: string; description: string }) {
+function withFamily(html: string, texts: (typeof FRAME_TEXTS)[keyof typeof FRAME_TEXTS], credits: { en: string; ja: string }) {
   return html
-    .replace("<!--family:head-->", familyHead({ id, title, description }))
+    .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
+    .replace("<!--frame:credits-->", pageCreditsHtml(credits, { href: NOTICE }))
+    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en), description: texts.en.description }))
     .replace("<!--family:header-->", familyHeader({ id }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
-      (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module">import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
+      (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module">import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
     );
 }
 
 /** demo/index.html, the playground. */
 export function renderIndex() {
-  return withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), { title: TITLE, description: DESCRIPTION });
+  return withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), FRAME_TEXTS.index, ART_AND_FLAGS);
+}
+
+/** demo/builder.html with its head, header line and credits. */
+export function renderBuilder() {
+  return readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8")
+    .replace("<!--frame:head-->", pageHeadHtml(FRAME_TEXTS.builder))
+    .replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS.builder, { meta: true }))
+    .replace("<!--frame:credits-->", pageCreditsHtml(ART, { href: NOTICE }));
+}
+
+/** demo/embed.html with its small credit line. */
+export function renderEmbed() {
+  return readFileSync(new URL("../demo/embed.html", import.meta.url), "utf8").replace("<!--frame:credits-->", pageCreditsHtml({ en: "Drawn by Dougu Sports (MIT)", ja: "描画：Dougu Sports（MIT）" }, { embed: true, href: NOTICE }));
 }
 
 /**
@@ -87,7 +130,8 @@ export async function renderGallery() {
     .join(" ");
   const body = `<main>
 <!--family:header-->
-<p class="note"><a href="./">Back to the playground</a>. Every emblem in the package, in each style and turned, with its id and a button that copies it. The pictures are drawn in your browser from <code>dist/index.js</code>; the same list as text is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p>
+<!--frame:header-->
+<p class="note">Every emblem in the package, in each style and turned, with its id and a button that copies it. The pictures are drawn in your browser from <code>dist/index.js</code>; the same list as text is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p>
 <div class="finder">
   <label class="fam-label" for="find">Find</label>
   <input class="fam-field" id="find" type="search" placeholder="hockey, medal, crest:shield" autocomplete="off" data-testid="find" />
@@ -96,18 +140,20 @@ export async function renderGallery() {
 <nav class="chips" aria-label="Groups">${nav}</nav>
 <div id="sections"><noscript><p>The gallery is drawn by a script. The list of every id, as text, is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p></noscript></div>
 <!--family:unreviewed-->
+<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts gallery.js-->`;
   const html = `<!doctype html>\n<html lang="en">\n<head>\n  <!--family:head-->\n  <link rel="stylesheet" href="family.css" />\n  <link rel="stylesheet" href="demo.css" />\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
-  return withFamily(html, { title: "Gallery · Dougu Sports 道具", description: "Every emblem of Dougu Sports in each style, and turned, with its id and a button that copies it." });
+  return withFamily(html, FRAME_TEXTS.gallery, ART);
 }
 
 /** The page for the composing functions: the podium, the award case, a sprite sheet, a data address and a sport's equipment, drawn in the browser from the built package. */
 export function renderCompose() {
   const body = `<main>
 <!--family:header-->
-<p class="note"><a href="./">Back to the playground</a>. The podium, the award case, sprite sheets, data addresses and a sport's equipment, each drawn in your browser from <code>dist/index.js</code>, with the call that made it and a button that copies it.</p>
+<!--frame:header-->
+<p class="note">The podium, the award case, sprite sheets, data addresses and a sport's equipment, each drawn in your browser from <code>dist/index.js</code>, with the call that made it and a button that copies it.</p>
 <div class="fam-panel controls">
   <div class="fam-row"><span class="fam-label">Look</span>
     <div class="fam-seg" role="group" aria-label="Look" id="look" data-testid="look"><button type="button" data-value="inherit">Page</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
@@ -116,18 +162,20 @@ export function renderCompose() {
 </div>
 <div class="compose-grid" id="cards"></div>
 <!--family:unreviewed-->
+<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts compose.js-->`;
   const html = `<!doctype html>\n<html lang="en">\n<head>\n  <!--family:head-->\n  <link rel="stylesheet" href="family.css" />\n  <link rel="stylesheet" href="demo.css" />\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
-  return withFamily(html, { title: "Podium, award case and sprites · Dougu Sports 道具", description: "A podium, an award case, sprite sheets, data addresses and a sport's equipment, drawn from Dougu Sports." });
+  return withFamily(html, FRAME_TEXTS.compose, ART_AND_FLAGS);
 }
 
 /** The contact sheet of the fictional maker marks and team logos: every one in its colours, in one colour, small, with its note, on a ball and on a shirt, drawn in the browser from the built package. */
 export function renderBrands() {
   const body = `<main>
 <!--family:header-->
-<p class="note"><strong data-testid="draft">Draft designs</strong>: experimental and temporary, the logos will change. <a href="./">Back to the playground</a>. Twelve made-up makers of balls and gear and ten made-up teams, as SVG. Each mark stands alone; the name is optional. Every one is drawn here from <code>dist/brands-entry.js</code>, with the call that made it. Nothing on this page is a real company's or club's mark.</p>
+<!--frame:header-->
+<p class="note"><strong data-testid="draft">Draft designs</strong>: experimental and temporary, the logos will change. Twelve made-up makers of balls and gear and ten made-up teams, as SVG. Each mark stands alone; the name is optional. Every one is drawn here from <code>dist/brands-entry.js</code>, with the call that made it. Nothing on this page is a real company's or club's mark.</p>
 <div class="fam-panel controls" id="brand-controls">
   <div class="fam-row"><span class="fam-label">Look</span>
     <div class="fam-seg" role="group" aria-label="Look" id="look" data-testid="look"><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
@@ -149,11 +197,12 @@ export function renderBrands() {
 <p class="fam-fine">The logo as a group to place inside another SVG: here a plain T-shirt shape, drawn by this page, with a maker on the chest and a team on the sleeve.</p>
 <div class="brand-shirts" id="shirts" data-testid="shirts"></div>
 <!--family:unreviewed-->
+<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts brands.js-->`;
   const html = `<!doctype html>\n<html lang="en">\n<head>\n  <!--family:head-->\n  <link rel="stylesheet" href="family.css" />\n  <link rel="stylesheet" href="demo.css" />\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
-  return withFamily(html, { title: "Fictional logos · Dougu Sports 道具", description: "Twelve made-up maker marks and ten made-up team logos as SVG: each as a mark alone or with its name, in colour and in one colour, light and dark, on a ball and in a drawing." });
+  return withFamily(html, FRAME_TEXTS.brands, MADE_UP);
 }
 
 /** The scripts of the demo's pages: demo/<name>.ts, served and published as <name>.js. */

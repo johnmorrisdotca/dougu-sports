@@ -27,7 +27,6 @@ details > pre { margin: 0; padding: 0 14px 14px; overflow-x: auto; font-family: 
 .cards .turns { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .cards figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
 .cards svg { display: block; margin: 0 auto 2px; }
-.credits { margin-top: 12px; }
 .finder { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
 .finder .fam-field { flex: 1 1 14rem; min-height: 44px; }
 .finder .count { margin: 0; color: var(--ink); font-size: .85rem; }

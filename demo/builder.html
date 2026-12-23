@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Dougu Sports: build an emblem and copy the code</title>
-  <meta name="description" content="Choose a group and an emblem, its look, size, theme and tint, see it, and copy the code that puts it in a page: the tag, an iframe, a module, an image address or the SVG." />
+  <!--frame:head-->
   <style>
     :root { color-scheme: light dark; --bg: #f6f4ee; --ink: #10151b; --muted: #434b54; --card: #fff; --line: #b9b3a3; --accent: #1f5fa8; --tab: #10151b; --tab-ink: #fff; }
     @media (prefers-color-scheme: dark) { :root { --bg: #0d1218; --ink: #f6f3ea; --muted: #bcc3cb; --card: #18212a; --line: #475463; --accent: #7fb2ee; --tab: #f6f3ea; --tab-ink: #0d1218; } }
@@ -33,7 +32,7 @@
 </head>
 <body>
   <main>
-    <p><a href="./">← The demo</a></p>
+    <!--frame:header-->
     <h1>Build an emblem, copy the code</h1>
     <p class="lede">Choose what you want and the emblem is drawn here by the package. The code under it puts the same emblem in a page.</p>
     <div class="layout">
@@ -44,12 +43,14 @@
         <p class="note" style="margin-top:12px"><a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/getting-started.md">Getting started</a> · <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/architecture.md">Architecture</a> · <a href="./gallery.html">The gallery</a> · <a href="./compose.html">Compose</a></p>
       </div>
     </div>
+    <!--frame:credits-->
   </main>
   <script type="module">
     // The builder: a group, an emblem, a look, a theme, a size and a tint; the emblem is drawn by the package's own build beside this page, and the code under it is what `emblemEmbedCode`
     // writes for the same choices. Nothing is sent or stored.
     import { EMBLEM_GROUPS, emblemEmbedCode, emblemName, renderEmblem } from "./dist/index.js";
     import "./kazoku-ui/embed-panel/define.js";
+    import "./kazoku-ui/page-frame/define.js";
     import { BUILDER_KINDS, CREDIT, embedCode } from "./embed-code.js";
 
     const GROUPS = Object.keys(EMBLEM_GROUPS);

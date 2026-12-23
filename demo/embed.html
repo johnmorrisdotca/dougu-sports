@@ -14,11 +14,13 @@
       #pause:hover, #pause:focus-visible { opacity: 1; }
       #pause:focus-visible { outline: 3px solid #6cd0ff; outline-offset: 2px; }
       button, select, summary, label, input[type="range"], input[type="checkbox"], input[type="radio"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      kazoku-page-credits { position: fixed; left: 4px; bottom: 2px; max-width: calc(100% - 100px); }
     </style>
   </head>
   <body>
     <div id="frame" data-testid="frame"></div>
     <button id="pause" type="button" hidden data-testid="pause">Pause</button>
+    <!--frame:credits-->
     <script type="module" src="embed.js"></script>
   </body>
 </html>
