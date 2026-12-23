@@ -26,7 +26,7 @@ const FRAME_TEXTS = {
   ),
   gallery: frameText("every emblem", "Every emblem of Dougu Sports in each style, and turned, with its id and a button that copies it.", "エンブレム一覧", "Dougu Sportsのすべてのエンブレムを、各スタイルと回した向きで表示します。IDと、それをコピーするボタンが付いています。"),
   compose: frameText("podium, award case and sprites", "A podium, an award case, sprite sheets, data addresses and a sport's equipment, drawn from Dougu Sports.", "表彰台、トロフィーケース、スプライト", "表彰台、トロフィーケース、スプライトシート、データURL、競技の用具をDougu Sportsで描きます。"),
-  brands: frameText("made-up logos", "Twelve made-up maker marks and ten made-up team logos as SVG: each as a mark alone or with its name, in colour and in one colour, light and dark, on a ball and in a drawing.", "架空のロゴ", "架空のメーカーのマーク12種類と架空のチームのロゴ10種類をSVGで表示します。マークだけでも名前つきでも、カラーでも単色でも描け、ボールや図の中にも入れられます。"),
+  brands: frameText("made-up logos", "Twelve made-up maker marks and ten made-up team logos as SVG: each as a mark alone or with its name, in colour and in one colour, light and dark, on a ball and in a drawing.", "架空のロゴ", "架空のメーカーのマーク12種類と架空のチームのロゴ10種類をSVGで表示します。マークだけでも名前つきでも、カラーでも単色でも、明るい配色でも暗い配色でも描け、ボールや図の中にも入れられます。"),
   builder: frameText("build an emblem", "Choose a group and an emblem, its look, size, theme and tint, see it, and copy the code that puts it in a page: the tag, an iframe, a module, an image address or the SVG.", "エンブレムを作る", "分類とエンブレムを選び、見た目、大きさ、テーマ、色を決めて確かめ、ページに入れるコード（タグ、iframe、モジュール、画像のアドレス、SVG）をコピーできます。"),
 };
 
