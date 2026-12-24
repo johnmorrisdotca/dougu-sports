@@ -29,6 +29,8 @@ for (const { name, path, ready, screenshot } of pages) {
     });
 
     test("passes automated WCAG A and AA checks", async ({ page }, testInfo) => {
+      // A control still fading to its chosen colour would be measured halfway.
+      await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
