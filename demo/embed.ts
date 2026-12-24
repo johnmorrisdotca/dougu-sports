@@ -10,7 +10,7 @@ import "../src/element.ts";
 import type { DouguEmblem } from "../src/element.ts";
 
 const query = new URLSearchParams(location.search);
-const locale = query.get("locale");
+const locale = query.get("locale") ?? query.get("lang");
 if (locale === "ja" || locale === "fr") document.documentElement.lang = locale;
 const frame = document.getElementById("frame")!;
 const pause = document.getElementById("pause") as HTMLButtonElement;
@@ -21,6 +21,7 @@ for (const name of ["variant", "tint", "accent", "initials", "theme", "locale", 
   if (value !== null) element.setAttribute(name, value);
 }
 const size = Number(query.get("size"));
+if (locale !== null) element.setAttribute("locale", locale);
 element.setAttribute("size", String(Number.isFinite(size) && size > 0 ? size : Math.max(32, Math.floor(Math.min(innerWidth, innerHeight)) - 16)));
 const on = (name: string) => query.get(name) === "1" || query.get(name) === "true";
 if (on("turnable") || on("autoplay")) element.setAttribute("turnable", "");
@@ -28,7 +29,7 @@ if (on("autoplay")) element.setAttribute("autoplay", "");
 frame.append(element);
 
 if (on("autoplay")) {
-  const language = query.get("locale");
+  const language = locale;
   const words = language === "ja" ? { stop: "一時停止", play: "再生" } : language === "fr" ? { stop: "Pause", play: "Lecture" } : { stop: "Pause", play: "Play" };
   pause.hidden = false;
   const show = () => {

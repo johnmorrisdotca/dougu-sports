@@ -33,32 +33,36 @@
 <body>
   <main>
     <!--frame:header-->
-    <h1>Build an emblem, copy the code</h1>
-    <p class="lede">Choose what you want and the emblem is drawn here by the package. The code under it puts the same emblem in a page.</p>
+    <h1 data-say="buildHeading">Build an emblem, copy the code</h1>
+    <p class="lede" data-say="buildLede">Choose what you want and the emblem is drawn here by the package. The code under it puts the same emblem in a page.</p>
     <div class="layout">
       <div class="controls" id="controls" data-testid="controls"></div>
       <div>
         <div class="stage" id="stage" data-testid="stage"></div>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size no-preview docs-href="docs/"></kazoku-embed-panel>
-        <p class="note" style="margin-top:12px"><a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/getting-started.md">Getting started</a> · <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/architecture.md">Architecture</a> · <a href="./gallery.html">The gallery</a> · <a href="./compose.html">Compose</a></p>
+        <p class="note" style="margin-top:12px"><a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/getting-started.md" data-say="gettingStarted">Getting started</a> · <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/guides/architecture.md" data-say="architecture">Architecture</a> · <a href="./gallery.html" data-say="galleryLink">The gallery</a> · <a href="./compose.html" data-say="composeLink">Compose</a></p>
       </div>
     </div>
     <!--frame:credits-->
   </main>
+  <!--family:language-->
   <script type="module">
     // The builder: a group, an emblem, a look, a theme, a size and a tint; the emblem is drawn by the package's own build beside this page, and the code under it is what `emblemEmbedCode`
     // writes for the same choices. Nothing is sent or stored.
     import { EMBLEM_GROUPS, emblemEmbedCode, emblemName, renderEmblem } from "./dist/index.js";
     import "./kazoku-ui/embed-panel/define.js";
     import "./kazoku-ui/page-frame/define.js";
-    import { BUILDER_KINDS, CREDIT, embedCode } from "./embed-code.js";
+    import { BUILDER_KINDS, CREDIT, CREDIT_JA, embedCode } from "./embed-code.js";
+    import { groupName, onLanguage, pageLang, words } from "./words.js";
 
     const GROUPS = Object.keys(EMBLEM_GROUPS);
     const CHOICES = {
-      style: { label: "Look", values: ["metal", "line", "color"], default: "metal" },
-      theme: { label: "Theme", values: ["inherit", "light", "dark"], default: "inherit" },
-      size: { label: "Size", values: ["64", "128", "200", "256"], default: "128" },
+      style: { label: "builderLook", values: ["metal", "line", "color"], default: "metal" },
+      theme: { label: "theme", values: ["inherit", "light", "dark"], default: "inherit" },
+      size: { label: "size", values: ["64", "128", "200", "256"], default: "128" },
     };
+    // The English chips show the values themselves.
+    const named = (value) => (pageLang() === "ja" ? (words()[value] ?? value) : value);
     const state = { group: "trophy", emblem: "trophy:cup", tint: "", turnable: false };
     for (const [key, one] of Object.entries(CHOICES)) state[key] = one.default;
     const query = new URLSearchParams(location.search);
@@ -96,18 +100,18 @@
       return row;
     }
     function build() {
-      const controls = [chips("group", GROUPS, "Group"), chips("emblem", EMBLEM_GROUPS[state.group], "Emblem", (id) => emblemName(id, "en"), "emblems")];
-      for (const [key, one] of Object.entries(CHOICES)) controls.push(chips(key, one.values, one.label));
+      const controls = [chips("group", GROUPS, words().group, groupName), chips("emblem", EMBLEM_GROUPS[state.group], words().emblem, (id) => emblemName(id, pageLang()), "emblems")];
+      for (const [key, one] of Object.entries(CHOICES)) controls.push(chips(key, one.values, words()[one.label], named));
       const tint = document.createElement("div");
       tint.className = "row fields";
-      tint.innerHTML = `<label><span>Tint (a hex colour, for the colour look)</span><input data-testid="tint" maxlength="7" placeholder="#0b6e4f" value="${state.tint}" /></label>`;
+      tint.innerHTML = `<label><span>${words().tintHex}</span><input data-testid="tint" maxlength="7" placeholder="#0b6e4f" value="${state.tint}" /></label>`;
       tint.querySelector("input").addEventListener("input", (event) => { state.tint = event.target.value; draw(); });
       controls.push(tint);
       $("controls").replaceChildren(...controls);
       draw();
     }
     function draw() {
-      const o = options();
+      const o = { ...options(), locale: pageLang() };
       $("stage").innerHTML = renderEmblem(state.emblem, o);
       panel.openHref = emblemEmbedCode(state.emblem, { ...o, site: new URL(".", location.href).href }).address;
       panel.update();
@@ -116,10 +120,15 @@
     }
     const panel = $("embed-panel");
     panel.kinds = BUILDER_KINDS;
-    panel.labels = { html: "Script and tag", element: "Tag" };
-    panel.generate = ({ kind }) => embedCode(kind, state.emblem, { ...options(), turnable: state.turnable });
-    panel.credits = CREDIT;
-    build();
+    panel.generate = ({ kind }) => embedCode(kind, state.emblem, { ...options(), locale: pageLang(), turnable: state.turnable });
+    function language() {
+      panel.labels = pageLang() === "ja" ? { html: words().scriptAndTag, element: words().tag } : { html: "Script and tag", element: "Tag" };
+      panel.credits = pageLang() === "ja" ? CREDIT_JA : CREDIT;
+      panel.setAttribute("lang", pageLang());
+      build();
+    }
+    onLanguage(language);
+    language();
   </script>
 </body>
 </html>

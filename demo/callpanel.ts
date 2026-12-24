@@ -1,6 +1,7 @@
 // One panel shows the call for the selected card, so the page stays short even with many cards.
 // It sits at the bottom of the window, over the page, so the selected card stays in sight beside its
 // call, and it closes with its button or Escape. It is made here, so a page only needs `showCalls()` once and `refreshCall()` after each draw.
+import { fill as place, words } from "./words.ts";
 
 let panel: HTMLElement | undefined;
 let openId = "";
@@ -10,9 +11,8 @@ function make(): HTMLElement {
   aside.className = "call-panel";
   aside.id = "call-panel";
   aside.dataset.testid = "call-panel";
-  aside.setAttribute("aria-label", "The call");
-  aside.hidden = true;
-  aside.innerHTML = `<div class="call-head"><strong id="call-title"></strong><span class="call-actions"><button type="button" class="fam-button copy" id="call-copy">Copy it</button><button type="button" class="fam-button" id="call-close">Close</button></span></div><pre><code id="call-code"></code></pre>`;
+    aside.hidden = true;
+  aside.innerHTML = `<div class="call-head"><strong id="call-title"></strong><span class="call-actions"><button type="button" class="fam-button copy" id="call-copy"></button><button type="button" class="fam-button" id="call-close"></button></span></div><pre><code id="call-code"></code></pre>`;
   document.body.append(aside);
   return aside;
 }
@@ -26,8 +26,11 @@ function fill(button: HTMLButtonElement | null): void {
     return;
   }
   openId = button.dataset.card ?? "";
+  panel.setAttribute("aria-label", words().theCall);
+  panel.querySelector("#call-copy")!.textContent = words().copyIt;
+  panel.querySelector("#call-close")!.textContent = words().close;
   const code = button.dataset.code ?? "";
-  panel.querySelector("#call-title")!.textContent = button.dataset.title ?? "The call";
+  panel.querySelector("#call-title")!.textContent = button.dataset.title ?? words().theCall;
   panel.querySelector("#call-code")!.textContent = code;
   panel.querySelector<HTMLElement>("#call-copy")!.dataset.code = code;
   panel.hidden = false;
@@ -59,5 +62,5 @@ export function refreshCall(): void {
 
 /** The two buttons every card has: show its call in the panel, copy it. `label` names the card for a screen reader. */
 export function callButtons(id: string, title: string, code: string, label: string, esc: (text: unknown) => string): string {
-  return `<p class="copies"><button type="button" class="fam-button show-call" data-card="${esc(id)}" data-title="${esc(title)}" data-code="${esc(code)}" aria-label="Show the call for ${esc(label)}">Show the call</button><button type="button" class="fam-button copy" data-code="${esc(code)}" aria-label="Copy the call for ${esc(label)}">Copy the call</button></p>`;
+  return `<p class="copies"><button type="button" class="fam-button show-call" data-card="${esc(id)}" data-title="${esc(title)}" data-code="${esc(code)}" aria-label="${esc(place(words().showCallFor, { name: label }))}">${words().showCall}</button><button type="button" class="fam-button copy" data-code="${esc(code)}" aria-label="${esc(place(words().copyCallFor, { name: label }))}">${words().copyCall}</button></p>`;
 }

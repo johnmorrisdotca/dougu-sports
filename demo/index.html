@@ -11,10 +11,10 @@
   <!--family:header-->
   <!--frame:header-->
 
-  <section class="fam-panels play" aria-label="Playground">
+  <section class="fam-panels play" aria-label="Playground" data-say-label="playground">
     <div class="stagebox">
       <div class="stagepin">
-        <div class="stage" id="stage" data-testid="stage" role="region" aria-label="The emblem" tabindex="0"><div class="stage-view" id="stage-view" data-testid="stage-view"></div></div>
+        <div class="stage" id="stage" data-testid="stage" role="region" aria-label="The emblem" data-say-label="stage" tabindex="0"><div class="stage-view" id="stage-view" data-testid="stage-view"></div></div>
         <kazoku-view-controls id="view-bar" data-testid="view-bar" for="stage" tilt-max="60" speed="18" address></kazoku-view-controls>
         <div class="picks" id="picks" role="group" aria-label="Try one" data-say-label="picks" data-testid="picks"></div>
       </div>
@@ -22,26 +22,26 @@
       <p class="fam-panel note hint" id="hint" data-say="hint" data-testid="hint">Drag the emblem, or use the bar under it or the arrow keys, to turn it.</p>
     </div>
     <div class="fam-panel controls">
-      <div class="fam-row"><label class="fam-label" for="emblem">Emblem</label><select class="fam-field" id="emblem" data-testid="emblem"></select></div>
-      <div class="fam-row"><span class="fam-label">Style</span>
-        <div class="fam-seg" role="group" aria-label="Style" id="style" data-testid="style">
-          <button type="button" data-value="metal">Metal</button><button type="button" data-value="line">Line</button><button type="button" data-value="color">Color</button>
+      <div class="fam-row"><label class="fam-label" for="emblem" data-say="emblem">Emblem</label><select class="fam-field" id="emblem" data-testid="emblem"></select></div>
+      <div class="fam-row"><span class="fam-label" data-say="style">Style</span>
+        <div class="fam-seg" role="group" aria-label="Style" data-say-label="style" id="style" data-testid="style">
+          <button type="button" data-value="metal" data-say="metal">Metal</button><button type="button" data-value="line" data-say="line">Line</button><button type="button" data-value="color" data-say="color">Color</button>
         </div></div>
-      <div class="fam-row"><span class="fam-label">Look</span>
-        <div class="fam-seg" role="group" aria-label="Look" id="theme" data-testid="theme">
-          <button type="button" data-value="inherit">Page</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button><button type="button" data-value="auto">Auto</button>
+      <div class="fam-row"><span class="fam-label" data-say="look">Look</span>
+        <div class="fam-seg" role="group" aria-label="Look" data-say-label="look" id="theme" data-testid="theme">
+          <button type="button" data-value="inherit" data-say="lookPage">Page</button><button type="button" data-value="light" data-say="light">Light</button><button type="button" data-value="dark" data-say="dark">Dark</button><button type="button" data-value="auto" data-say="auto">Auto</button>
         </div></div>
-      <div class="fam-row"><label class="fam-label" for="background">Background</label><select class="fam-field" id="background" data-testid="background" aria-label="A background behind the emblem, for the preview only: the emblem the package draws stays plain"><option value="">None</option><option value="midnight">midnight</option><option value="crimson">crimson</option><option value="royal">royal</option><option value="emerald">emerald</option><option value="pitch">pitch</option><option value="ice">ice</option><option value="hardwood">hardwood</option><option value="infield">infield</option><option value="turf">turf</option><option value="ball-panels">ball-panels</option><option value="swirl">swirl</option><option value="waves">waves</option><option value="glow">glow</option><option value="floodlights">floodlights</option><option value="confetti">confetti</option><option value="carbon">carbon</option><option value="aurora">aurora</option><option value="sunburst">sunburst</option><option value="chevrons">chevrons</option><option value="halftone">halftone</option><option value="argyle">argyle</option><option value="contour">contour</option><option value="stardust">stardust</option><option value="mesh">mesh</option><option value="spotlight">spotlight</option></select></div>
-      <div class="fam-row"><span class="fam-label">Size</span>
-        <div class="fam-seg" role="group" aria-label="Size" id="size" data-testid="size">
+      <div class="fam-row"><label class="fam-label" for="background" data-say="background">Background</label><select class="fam-field" id="background" data-testid="background" data-say-label="backgroundLabel" aria-label="A background behind the emblem, for the preview only: the emblem the package draws stays plain"><option value="" data-say="none">None</option><option value="midnight" data-say="bg_midnight">midnight</option><option value="crimson" data-say="bg_crimson">crimson</option><option value="royal" data-say="bg_royal">royal</option><option value="emerald" data-say="bg_emerald">emerald</option><option value="pitch" data-say="bg_pitch">pitch</option><option value="ice" data-say="bg_ice">ice</option><option value="hardwood" data-say="bg_hardwood">hardwood</option><option value="infield" data-say="bg_infield">infield</option><option value="turf" data-say="bg_turf">turf</option><option value="ball-panels" data-say="bg_ball-panels">ball-panels</option><option value="swirl" data-say="bg_swirl">swirl</option><option value="waves" data-say="bg_waves">waves</option><option value="glow" data-say="bg_glow">glow</option><option value="floodlights" data-say="bg_floodlights">floodlights</option><option value="confetti" data-say="bg_confetti">confetti</option><option value="carbon" data-say="bg_carbon">carbon</option><option value="aurora" data-say="bg_aurora">aurora</option><option value="sunburst" data-say="bg_sunburst">sunburst</option><option value="chevrons" data-say="bg_chevrons">chevrons</option><option value="halftone" data-say="bg_halftone">halftone</option><option value="argyle" data-say="bg_argyle">argyle</option><option value="contour" data-say="bg_contour">contour</option><option value="stardust" data-say="bg_stardust">stardust</option><option value="mesh" data-say="bg_mesh">mesh</option><option value="spotlight" data-say="bg_spotlight">spotlight</option></select></div>
+      <div class="fam-row"><span class="fam-label" data-say="size">Size</span>
+        <div class="fam-seg" role="group" aria-label="Size" data-say-label="size" id="size" data-testid="size">
           <button type="button" data-value="32">32</button><button type="button" data-value="64">64</button><button type="button" data-value="128">128</button><button type="button" data-value="256">256</button>
         </div></div>
-      <div class="fam-row"><span class="fam-label">Tint</span>
-        <div class="fam-seg" role="group" aria-label="Tint" id="tint" data-testid="tint">
-          <button type="button" data-value="">Own</button><button type="button" data-value="#c8102e">Red</button><button type="button" data-value="#1f4e9c">Blue</button><button type="button" data-value="#0b6e4f">Green</button>
+      <div class="fam-row"><span class="fam-label" data-say="tint">Tint</span>
+        <div class="fam-seg" role="group" aria-label="Tint" data-say-label="tint" id="tint" data-testid="tint">
+          <button type="button" data-value="" data-say="own">Own</button><button type="button" data-value="#c8102e" data-say="red">Red</button><button type="button" data-value="#1f4e9c" data-say="blue">Blue</button><button type="button" data-value="#0b6e4f" data-say="green">Green</button>
         </div></div>
-      <div class="fam-row"><label class="fam-label" for="engrave">Engrave</label><input class="fam-field" id="engrave" type="text" maxlength="24" placeholder="MVP 2026" autocomplete="off" aria-label="Text to engrave on a medal, plaque, belt, ring, banner, pennant or the plinth of a cup" data-testid="engrave" /></div>
-      <div class="fam-row" id="roll-row"><label class="fam-label" for="roll">Roll</label><input class="range" type="range" id="roll" min="-180" max="180" step="5" value="0" aria-label="Roll about the line of sight, in degrees (balls)" data-testid="roll" /><output id="roll-out" for="roll">0°</output></div>
+      <div class="fam-row"><label class="fam-label" for="engrave" data-say="engrave">Engrave</label><input class="fam-field" id="engrave" type="text" maxlength="24" placeholder="MVP 2026" autocomplete="off" data-say-label="engraveLabel" aria-label="Text to engrave on a medal, plaque, belt, ring, banner, pennant or the plinth of a cup" data-testid="engrave" /></div>
+      <div class="fam-row" id="roll-row"><label class="fam-label" for="roll" data-say="roll">Roll</label><input class="range" type="range" id="roll" min="-180" max="180" step="5" value="0" data-say-label="rollLabel" aria-label="Roll about the line of sight, in degrees (balls)" data-testid="roll" /><output id="roll-out" for="roll">0°</output></div>
     </div>
   </section>
   <section class="more" aria-labelledby="embed-h">
@@ -60,7 +60,7 @@
     </div>
   </section>
 
-  <details id="code-box"><summary>The call that draws it</summary><pre id="code"><code></code></pre></details>
+  <details id="code-box"><summary data-say="callThat">The call that draws it</summary><pre id="code"><code></code></pre></details>
 
   <section class="more" aria-labelledby="case-h">
     <h2 id="case-h" data-say="caseHeading">A trophy case</h2>
@@ -70,53 +70,53 @@
   </section>
 
   <section class="more" aria-labelledby="puck-h">
-    <h2 id="puck-h">Print a puck</h2>
-    <p class="fam-fine">A puck with a print on its top face: pick a design, change the words, the name and number, or sign it. The print turns with the puck, and is gone when the top turns away. Drag the puck to turn it.</p>
+    <h2 id="puck-h" data-say="puckHeading">Print a puck</h2>
+    <p class="fam-fine" data-say="puckNote">A puck with a print on its top face: pick a design, change the words, the name and number, or sign it. The print turns with the puck, and is gone when the top turns away. Drag the puck to turn it.</p>
     <div class="fam-panels">
       <div class="fam-panel controls">
-        <div class="fam-row"><label class="fam-label" for="puck-design">Puck</label><select class="fam-field" id="puck-design" data-testid="puck-design"></select></div>
-        <div class="fam-row"><label class="fam-label" for="puck-ring">Ring</label><input class="fam-field" id="puck-ring" type="text" maxlength="32" placeholder="words round the edge" autocomplete="off" aria-label="Words round the edge of the puck" data-testid="puck-ring" /></div>
-        <div class="fam-row"><label class="fam-label" for="puck-text">Words</label><input class="fam-field" id="puck-text" type="text" maxlength="24" placeholder="under the picture" autocomplete="off" aria-label="Words under the picture" data-testid="puck-text" /></div>
-        <div class="fam-row"><label class="fam-label" for="puck-name">Name</label><input class="fam-field" id="puck-name" type="text" maxlength="14" placeholder="MORRIS" autocomplete="off" aria-label="Surname on the ring" data-testid="puck-name" /></div>
-        <div class="fam-row"><label class="fam-label" for="puck-number">Number</label><input class="fam-field" id="puck-number" type="text" maxlength="3" placeholder="23" autocomplete="off" aria-label="Number" data-testid="puck-number" /></div>
-        <div class="fam-row"><span class="fam-label">Signature</span>
-          <div class="fam-seg" role="group" aria-label="Signature" id="puck-sign" data-testid="puck-sign"><button type="button" data-value="" aria-pressed="true">None</button><button type="button" data-value="gold" aria-pressed="false">Gold</button><button type="button" data-value="black" aria-pressed="false">Black</button></div></div>
-        <div class="fam-row"><label class="fam-label" for="puck-seed">Seed</label><input class="range" type="range" id="puck-seed" min="1" max="40" step="1" value="7" aria-label="Seed of the made-up signature" data-testid="puck-seed" /><output id="puck-seed-out" for="puck-seed">7</output></div>
+        <div class="fam-row"><label class="fam-label" for="puck-design" data-say="puck">Puck</label><select class="fam-field" id="puck-design" data-testid="puck-design"></select></div>
+        <div class="fam-row"><label class="fam-label" for="puck-ring" data-say="ring">Ring</label><input class="fam-field" id="puck-ring" type="text" maxlength="32" placeholder="words round the edge" data-say-placeholder="ringHint" autocomplete="off" data-say-label="ringLabel" aria-label="Words round the edge of the puck" data-testid="puck-ring" /></div>
+        <div class="fam-row"><label class="fam-label" for="puck-text" data-say="text">Words</label><input class="fam-field" id="puck-text" type="text" maxlength="24" placeholder="under the picture" data-say-placeholder="textHint" autocomplete="off" data-say-label="textLabel" aria-label="Words under the picture" data-testid="puck-text" /></div>
+        <div class="fam-row"><label class="fam-label" for="puck-name" data-say="surname">Name</label><input class="fam-field" id="puck-name" type="text" maxlength="14" placeholder="MORRIS" data-say-placeholder="surnameHint" autocomplete="off" data-say-label="surnameLabel" aria-label="Surname on the ring" data-testid="puck-name" /></div>
+        <div class="fam-row"><label class="fam-label" for="puck-number" data-say="number">Number</label><input class="fam-field" id="puck-number" type="text" maxlength="3" placeholder="23" autocomplete="off" data-say-label="number" aria-label="Number" data-testid="puck-number" /></div>
+        <div class="fam-row"><span class="fam-label" data-say="signature">Signature</span>
+          <div class="fam-seg" role="group" aria-label="Signature" data-say-label="signature" id="puck-sign" data-testid="puck-sign"><button type="button" data-value="" aria-pressed="true" data-say="none">None</button><button type="button" data-value="gold" aria-pressed="false" data-say="gold">Gold</button><button type="button" data-value="black" aria-pressed="false" data-say="black">Black</button></div></div>
+        <div class="fam-row"><label class="fam-label" for="puck-seed" data-say="seed">Seed</label><input class="range" type="range" id="puck-seed" min="1" max="40" step="1" value="7" data-say-label="seedLabel" aria-label="Seed of the made-up signature" data-testid="puck-seed" /><output id="puck-seed-out" for="puck-seed">7</output></div>
       </div>
-      <div class="stage" id="puck-stage" data-testid="puck-stage" role="region" aria-label="The printed puck"></div>
+      <div class="stage" id="puck-stage" data-testid="puck-stage" role="region" data-say-label="printedPuck" aria-label="The printed puck"></div>
     </div>
-    <details><summary>The call that draws it</summary><pre id="puck-code"><code></code></pre></details>
+    <details><summary data-say="callThat">The call that draws it</summary><pre id="puck-code"><code></code></pre></details>
   </section>
 
   <section class="more" aria-labelledby="ball-h">
-    <h2 id="ball-h">Custom ball</h2>
-    <p class="fam-fine">A baseball, a softball or a soccer ball in your colours, with a stamp, a cursive word, a small mark and your own logo printed on its side. Everything is drawn on the ball, so it curves with it and turns with it: drag it to see the lettering on the far side of a ball that has a logo.</p>
+    <h2 id="ball-h" data-say="ballHeading">Custom ball</h2>
+    <p class="fam-fine" data-say="ballNote">A baseball, a softball or a soccer ball in your colours, with a stamp, a cursive word, a small mark and your own logo printed on its side. Everything is drawn on the ball, so it curves with it and turns with it: drag it to see the lettering on the far side of a ball that has a logo.</p>
     <div class="fam-panels">
       <div class="fam-panel controls">
-        <div class="fam-row"><label class="fam-label" for="ball-id">Ball</label><select class="fam-field" id="ball-id" data-testid="ball-id"><option value="ball:baseball">Baseball</option><option value="ball:softball">Softball</option><option value="ball:soccer">Soccer ball</option></select></div>
-        <div class="fam-row"><span class="fam-label">Colour</span>
-          <div class="fam-seg" role="group" aria-label="Colour of the ball" id="ball-colour" data-testid="ball-colour"><button type="button" data-value="" aria-pressed="true">Own</button><button type="button" data-value="#c4262e" aria-pressed="false">Scarlet</button><button type="button" data-value="#1f4e8c" aria-pressed="false">Navy</button><button type="button" data-value="#0b6e4f" aria-pressed="false">Forest</button><button type="button" data-value="#101418" aria-pressed="false">Ink</button></div></div>
-        <div class="fam-row"><span class="fam-label">Two-tone</span>
-          <div class="fam-seg" role="group" aria-label="Two-tone: the second colour on one piece of the seam, or on half of the ball" id="ball-two" data-testid="ball-two"><button type="button" data-value="" aria-pressed="true">Off</button><button type="button" data-value="seam" aria-pressed="false">Seam</button><button type="button" data-value="half" aria-pressed="false">Half</button></div></div>
-        <div class="fam-row"><span class="fam-label">Second</span>
-          <div class="fam-seg" role="group" aria-label="Second colour" id="ball-second" data-testid="ball-second"><button type="button" data-value="#c4262e" aria-pressed="true">Scarlet</button><button type="button" data-value="#1f4e8c" aria-pressed="false">Navy</button><button type="button" data-value="#0b6e4f" aria-pressed="false">Forest</button><button type="button" data-value="#101418" aria-pressed="false">Ink</button></div></div>
-        <div class="fam-row"><span class="fam-label">Stamp</span><label class="check"><input type="checkbox" id="ball-stamp" data-testid="ball-stamp" checked /> On</label><label class="check"><input type="checkbox" id="ball-sign" data-testid="ball-sign" /> Signature line</label></div>
-        <div class="fam-row"><label class="fam-label" for="ball-line1">Line 1</label><input class="fam-field" id="ball-line1" type="text" maxlength="24" placeholder="UNOFFICIAL" autocomplete="off" aria-label="First line of the stamp, with a star on each side" data-testid="ball-line1" /></div>
-        <div class="fam-row"><label class="fam-label" for="ball-line2">Line 2</label><input class="fam-field" id="ball-line2" type="text" maxlength="24" placeholder="DIGITAL BASEBALL" autocomplete="off" aria-label="Second line of the stamp" data-testid="ball-line2" /></div>
-        <div class="fam-row"><span class="fam-label">Script</span><label class="check"><input type="checkbox" id="ball-script" data-testid="ball-script" checked /> On</label><input class="fam-field" id="ball-word" type="text" maxlength="16" placeholder="Baseball" autocomplete="off" aria-label="The cursive word, where a maker's mark sits" data-testid="ball-word" /></div>
-        <div class="fam-row"><span class="fam-label">Mark</span>
-          <div class="fam-seg" role="group" aria-label="The small mark under the script" id="ball-mark" data-testid="ball-mark"><button type="button" data-value="none" aria-pressed="false">None</button><button type="button" data-value="letter" aria-pressed="true">Letter</button><button type="button" data-value="sample" aria-pressed="false">Sample</button></div></div>
-        <div class="fam-row"><label class="fam-label" for="ball-logo">Logo</label><input class="fam-field" id="ball-logo" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif" aria-label="A logo to print on the ball: an SVG is wrapped exactly, a picture is laid on in small pieces. It stays in your browser." data-testid="ball-logo" /></div>
-        <div class="fam-row"><span class="fam-label">&nbsp;</span><button type="button" class="fam-button" id="ball-sample" data-testid="ball-sample">Sample logo</button><button type="button" class="fam-button" id="ball-clear" data-testid="ball-clear">No logo</button><span class="fam-fine" id="ball-note" role="status"></span></div>
+        <div class="fam-row"><label class="fam-label" for="ball-id" data-say="ball">Ball</label><select class="fam-field" id="ball-id" data-testid="ball-id"><option value="ball:baseball" data-say="baseball">Baseball</option><option value="ball:softball" data-say="softball">Softball</option><option value="ball:soccer" data-say="soccerBall">Soccer ball</option></select></div>
+        <div class="fam-row"><span class="fam-label" data-say="colour">Colour</span>
+          <div class="fam-seg" role="group" aria-label="Colour of the ball" data-say-label="colourLabel" id="ball-colour" data-testid="ball-colour"><button type="button" data-value="" aria-pressed="true" data-say="own">Own</button><button type="button" data-value="#c4262e" aria-pressed="false" data-say="scarlet">Scarlet</button><button type="button" data-value="#1f4e8c" aria-pressed="false" data-say="navy">Navy</button><button type="button" data-value="#0b6e4f" aria-pressed="false" data-say="forest">Forest</button><button type="button" data-value="#101418" aria-pressed="false" data-say="ink">Ink</button></div></div>
+        <div class="fam-row"><span class="fam-label" data-say="twoTone">Two-tone</span>
+          <div class="fam-seg" role="group" aria-label="Two-tone: the second colour on one piece of the seam, or on half of the ball" data-say-label="twoToneLabel" id="ball-two" data-testid="ball-two"><button type="button" data-value="" aria-pressed="true" data-say="off">Off</button><button type="button" data-value="seam" aria-pressed="false" data-say="seam">Seam</button><button type="button" data-value="half" aria-pressed="false" data-say="half">Half</button></div></div>
+        <div class="fam-row"><span class="fam-label" data-say="second">Second</span>
+          <div class="fam-seg" role="group" aria-label="Second colour" data-say-label="secondLabel" id="ball-second" data-testid="ball-second"><button type="button" data-value="#c4262e" aria-pressed="true" data-say="scarlet">Scarlet</button><button type="button" data-value="#1f4e8c" aria-pressed="false" data-say="navy">Navy</button><button type="button" data-value="#0b6e4f" aria-pressed="false" data-say="forest">Forest</button><button type="button" data-value="#101418" aria-pressed="false" data-say="ink">Ink</button></div></div>
+        <div class="fam-row"><span class="fam-label" data-say="stamp">Stamp</span><label class="check"><input type="checkbox" id="ball-stamp" data-testid="ball-stamp" checked /> <span data-say="on">On</span></label><label class="check"><input type="checkbox" id="ball-sign" data-testid="ball-sign" /> <span data-say="signLine">Signature line</span></label></div>
+        <div class="fam-row"><label class="fam-label" for="ball-line1" data-say="line1">Line 1</label><input class="fam-field" id="ball-line1" type="text" maxlength="24" placeholder="UNOFFICIAL" autocomplete="off" data-say-label="line1Label" aria-label="First line of the stamp, with a star on each side" data-testid="ball-line1" /></div>
+        <div class="fam-row"><label class="fam-label" for="ball-line2" data-say="line2">Line 2</label><input class="fam-field" id="ball-line2" type="text" maxlength="24" placeholder="DIGITAL BASEBALL" autocomplete="off" data-say-label="line2Label" aria-label="Second line of the stamp" data-testid="ball-line2" /></div>
+        <div class="fam-row"><span class="fam-label" data-say="script">Script</span><label class="check"><input type="checkbox" id="ball-script" data-testid="ball-script" checked /> <span data-say="on">On</span></label><input class="fam-field" id="ball-word" type="text" maxlength="16" placeholder="Baseball" autocomplete="off" data-say-label="scriptLabel" aria-label="The cursive word, where a maker's mark sits" data-testid="ball-word" /></div>
+        <div class="fam-row"><span class="fam-label" data-say="mark">Mark</span>
+          <div class="fam-seg" role="group" aria-label="The small mark under the script" data-say-label="markLabel" id="ball-mark" data-testid="ball-mark"><button type="button" data-value="none" aria-pressed="false" data-say="none">None</button><button type="button" data-value="letter" aria-pressed="true" data-say="letter">Letter</button><button type="button" data-value="sample" aria-pressed="false" data-say="sample">Sample</button></div></div>
+        <div class="fam-row"><label class="fam-label" for="ball-logo" data-say="logo">Logo</label><input class="fam-field" id="ball-logo" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif" data-say-label="logoLabel" aria-label="A logo to print on the ball: an SVG is wrapped exactly, a picture is laid on in small pieces. It stays in your browser." data-testid="ball-logo" /></div>
+        <div class="fam-row"><span class="fam-label">&nbsp;</span><button type="button" class="fam-button" id="ball-sample" data-testid="ball-sample" data-say="sampleLogo">Sample logo</button><button type="button" class="fam-button" id="ball-clear" data-testid="ball-clear" data-say="noLogo">No logo</button><span class="fam-fine" id="ball-note" role="status"></span></div>
       </div>
-      <div class="stage" id="ball-stage" data-testid="ball-stage" role="region" aria-label="The custom ball"></div>
+      <div class="stage" id="ball-stage" data-testid="ball-stage" role="region" data-say-label="customBall" aria-label="The custom ball"></div>
     </div>
-    <details><summary>The call that draws it</summary><pre id="ball-code"><code></code></pre></details>
+    <details><summary data-say="callThat">The call that draws it</summary><pre id="ball-code"><code></code></pre></details>
   </section>
 
   <section class="more" aria-labelledby="code-h">
-    <h2 id="code-h">More pages</h2>
-    <p><a class="fam-button" href="gallery.html">Every emblem in the gallery</a> <a class="fam-button" href="compose.html">Podium, award case and sprites</a> <a class="fam-button" href="brands.html">Made-up maker and team logos</a></p>
+    <h2 id="code-h" data-say="morePages">More pages</h2>
+    <p><a class="fam-button" href="gallery.html" data-say="toGallery">Every emblem in the gallery</a> <a class="fam-button" href="compose.html" data-say="toCompose">Podium, award case and sprites</a> <a class="fam-button" href="brands.html" data-say="toBrands">Made-up maker and team logos</a></p>
   </section>
 
   <!--frame:credits-->

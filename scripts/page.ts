@@ -9,6 +9,8 @@ import type { Plugin } from "esbuild";
 import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
+import { WORDS as PLAYGROUND } from "../demo/words.ts";
+
 const id = "dougu-sports";
 const NOTICE = "https://github.com/johnmorrisdotca/dougu-sports/blob/main/NOTICE.md";
 
@@ -27,7 +29,7 @@ const FRAME_TEXTS = {
   gallery: frameText("every emblem", "Every emblem of Dougu Sports in each style, and turned, with its id and a button that copies it.", "エンブレム一覧", "Dougu Sportsのすべてのエンブレムを、各スタイルと回した向きで表示します。IDと、それをコピーするボタンが付いています。"),
   compose: frameText("podium, award case and sprites", "A podium, an award case, sprite sheets, data addresses and a sport's equipment, drawn from Dougu Sports.", "表彰台、トロフィーケース、スプライト", "表彰台、トロフィーケース、スプライトシート、データURL、競技の用具をDougu Sportsで描きます。"),
   brands: frameText("made-up logos", "Twelve made-up maker marks and ten made-up team logos as SVG: each as a mark alone or with its name, in colour and in one colour, light and dark, on a ball and in a drawing.", "架空のロゴ", "架空のメーカーのマーク12種類と架空のチームのロゴ10種類をSVGで表示します。マークだけでも名前つきでも、カラーでも単色でも、明るい配色でも暗い配色でも描け、ボールや図の中にも入れられます。"),
-  builder: frameText("build an emblem", "Choose a group and an emblem, its look, size, theme and tint, see it, and copy the code that puts it in a page: the tag, an iframe, a module, an image address or the SVG.", "エンブレムを作る", "分類とエンブレムを選び、見た目、大きさ、テーマ、色を決めて確かめ、ページに入れるコード（タグ、iframe、モジュール、画像のアドレス、SVG）をコピーできます。"),
+  builder: frameText("build an emblem", "Choose a group and an emblem, its look, size, theme and tint, see it, and copy the code that puts it in a page: the tag, an iframe, a module, an image address or the SVG.", "エンブレムを作る", "分類とエンブレムを選び、見た目、大きさ、配色、色を決めて確かめ、ページに入れるコード（タグ、iframe、モジュール、画像のアドレス、SVG）をコピーできます。"),
 };
 
 const ART = {
@@ -40,9 +42,10 @@ const MADE_UP = {
   ja: "マークとロゴはすべてこのパッケージのために作った架空のものです（MIT）。実在の会社やクラブのものはありません。",
 };
 
-/** The words the shared header and footer say for this page, in both languages. The playground below them is English. */
+/** The words the header, the footer and the pages say through data-say, in both languages. */
 const WORDS = {
   en: {
+    ...PLAYGROUND.en,
     pitch: "Sports emblems as SVG: trophies, medals, crests, balls and gear.",
     name: "Dougu (道具, どうぐ) is Japanese for equipment: the things a task is done with.",
     nameLink: "The name",
@@ -65,6 +68,7 @@ const WORDS = {
     embedDownload: "Download the SVG",
   },
   ja: {
+    ...PLAYGROUND.ja,
     pitch: "トロフィー、メダル、紋章、ボールや用具など、スポーツのエンブレムをSVGで描きます。",
     name: "道具（どうぐ）は、何かをするために使うものです。",
     nameLink: "名前について",
@@ -113,7 +117,8 @@ export function renderBuilder() {
   return readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8")
     .replace("<!--frame:head-->", pageHeadHtml(FRAME_TEXTS.builder))
     .replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS.builder, { meta: true }))
-    .replace("<!--frame:credits-->", pageCreditsHtml(ART, { href: NOTICE }));
+    .replace("<!--frame:credits-->", pageCreditsHtml(ART, { href: NOTICE }))
+    .replace("<!--family:language-->", `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>`);
 }
 
 /** demo/embed.html with its small credit line. */
@@ -130,18 +135,18 @@ export async function renderGallery() {
   const japan = new Set<string>(D.JAPANESE_IDS);
   const nav = [...Object.entries(D.EMBLEM_GROUPS).map(([group, ids]) => [group, group, ids.filter((id) => !japan.has(id)).length] as const), ["japan", "Japanese sports", D.JAPANESE_IDS.length] as const]
     .filter(([, , count]) => count > 0)
-    .map(([key, title, count]) => `<a href="#g-${key}">${title} <span>${count}</span></a>`)
+    .map(([key, title, count]) => `<a href="#g-${key}"><bdi data-group="${key}">${title}</bdi> <span>${count}</span></a>`)
     .join(" ");
   const body = `<main>
 <!--family:header-->
 <!--frame:header-->
-<p class="note">Every emblem in the package, in each style and turned, with its id and a button that copies it. The pictures are drawn in your browser from <code>dist/index.js</code>; the same list as text is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p>
+<p class="note"><span data-say="galNote">Every emblem in the package, in each style and turned, with its id and a button that copies it. The pictures are drawn in your browser from</span> <code>dist/index.js</code><span data-say="galNoteList">; the same list as text is</span> <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a><span data-say="galNoteEnd">.</span></p>
 <div class="finder">
-  <label class="fam-label" for="find">Find</label>
-  <input class="fam-field" id="find" type="search" placeholder="hockey, medal, crest:shield" autocomplete="off" data-testid="find" />
+  <label class="fam-label" for="find" data-say="find">Find</label>
+  <input class="fam-field" id="find" type="search" placeholder="hockey, medal, crest:shield" data-say-placeholder="findHint" autocomplete="off" data-testid="find" />
   <p class="count" id="count" role="status" aria-live="polite"></p>
 </div>
-<nav class="chips" aria-label="Groups">${nav}</nav>
+<nav class="chips" aria-label="Groups" data-say-label="groups">${nav}</nav>
 <div id="sections"><noscript><p>The gallery is drawn by a script. The list of every id, as text, is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p></noscript></div>
 <!--family:unreviewed-->
 <!--frame:credits-->
@@ -157,12 +162,12 @@ export function renderCompose() {
   const body = `<main>
 <!--family:header-->
 <!--frame:header-->
-<p class="note">The podium, the award case, sprite sheets, data addresses and a sport's equipment, each drawn in your browser from <code>dist/index.js</code>, with the call that made it and a button that copies it.</p>
+<p class="note"><span data-say="composeNote">The podium, the award case, sprite sheets, data addresses and a sport's equipment, each drawn in your browser from</span> <code>dist/index.js</code><span data-say="composeNoteEnd">, with the call that made it and a button that copies it.</span></p>
 <div class="fam-panel controls">
-  <div class="fam-row"><span class="fam-label">Look</span>
-    <div class="fam-seg" role="group" aria-label="Look" id="look" data-testid="look"><button type="button" data-value="inherit">Page</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
-  <div class="fam-row"><span class="fam-label">Words</span>
-    <div class="fam-seg" role="group" aria-label="Language of the titles" id="locale" data-testid="locale"><button type="button" data-value="en">English</button><button type="button" data-value="ja">日本語</button><button type="button" data-value="fr">Français</button></div></div>
+  <div class="fam-row"><span class="fam-label" data-say="look">Look</span>
+    <div class="fam-seg" role="group" aria-label="Look" data-say-label="look" id="look" data-testid="look"><button type="button" data-value="inherit" data-say="lookPage">Page</button><button type="button" data-value="light" data-say="light">Light</button><button type="button" data-value="dark" data-say="dark">Dark</button></div></div>
+  <div class="fam-row"><span class="fam-label" data-say="words">Words</span>
+    <div class="fam-seg" role="group" aria-label="Language of the titles" data-say-label="titlesLanguage" id="locale" data-testid="locale"><button type="button" data-value="en">English</button><button type="button" data-value="ja">日本語</button><button type="button" data-value="fr">Français</button></div></div>
 </div>
 <div class="compose-grid" id="cards"></div>
 <!--family:unreviewed-->
@@ -179,26 +184,26 @@ export function renderBrands() {
   const body = `<main>
 <!--family:header-->
 <!--frame:header-->
-<p class="note"><strong data-testid="draft">Draft designs</strong>: experimental and temporary, the logos will change. Twelve made-up makers of balls and gear and ten made-up teams, as SVG. Each mark stands alone; the name is optional. Every one is drawn here from <code>dist/brands-entry.js</code>, with the call that made it. Nothing on this page is a real company's or club's mark.</p>
+<p class="note"><strong data-testid="draft" data-say="draft">Draft designs</strong><span data-say="draftNote">: experimental and temporary, the logos will change. Twelve made-up makers of balls and gear and ten made-up teams, as SVG. Each mark stands alone; the name is optional. Every one is drawn here from</span> <code>dist/brands-entry.js</code><span data-say="draftNoteEnd">, with the call that made it. Nothing on this page is a real company's or club's mark.</span></p>
 <div class="fam-panel controls" id="brand-controls">
-  <div class="fam-row"><span class="fam-label">Look</span>
-    <div class="fam-seg" role="group" aria-label="Look" id="look" data-testid="look"><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
-  <div class="fam-row"><span class="fam-label">Name</span>
-    <div class="fam-seg" role="group" aria-label="Which parts of a maker's logo to draw" id="layout" data-testid="layout"><button type="button" data-value="mark">Mark only</button><button type="button" data-value="horizontal">Mark and name</button><button type="button" data-value="stacked">Stacked</button><button type="button" data-value="wordmark">Name only</button></div></div>
+  <div class="fam-row"><span class="fam-label" data-say="look">Look</span>
+    <div class="fam-seg" role="group" aria-label="Look" data-say-label="look" id="look" data-testid="look"><button type="button" data-value="light" data-say="light">Light</button><button type="button" data-value="dark" data-say="dark">Dark</button></div></div>
+  <div class="fam-row"><span class="fam-label" data-say="nameRow">Name</span>
+    <div class="fam-seg" role="group" aria-label="Which parts of a maker's logo to draw" data-say-label="layoutLabel" id="layout" data-testid="layout"><button type="button" data-value="mark" data-say="markOnly">Mark only</button><button type="button" data-value="horizontal" data-say="markAndName">Mark and name</button><button type="button" data-value="stacked" data-say="stacked">Stacked</button><button type="button" data-value="wordmark" data-say="nameOnly">Name only</button></div></div>
 </div>
-<h2 id="makers-h">Makers</h2>
+<h2 id="makers-h" data-say="makers">Makers</h2>
 <div class="brand-grid" id="makers" data-testid="makers"></div>
-<h2 id="teams-h">Teams</h2>
+<h2 id="teams-h" data-say="teams">Teams</h2>
 <div class="brand-grid" id="teams" data-testid="teams"></div>
-<h2 id="balls-h">On a ball</h2>
-<p class="fam-fine">A maker's mark is printed on the ball and wrapped onto it, so it curves and turns with the ball. Pick a maker and a ball.</p>
+<h2 id="balls-h" data-say="onABall">On a ball</h2>
+<p class="fam-fine" data-say="onABallNote">A maker's mark is printed on the ball and wrapped onto it, so it curves and turns with the ball. Pick a maker and a ball.</p>
 <div class="fam-panel controls">
-  <div class="fam-row"><label class="fam-label" for="ball-maker">Maker</label><select class="fam-field" id="ball-maker" data-testid="ball-maker"></select></div>
-  <div class="fam-row"><label class="fam-label" for="ball-kind">Ball</label><select class="fam-field" id="ball-kind" data-testid="ball-kind"><option value="ball:baseball">Baseball</option><option value="ball:softball">Softball</option><option value="ball:soccer">Soccer ball</option></select></div>
+  <div class="fam-row"><label class="fam-label" for="ball-maker" data-say="maker">Maker</label><select class="fam-field" id="ball-maker" data-testid="ball-maker"></select></div>
+  <div class="fam-row"><label class="fam-label" for="ball-kind" data-say="ball">Ball</label><select class="fam-field" id="ball-kind" data-testid="ball-kind"><option value="ball:baseball" data-say="baseball">Baseball</option><option value="ball:softball" data-say="softball">Softball</option><option value="ball:soccer" data-say="soccerBall">Soccer ball</option></select></div>
 </div>
 <div class="brand-balls" id="balls" data-testid="balls"></div>
-<h2 id="shirts-h">In your own drawing</h2>
-<p class="fam-fine">The logo as a group to place inside another SVG: here a plain T-shirt shape, drawn by this page, with a maker on the chest and a team on the sleeve.</p>
+<h2 id="shirts-h" data-say="ownDrawing">In your own drawing</h2>
+<p class="fam-fine" data-say="ownDrawingNote">The logo as a group to place inside another SVG: here a plain T-shirt shape, drawn by this page, with a maker on the chest and a team on the sleeve.</p>
 <div class="brand-shirts" id="shirts" data-testid="shirts"></div>
 <!--family:unreviewed-->
 <!--frame:credits-->
@@ -210,7 +215,7 @@ export function renderBrands() {
 }
 
 /** The scripts of the demo's pages: demo/<name>.ts, served and published as <name>.js. */
-export const DEMO_SCRIPTS = ["demo", "compose", "gallery", "brands", "embed", "embed-code"];
+export const DEMO_SCRIPTS = ["demo", "compose", "gallery", "brands", "embed", "embed-code", "words"];
 
 /**
  * The files a demo script imports for their types, and the files the browser loads in their place: the script imports ../src/index.ts, so that the editor and `pnpm typecheck` see the package's types,

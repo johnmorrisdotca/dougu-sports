@@ -45,3 +45,4 @@ export function embedCode(kind: Kind, id: EmblemId, options: EmbedOptions): stri
 
 /** The credit for what the picture shows. */
 export const CREDIT = "Drawn by Dougu Sports (MIT). No league's, team's or maker's mark is in any emblem.";
+export const CREDIT_JA = "Dougu Sportsで描いています（MIT）。どのエンブレムにも、リーグ、チーム、メーカーのマークは入っていません。";
