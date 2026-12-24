@@ -155,7 +155,6 @@ test.describe("Put it in your page", () => {
     await page.goto("/?id=medal:gold&embed=iframe&eturn=turnable");
     await expect(page.locator(`${PANEL} [part="code"]`)).toContainText("turnable=1");
     await expect(tab(page, "iframe")).toHaveAttribute("aria-selected", "true");
-    await page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]').click();
     await page.locator("kazoku-language-picker .opener").click();
     await page.locator('kazoku-language-picker [data-v="ja"]').click();
     await expect(page.locator("#embed-h")).toHaveText("ページに入れる");
@@ -165,7 +164,9 @@ test.describe("Put it in your page", () => {
 
   test("every control of the panel is in the demo's own style", async ({ page }) => {
     await page.goto("/");
-    const bad = await page.locator("#embed-turn button, #embed-download").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 44 || getComputedStyle(el).borderRadius === "0px").map((el) => el.textContent));
+    // 44 pixels for a finger; with a mouse the family's controls are 36, and 30 for a choice inside a row.
+    const touch = test.info().project.use.hasTouch === true;
+    const bad = await page.locator("#embed-turn button, #embed-download").evaluateAll((els, touch) => els.filter((el) => el.getBoundingClientRect().height < (touch ? 44 : el.closest(".fam-seg") ? 30 : 36) || getComputedStyle(el).borderRadius === "0px").map((el) => el.textContent), touch);
     expect(bad).toEqual([]);
   });
 });

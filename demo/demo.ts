@@ -16,7 +16,7 @@ import type { BackgroundPresetName } from "../scripts/family-backgrounds.ts";
 
 declare global {
   interface Window {
-    /** The family's language chooser, made by the page (scripts/family-template.mjs). */
+    /** The family's language chooser, made by the page (kazoku-ui's family template). */
     familyPage?: { say(): void };
   }
 }

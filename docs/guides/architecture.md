@@ -66,4 +66,4 @@ A still emblem is drawn once. A turning one is redrawn when its angle changes, a
 | `pnpm test:demo` | the demo in a real browser at a phone's width and a desk's |
 | `pnpm docs:check` | every export has a doc comment and a running example; every guide has its front matter and its links lead somewhere |
 
-The family's shared files (`scripts/family-template.mjs`, `scripts/docs-site.mjs` and the rest) are copied byte for byte between packages; do not edit one here.
+The family's shared parts (the header, footer, stylesheet, README block and documentation generator) come from `@johnmorrisdotca/kazoku-ui`; change them there.

@@ -20,18 +20,6 @@
     {
       "includes": ["examples/svelte/DouguEmblem.svelte"],
       "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } }
-    },
-    {
-      "includes": ["scripts/docs-site.mjs"],
-      "linter": {
-        "rules": {
-          "suspicious": { "noEmptyBlockStatements": "off", "useIterableCallbackReturn": "off" }
-        }
-      }
-    },
-    {
-      "includes": ["scripts/family-template.mjs"],
-      "linter": { "rules": { "suspicious": { "noShadowRestrictedNames": "off" } } }
     }
   ]
 }

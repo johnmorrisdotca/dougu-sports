@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 const noSideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
@@ -205,14 +205,16 @@ test("the gallery lists every emblem with its id, finds one by a word, and copie
   await expect(page.locator("#count")).toHaveText(`${total} of ${total} emblems`);
 });
 
-test("44 pixels is the least a control gives a finger", async ({ page }) => {
+test("a finger gets 44 pixels at least; with a mouse the family's controls are 36, and 30 for a choice inside a row", async ({ page }) => {
+  const touch = test.info().project.use.hasTouch === true;
+  const least = (control: Locator) => control.evaluate((el, touch) => (touch ? 43.5 : el.closest(".fam-seg") ? 29.5 : 35.5), touch);
   await page.goto("/gallery.html");
   await expect(page.locator(".cards li").first()).toBeVisible();
-  for (const control of await page.locator(".copy").all().then((all) => all.slice(0, 4))) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+  for (const control of await page.locator(".copy").all().then((all) => all.slice(0, 4))) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(await least(control));
   await page.goto("/");
   for (const control of await page.locator("#style button, #theme button, #size button, #tint button, #emblem, #engrave, #puck-design, #puck-ring, #puck-text, #puck-name, #puck-number, #puck-sign button, #puck-seed").all()) {
     const box = (await control.boundingBox())!;
-    expect(box.height).toBeGreaterThanOrEqual(43.5);
+    expect(box.height).toBeGreaterThanOrEqual(await least(control));
   }
 });
 
@@ -245,19 +247,18 @@ test("the background is off by default, and a chosen one is a picture behind the
 test("the header's language picker and theme switch answer, and keep their choice in the address", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]').click();
   await page.locator("kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await expect(page).toHaveURL(/lang=ja/);
+  await page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]').click();
   await page.locator('kazoku-theme-switch [data-v="dark"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page).toHaveURL(/theme=dark/);
   await page.goto(page.url());
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]').click();
   await page.locator("kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

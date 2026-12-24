@@ -1,11 +1,19 @@
 /* Dougu's own part of the demo: the stage, the sliders and the gallery. family.css is the shared look. */
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
+/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
+@media (max-width: 999px) {
+  header .intro { flex-basis: 100%; }
+}
 .controls { padding-bottom: 10px; }
 .note { color: var(--ink); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 12px; }
 .stage { border-top: 1px solid var(--rule); padding: 24px 12px; display: grid; justify-items: center; align-items: center; min-height: 320px; overflow-x: auto; color: var(--ink); }
 .stage[data-look="light"] { background: #ffffff; color: #20262d; }
 .stage[data-look="dark"] { background: #14181c; color: #eef1f3; }
 .stage svg { display: block; max-width: 100%; height: auto; }
-select.fam-field { max-width: 100%; min-width: 14rem; height: 44px; -webkit-appearance: none; appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px; background-repeat: no-repeat; }
+select.fam-field { max-width: 100%; min-width: 14rem; -webkit-appearance: none; appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .range { flex: 1 1 10rem; min-width: 8rem; height: 44px; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; }
 .range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--rule); }
 .range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
@@ -28,19 +36,17 @@ details > pre { margin: 0; padding: 0 14px 14px; overflow-x: auto; font-family: 
 .cards figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
 .cards svg { display: block; margin: 0 auto 2px; }
 .finder { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
-.finder .fam-field { flex: 1 1 14rem; min-height: 44px; }
+.finder .fam-field { flex: 1 1 14rem; }
 .finder .count { margin: 0; color: var(--ink); font-size: .85rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; color: var(--ink); text-decoration: none; background: var(--surface); }
 .chips a span { color: var(--muted); margin-left: 6px; font-size: .8rem; }
 .cards .copies { display: flex; gap: 8px; margin: 10px 0 0; }
-.cards .copies button { min-height: 44px; }
 .cards li[hidden], #sections section[hidden] { display: none; }
 .stage:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .stage { cursor: grab; }
 .hint { margin-top: 0; }
 kazoku-page-header + .play { margin-top: 12px; }
-.fam-button.play, .case-play { min-height: 44px; min-width: 44px; }
 .play .when-on, .play .when-off, .case-play .when-on, .case-play .when-off { display: none; }
 .play[aria-pressed="false"] .when-off, .play[aria-pressed="true"] .when-on, .case-play[aria-pressed="false"] .when-off, .case-play[aria-pressed="true"] .when-on { display: inline; }
 .case { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -57,14 +63,12 @@ kazoku-page-header + .play { margin-top: 12px; }
 .compose-card .art svg { max-width: 100%; height: auto; }
 .compose-card pre { margin: 8px 0; padding: 8px; overflow-x: auto; font-family: var(--mono); font-size: .75rem; border: 1px solid var(--rule); border-radius: 8px; }
 .compose-card .copies { margin: 8px 0 0; }
-.compose-card .copy { min-height: 44px; }
 .sprite-grid { display: flex; flex-wrap: wrap; gap: 4px; line-height: 0; }
 .sprite-stats { font-size: .85rem; color: var(--muted); margin: 8px 0 0; }
 .compose-card img.uri { display: block; margin: 0 auto; }
 .compose-card .backdrop { width: 96px; height: 96px; background-size: contain; background-repeat: no-repeat; background-position: center; margin: 0 auto; }
 .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 10px; }
 .check input { width: 22px; height: 22px; }
-#ball-sample, #ball-clear { min-height: 44px; }
 #ball-note { align-self: center; }
 #makers-h, #teams-h, #balls-h, #shirts-h { margin: 28px 0 8px; font-size: 1.25rem; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
@@ -79,7 +83,6 @@ kazoku-page-header + .play { margin-top: 12px; }
 .brand-art svg { max-width: 100%; height: auto; display: block; }
 .brand-note { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
 .brand-card .copies { margin: 8px 0 0; }
-.brand-card .copy { min-height: 44px; }
 .brand-card pre { margin: 8px 0; padding: 8px; overflow-x: auto; font-family: var(--mono); font-size: .75rem; border: 1px solid var(--rule); border-radius: 8px; }
 .brand-ball-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 12px; }
 .brand-ball-row figure, .brand-shirts figure { margin: 0; text-align: center; font-size: .8rem; color: var(--muted); }
@@ -100,9 +103,6 @@ section.play { display: flex; flex-direction: column; overflow: clip; }
 .picks button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 @media (max-width: 899px) {
   main { padding-top: 12px; }
-  header { margin-bottom: 6px; gap: 4px 12px; }
-  .intro { min-height: 0; }
-  header nav { gap: 6px 8px; }
   .stagepin #spin-row .fam-label, .stagepin #turn-row .fam-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .stagepin #turn-row output { display: none; }
   .stagepin .range { min-width: 4rem; }
@@ -132,4 +132,3 @@ button.play { display: inline-flex; width: auto; }
 .stage-view { display: grid; justify-items: center; align-items: center; transform-origin: 50% 50%; }
 #view-bar { margin-top: 8px; }
 #view-bar { --kazoku-accent: var(--ink); --kazoku-ink: var(--ink); --kazoku-surface: var(--surface); --kazoku-line: var(--rule); }
-#embed-panel .fam-button, #embed-panel .fam-seg button { min-height: 48px; }

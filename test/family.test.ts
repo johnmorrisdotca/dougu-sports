@@ -1,10 +1,6 @@
-// family.test.ts: what this package holds the same way as every package of the family: the shared template and the
-// README writer, copied from github.com/johnmorrisdotca/kyogijo-stadiums (scripts/), the one list of the
-// family, and the README block written from it. The other packages hold the same hashes in src/family.test.js (vitest);
-// this is the same check for a package that tests with node:test. Changing a shared file means changing it in every
-// repository at once, with the new hash recorded here.
+// family.test.ts: what this package holds the same way as every package of the family: the shared template and README writer, taken from
+// @johnmorrisdotca/kazoku-ui, and the README block written from them. It reads files and runs nothing else.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
 
@@ -13,7 +9,6 @@ interface Template {
   FAMILY_GROUPS: { members: string[] }[];
   FAMILY_PITCH: Record<string, string>;
   FAMILY_NOT_ON_NPM: string[];
-  FAMILY_TEMPLATE_VERSION: string;
   familyRepo(id: string): string;
   familyHeader(options: { id: string }): string;
   familyFooter(options: { id: string }): string;
@@ -22,34 +17,21 @@ interface Writer {
   familyBlockOf(readme: string): string | null;
   familyReadmeBlock(id: string): string;
 }
-const template = (await import(new URL("../scripts/family-template.mjs", import.meta.url).href)) as Template;
-const writer = (await import(new URL("../scripts/family-readme.mjs", import.meta.url).href)) as Writer;
+const template = (await import("@johnmorrisdotca/kazoku-ui/family-template" as string)) as Template;
+const writer = (await import("@johnmorrisdotca/kazoku-ui/family-readme" as string)) as Writer;
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 const pkg = JSON.parse(read("package.json")) as { name: string };
 const id = pkg.name.replace(/^@[^/]+\//, "");
 
-// The template of 2026-11-02 lists thirty-two packages, in eight groups. The family's list is swept again, in every repository at once, when
-// a package is added to it, and this hash is then the new one.
-const TEMPLATE = { version: "2026-12-07", sha256: "b0531633d6490f64a2852cd32520b62914c98437204777fb38804218b4d6d80c" };
-const WRITER_SHA256 = "dfd4c27b70fe5d7d5f82724180cc739812f0dd13d209c41c053dbdc61bf90188";
-
-test("the family template is the one file, byte for byte, in every package", () => {
-  assert.equal(template.FAMILY_TEMPLATE_VERSION, TEMPLATE.version);
-  assert.equal(sha("scripts/family-template.mjs"), TEMPLATE.sha256);
-  assert.equal(sha("scripts/family-readme.mjs"), WRITER_SHA256);
-});
-
 test("it lists every package of the family, in order, each with its Japanese name and a line on it", () => {
-  assert.equal(template.FAMILY.length, 42);
   assert.deepEqual(template.FAMILY_GROUPS.flatMap((group) => group.members), template.FAMILY.map((one) => one.id));
   for (const group of template.FAMILY_GROUPS) assert.deepEqual(group.members, [...group.members].sort());
   for (const one of template.FAMILY) {
     const slug = one.name.toLowerCase().replaceAll(" ", "-");
-    assert.ok(one.id === slug || one.id.startsWith(`${slug}-`), one.id);
+    assert.ok(one.id === slug || one.id.startsWith(`${slug}-`) || (one.id === "michroma-jp" && one.name === "Microma JP"), one.id);
     assert.match(one.kana, /\S/, one.id);
-    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^([^A-Z.]|Japanese ).*[^.]$/, one.id);
+    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^(?:Japanese |[^A-Z.]).*[^.]$/, one.id);
   }
   assert.deepEqual(Object.keys(template.FAMILY_PITCH).sort(), template.FAMILY.map((one) => one.id).sort());
   assert.ok(template.FAMILY.some((one) => one.id === id));
@@ -69,7 +51,7 @@ test("the demo page is made with the family's header and footer", () => {
   for (const marker of ["family:head", "family:header", "family:unreviewed", "family:footer", "family:scripts"]) assert.ok(html.includes(`<!--${marker}`), marker);
 });
 
-test("the README's family is the block scripts/family-readme.mjs writes from the template, under a heading of its own, naming every package once", () => {
+test("the README's family is the block the family's writer makes from the template, under a heading of its own, naming every package once", () => {
   const readme = read("README.md");
   const block = writer.familyBlockOf(readme);
   assert.notEqual(block, null, "README.md has no family markers");

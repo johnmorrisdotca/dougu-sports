@@ -1,4 +1,4 @@
-// The demo's pages, made from demo/index.html and the family's shared head, header, footer and language chooser (family-template.mjs), and the gallery, made from the built package. The Pages build
+// The demo's pages, made from demo/index.html and the family's shared head, header, footer and language chooser (kazoku-ui), and the gallery, made from the built package. The Pages build
 // (site.ts) writes them into site/, and the dev server (dev.ts) serves the same text, so the tests play the page that is published.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -7,7 +7,7 @@ import { build, transformSync } from "esbuild";
 import type { Plugin } from "esbuild";
 
 import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const id = "dougu-sports";
 const NOTICE = "https://github.com/johnmorrisdotca/dougu-sports/blob/main/NOTICE.md";
@@ -46,6 +46,8 @@ const WORDS = {
     pitch: "Sports emblems as SVG: trophies, medals, crests, balls and gear.",
     name: "Dougu (道具, どうぐ) is Japanese for equipment: the things a task is done with.",
     nameLink: "The name",
+    pageDocs: "Docs",
+    pageApi: "API",
     foot: "Sports emblems as SVG, with no dependencies.",
     play: "Auto-turn",
     stop: "Stop",
@@ -66,6 +68,8 @@ const WORDS = {
     pitch: "トロフィー、メダル、紋章、ボールや用具など、スポーツのエンブレムをSVGで描きます。",
     name: "道具（どうぐ）は、何かをするために使うものです。",
     nameLink: "名前について",
+    pageDocs: "ドキュメント",
+    pageApi: "API",
     foot: "スポーツのエンブレムをSVGで描きます。依存パッケージはありません。",
     play: "自動回転",
     stop: "停止",
@@ -90,7 +94,7 @@ function withFamily(html: string, texts: (typeof FRAME_TEXTS)[keyof typeof FRAME
     .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
     .replace("<!--frame:credits-->", pageCreditsHtml(credits, { href: NOTICE }))
     .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en), description: texts.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id }))
+    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
     .replace("<!--family:footer-->", familyFooter({ id }))
     .replace(
