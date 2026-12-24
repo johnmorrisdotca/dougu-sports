@@ -66,4 +66,4 @@ console.log(emblemInfo("trophy:hockey-cup").kind, emblemInfo("medal:gold").kind)
 | `pnpm test:demo` | スマートフォン幅とデスクトップ幅の両方で、デモを実際のブラウザーで確認 |
 | `pnpm docs:check` | すべてのエクスポートにドキュメントコメントと実行できる例があること、すべてのガイドにフロントマターがあること、リンクの行き先が存在すること |
 
-ファミリーで共有するファイル（`scripts/family-template.mjs`、`scripts/docs-site.mjs` など）は、パッケージ間でバイト単位まで同一のコピーです。ここでは編集しないでください。
+ファミリーで共有する部品（ヘッダー、フッター、スタイルシート、READMEの一覧、ドキュメントの生成ツール）は `@johnmorrisdotca/kazoku-ui` のものです。直すときはそちらを直します。

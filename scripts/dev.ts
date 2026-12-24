@@ -6,6 +6,8 @@ import { extname, join, normalize } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
+
 import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderBuilder, renderCompose, renderEmbed, renderGallery, renderIndex } from "./page.ts";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
@@ -30,6 +32,7 @@ createServer(async (request, response) => {
       : rel === "gallery.html" ? Buffer.from(await renderGallery())
       : rel === "compose.html" ? Buffer.from(renderCompose())
       : rel === "brands.html" ? Buffer.from(renderBrands())
+      : rel === "family.css" ? await readFile(familyCssPath())
       : rel === "family-backgrounds.js" ? Buffer.from(backgroundsModule())
       : DEMO_SCRIPTS.some((name) => rel === `${name}.js`) ? Buffer.from(await demoScript(rel.slice(0, -3)))
       : await readFile(file);

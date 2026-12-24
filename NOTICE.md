@@ -89,5 +89,5 @@ A piece of gear claims no size of its own, but these three are drawn from the si
 
 | What | Made from | Terms |
 | --- | --- | --- |
-| The demo's page | Written for this package, with the family stylesheet `demo/family.css` | MIT |
+| The demo's page | Written for this package, with the family stylesheet from `@johnmorrisdotca/kazoku-ui` | MIT |
 | The README's pictures (`docs/images`) | Taken by `scripts/screenshots.ts` from the demo, which draws the package's own emblems | MIT |
