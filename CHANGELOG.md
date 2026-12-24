@@ -6,7 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
-- Each demo page says at the top what it is, with a way home, and shows its credits at the foot; the embed page shows a small credit line. / デモの各ページの上部にページの内容とホームへのリンクを、下部に出典を表示します。埋め込みページには出典を小さく表示します。
+- Each demo page says at the top what it is, with a way home, and shows its credits at the foot; the embed page shows a small credit line.
 
 ## [1.3.0] - 2026-12-23
 
