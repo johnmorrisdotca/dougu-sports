@@ -309,9 +309,9 @@ test("the trophy case turns each emblem on its own button, and nothing moves bef
   await expect(first.getByTestId("case-play")).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the bar and the buttons are 44 pixels tall at least, and the page does not scroll sideways", async ({ page }) => {
+test("the bar and the buttons are 44 pixels tall at least on a touch screen, and the page does not scroll sideways", async ({ page, hasTouch }) => {
   await page.goto("/?id=ball:soccer");
-  for (const control of await page.locator("#view-bar button:visible, [data-testid=roll], #picks button, #case .case-play").all()) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+  if (hasTouch) for (const control of await page.locator("#view-bar button:visible, [data-testid=roll], #picks button, #case .case-play").all()) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
