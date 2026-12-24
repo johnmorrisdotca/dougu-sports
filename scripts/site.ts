@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { build } from "esbuild";
 
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
-import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderCompose, renderGallery, renderIndex } from "./page.ts";
+import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderBuilder, renderCompose, renderEmbed, renderGallery, renderIndex } from "./page.ts";
 
 /** What the family's card shows (scripts/screenshots.ts makes it): the words of og:image:alt and of the README's top picture. */
 const ALT = "Dougu Sports: a soccer ball, a baseball glove, a gold cup with two handles, a basketball and a tennis racket, drawn as SVG.";
@@ -25,6 +25,8 @@ rmSync("site/kazoku-parts.src.js");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 writeFileSync("site/index.html", renderIndex().replace("</head>", `  ${thumbnailHead(pkg, { alt: ALT })}\n</head>`));
 publishThumbnails(".", "site");
+writeFileSync("site/builder.html", renderBuilder());
+writeFileSync("site/embed.html", renderEmbed());
 writeFileSync("site/gallery.html", await renderGallery());
 writeFileSync("site/compose.html", renderCompose());
 writeFileSync("site/brands.html", renderBrands());

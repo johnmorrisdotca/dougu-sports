@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Each demo page says at the top what it is, with a way home, and shows its credits at the foot; the embed page shows a small credit line.
+
 ## [1.3.0] - 2026-12-23
 
 - Every emblem has tags by kind: `findEmblems` searches by kind or name in English, Japanese and French, `TAGS`, `emblemTags` and `emblemTagCounts` give the kinds, and `emblemInfo` carries `tags`.

@@ -14,7 +14,7 @@ test("the embed page draws the emblem the address asks for, and fetches nothing 
   await expect(page.locator("dougu-emblem svg")).toBeVisible();
   await expect(page.locator("dougu-emblem")).toHaveAttribute("variant", "line");
   expect(await page.locator("dougu-emblem svg").getAttribute("width")).toBe("120");
-  expect(asked.every((path) => /^\/(embed\.(html|js)|dist\/.*\.js)$/.test(path) || path === "/favicon.ico")).toBe(true);
+  expect(asked.every((path) => /^\/(embed\.(html|js)|(dist|kazoku-ui)\/.*\.js)$/.test(path) || path === "/favicon.ico")).toBe(true);
 });
 
 test("by default it is still, with no controls", async ({ page }) => {

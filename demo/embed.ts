@@ -5,10 +5,13 @@
 //   &turnable=1                   a drag, the arrow keys and Space turn it
 //   &autoplay=1&speed=24          it turns by itself (not for a reader who prefers reduced motion), with a small Pause button
 // It draws when something changes, and nothing while it is out of sight or the tab is hidden.
+import "@johnmorrisdotca/kazoku-ui/page-frame/define";
 import "../src/element.ts";
 import type { DouguEmblem } from "../src/element.ts";
 
 const query = new URLSearchParams(location.search);
+const locale = query.get("locale");
+if (locale === "ja" || locale === "fr") document.documentElement.lang = locale;
 const frame = document.getElementById("frame")!;
 const pause = document.getElementById("pause") as HTMLButtonElement;
 const element = document.createElement("dougu-emblem") as DouguEmblem;

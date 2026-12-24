@@ -6,7 +6,7 @@ import { extname, join, normalize } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderCompose, renderGallery, renderIndex } from "./page.ts";
+import { DEMO_SCRIPTS, backgroundsModule, demoScript, renderBrands, renderBuilder, renderCompose, renderEmbed, renderGallery, renderIndex } from "./page.ts";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const port = Number(process.env.PORT ?? 7200);
@@ -25,6 +25,8 @@ createServer(async (request, response) => {
   try {
     const body = site ? await readFile(file)
       : rel === "index.html" ? Buffer.from(renderIndex())
+      : rel === "builder.html" ? Buffer.from(renderBuilder())
+      : rel === "embed.html" ? Buffer.from(renderEmbed())
       : rel === "gallery.html" ? Buffer.from(await renderGallery())
       : rel === "compose.html" ? Buffer.from(renderCompose())
       : rel === "brands.html" ? Buffer.from(renderBrands())
