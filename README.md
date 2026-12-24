@@ -226,6 +226,8 @@ More pages: [turning](./docs/turning.md), [engraving](./docs/engraving.md), [lay
 
 ほかのページ：[回転](./docs/turning.ja.md)、[刻印](./docs/engraving.ja.md)、[置き場所](./docs/layout.ja.md)、[有名なトロフィー](./docs/famous-trophies.ja.md)、[日本の競技](./docs/japanese-sports.ja.md)、[すべての id](./docs/gallery.ja.md)。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 Dougu (道具, *dōgu*, どうぐ) is Japanese for a tool or a piece of equipment: the things a task is done with. The package is the equipment of sport, as pictures.
