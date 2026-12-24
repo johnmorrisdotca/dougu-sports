@@ -3,10 +3,12 @@
   --intro-room: 8rem;
   --intro-room-wide: 5.25rem;
 }
-/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
-@media (max-width: 999px) {
-  header .intro { flex-basis: 100%; }
-}
+/* The links sit beside the title in both languages, or on a narrow window in a row of their own in both. */
+header .intro { flex: 1 1 0; }
+header .name a { white-space: nowrap; }
+@media (max-width: 1079px) { header .intro { flex-basis: 100%; } }
+@media (max-width: 480px) { header nav a { padding: 0 2px; } }
+@media (max-width: 389px) { header .intro { min-height: 9.5rem; } }
 .controls { padding-bottom: 10px; }
 .note { color: var(--ink); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 12px; }
 .stage { border-top: 1px solid var(--rule); padding: 24px 12px; display: grid; justify-items: center; align-items: center; min-height: 320px; overflow-x: auto; color: var(--ink); }
