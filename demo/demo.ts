@@ -10,7 +10,8 @@ import "@johnmorrisdotca/kazoku-ui/speed-buttons/define";
 import type { SpeedButtonsElement } from "@johnmorrisdotca/kazoku-ui/speed-buttons/element";
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
-import { CREDIT, KINDS, embedCode, type Kind } from "./embed-code.ts";
+import { CREDIT, CREDIT_JA, KINDS, embedCode, type Kind } from "./embed-code.ts";
+import { groupName, onLanguage, pageLang as locale, words } from "./words.ts";
 import type { ViewState } from "@johnmorrisdotca/kazoku-ui/view-controls";
 import type { BackgroundPresetName } from "../scripts/family-backgrounds.ts";
 
@@ -54,12 +55,14 @@ const state: State = {
   turn: params.get("turn") === "1" ? "1" : "0",
 };
 
-$("emblem").innerHTML = Object.entries(D.EMBLEM_GROUPS)
-  .filter(([, ids]) => ids.length > 0)
-  .map(([group, ids]) => `<optgroup label="${group}">${ids.map((id) => `<option value="${id}">${D.emblemName(id)} (${id})</option>`).join("")}</optgroup>`)
-  .join("");
+function listEmblems() {
+  $("emblem").innerHTML = Object.entries(D.EMBLEM_GROUPS)
+    .filter(([, ids]) => ids.length > 0)
+    .map(([group, ids]) => `<optgroup label="${groupName(group)}">${ids.map((id) => `<option value="${id}">${D.emblemName(id, locale())} (${id})</option>`).join("")}</optgroup>`)
+    .join("");
+}
+listEmblems();
 
-const locale = () => (document.documentElement.lang === "ja" ? "ja" : "en");
 /** True while the stage turns only because the mouse is over it (leaving stops it); Auto-turn and `?turn=1` are the reader's own. */
 let hoverPlay = false;
 /** What the stage draws with: the look, and how the turning behaves. The emblem waits still when the page opens and turns while the mouse is over it; `?turn=1` has it turn by itself from the start (not for a reader who prefers reduced motion), unless the address holds an angle. */
@@ -165,9 +168,9 @@ panel.preview = ({ kind }) => {
   holder.innerHTML = kind === "image" ? code.img : kind === "svg" ? code.svg : code.element;
   return holder;
 };
-const STILL_NOTE = { en: "The picture beside the code stays still. The code turns it by itself.", ja: "コードの横の絵は止まっています。このコードを入れると、自動で回ります。" };
-panel.note = () => (embedState.turn === "autoplay" ? STILL_NOTE[locale()] : "");
-panel.credits = CREDIT;
+panel.note = () => (embedState.turn === "autoplay" ? words().stillNote : "");
+const creditPanel = () => { panel.credits = locale() === "ja" ? CREDIT_JA : CREDIT; };
+creditPanel();
 panel.addEventListener("kazoku-embedchange", (event) => {
   const { kind, size, reason } = (event as CustomEvent<EmbedChangeDetail>).detail;
   if (reason === "kind") {
@@ -223,7 +226,7 @@ function draw() {
   const stage = $("stage");
   stage.dataset.look = state.background !== "" ? "background" : state.theme === "light" || state.theme === "dark" ? state.theme : "page";
   paintBackground();
-  $("note").textContent = `${info.en} · ${info.ja} · ${info.kind}, from ${info.source}.`;
+  $("note").textContent = locale() === "ja" ? info.ja : `${info.en} · ${info.ja}`;
   $<HTMLSelectElement>("emblem").value = state.id;
   $<HTMLSelectElement>("background").value = state.background;
   for (const b of $("picks").querySelectorAll<HTMLButtonElement>("button")) b.setAttribute("aria-pressed", String(b.dataset.id === state.id));
@@ -299,8 +302,8 @@ function turnOnHover(stage: HTMLElement, control: { readonly playing: boolean; r
   const hover = { get on() { return hoverPlay; }, set on(value: boolean) { hoverPlay = value; } };
   turnOnHover($("stage"), barTurn, hover);
 }
-// The language chooser changes <html lang>; the stage's spoken description follows it.
-new MutationObserver(() => { turner.update(state.id, turnOptions()); drawPicks(); drawEmbed(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+// The language chooser changes <html lang>; the names and the drawings' spoken descriptions follow it.
+onLanguage(() => { listEmblems(); creditPanel(); drawPicks(); draw(); listPucks(); drawPuck(); $("ball-note").textContent = ""; });
 
 drawPicks();
 draw();
@@ -330,7 +333,10 @@ window.familyPage?.say();
 
 // The puck workshop: a printed puck whose face is made from the fields beside it, turned by dragging it.
 const PUCK_IDS = D.PUCK_IDS;
-$("puck-design").innerHTML = PUCK_IDS.map((id) => `<option value="${id}">${D.emblemName(id)} (${id})</option>`).join("");
+function listPucks() {
+  $("puck-design").innerHTML = PUCK_IDS.map((id) => `<option value="${id}">${D.emblemName(id, locale())} (${id})</option>`).join("");
+}
+listPucks();
 const puck: { id: D.PuckId; ring: string; text: string; name: string; number: string; sign: string; seed: number } = { id: PUCK_IDS[0], ring: "", text: "", name: "", number: "", sign: "", seed: 7 };
 const puckTurner = D.bindTurn($("puck-stage"), puck.id, { size: 256, speed: 36 });
 /** What the fields ask for: only what was typed, so the puck's own words show through until they are replaced. */
@@ -348,7 +354,7 @@ function puckFace() {
 }
 function drawPuck() {
   const face = puckFace();
-  puckTurner.update(puck.id, { size: 256, face });
+  puckTurner.update(puck.id, { size: 256, face, locale: locale() });
   $<HTMLSelectElement>("puck-design").value = puck.id;
   for (const b of $("puck-sign").querySelectorAll<HTMLButtonElement>("button")) b.setAttribute("aria-pressed", String(b.dataset.value === puck.sign));
   $("puck-seed-out").textContent = String(puck.seed);
@@ -393,7 +399,7 @@ function ballOptions(): D.EmblemOptions {
 }
 function drawBall() {
   const options = ballOptions();
-  ballTurner.update(ball.id, options);
+  ballTurner.update(ball.id, { ...options, locale: locale() });
   $<HTMLSelectElement>("ball-id").value = ball.id;
   $<HTMLInputElement>("ball-line2").placeholder = `DIGITAL ${(BALL_WORDS[ball.id] ?? "").toUpperCase()}`;
   $<HTMLInputElement>("ball-word").placeholder = BALL_WORDS[ball.id] ?? "";
@@ -407,15 +413,15 @@ for (const key of ["colour", "two", "second", "mark"] as const) {
 }
 for (const [key, id] of [["stamp", "ball-stamp"], ["sign", "ball-sign"], ["script", "ball-script"]] as const) $(id).addEventListener("change", () => { ball[key] = $<HTMLInputElement>(id).checked; drawBall(); });
 for (const [key, id] of [["line1", "ball-line1"], ["line2", "ball-line2"], ["word", "ball-word"]] as const) $(id).addEventListener("input", () => { ball[key] = $<HTMLInputElement>(id).value; drawBall(); });
-$("ball-sample").addEventListener("click", () => { ball.logo = SAMPLE_LOGO; $("ball-note").textContent = "Sample logo."; drawBall(); });
+$("ball-sample").addEventListener("click", () => { ball.logo = SAMPLE_LOGO; $("ball-note").textContent = words().logoSample; drawBall(); });
 $("ball-clear").addEventListener("click", () => { ball.logo = ""; $<HTMLInputElement>("ball-logo").value = ""; $("ball-note").textContent = ""; drawBall(); });
 $("ball-logo").addEventListener("change", () => {
   const file = $<HTMLInputElement>("ball-logo").files?.[0];
   if (file === undefined) return;
-  if (file.size > 300000) { $("ball-note").textContent = "That file is over 300 kB: pick a smaller one."; return; }
+  if (file.size > 300000) { $("ball-note").textContent = words().logoBig; return; }
   const reader = new FileReader();
   // The file is read in the browser into a data URI, and the package draws it on the ball; nothing leaves the page.
-  reader.addEventListener("load", () => { ball.logo = String(reader.result); $("ball-note").textContent = file.type.includes("svg") ? "SVG: wrapped onto the ball exactly." : "Picture: laid on in small pieces."; drawBall(); });
+  reader.addEventListener("load", () => { ball.logo = String(reader.result); $("ball-note").textContent = file.type.includes("svg") ? words().logoSvg : words().logoPicture; drawBall(); });
   reader.readAsDataURL(file);
 });
 drawBall();

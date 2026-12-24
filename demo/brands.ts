@@ -4,6 +4,8 @@
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import * as B from "../src/brands-entry.ts";
 import { callButtons, refreshCall, showCalls } from "./callpanel.ts";
+import { GENRES, NOTES } from "./brand-words.ts";
+import { fill, onLanguage, pageLang, words } from "./words.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const esc = (text: unknown) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -20,6 +22,8 @@ const state: { look: Look; layout: B.LogoLayout; maker: B.MakerId; ball: string 
 };
 
 const SIZES = [16, 24, 32, 48];
+const genre = (name: string) => (pageLang() === "ja" ? (GENRES[name] ?? name) : name);
+const note = (id: string, english: string) => (pageLang() === "ja" ? NOTES[id]! : english);
 const address = createAddressState({ defaults: { look: "light", layout: "mark", maker: "arvane", ball: "ball:baseball" } });
 
 function makerCard(id: B.MakerId): string {
@@ -30,7 +34,7 @@ function makerCard(id: B.MakerId): string {
   const small = SIZES.map((size) => B.makerLogo(id, { theme, size, title: false })).join("");
   const mono = [B.makerLogo(id, { color: "mono", size: 48, title: false }), B.makerLogo(id, { color: "mono", layout: "horizontal", size: 40, title: false })].join("");
   const code = `import { makerLogo } from "@johnmorrisdotca/dougu-sports/brands";\n\nconst svg = makerLogo("${id}", { layout: "${layout}", theme: "${theme}" });\nconst oneColour = makerLogo("${id}", { color: "mono", ink: "#111827" });\n`;
-  return `<article class="brand-card" id="maker-${id}" data-testid="maker-${id}"><h3>${esc(data.name)} <span>${esc(data.genre)}</span></h3><div class="brand-art" data-look="${theme}"><div class="big">${big}</div><div class="small" aria-hidden="true">${small}</div><div class="mono" aria-hidden="true">${mono}</div></div><p class="brand-note">${esc(data.note)}</p>${callButtons(`maker-${id}`, data.name, code, data.name, esc)}</article>`;
+  return `<article class="brand-card" id="maker-${id}" data-testid="maker-${id}"><h3>${esc(data.name)} <span>${esc(genre(data.genre))}</span></h3><div class="brand-art" data-look="${theme}"><div class="big">${big}</div><div class="small" aria-hidden="true">${small}</div><div class="mono" aria-hidden="true">${mono}</div></div><p class="brand-note">${esc(note(id, data.note))}</p>${callButtons(`maker-${id}`, data.name, code, data.name, esc)}</article>`;
 }
 
 function teamCard(id: B.TeamId): string {
@@ -40,16 +44,16 @@ function teamCard(id: B.TeamId): string {
   const small = SIZES.map((size) => B.teamLogo(id, { theme, size, title: false })).join("");
   const mono = B.teamLogo(id, { color: "mono", size: 48, title: false });
   const code = `import { teamLogo } from "@johnmorrisdotca/dougu-sports/brands";\n\nconst svg = teamLogo("${id}", { theme: "${theme}" });\n`;
-  return `<article class="brand-card" id="team-${id}" data-testid="team-${id}"><h3>${esc(data.city)} ${esc(data.nickname)} <span>${esc(data.genre)}</span></h3><div class="brand-art" data-look="${theme}"><div class="big">${big}</div><div class="small" aria-hidden="true">${small}</div><div class="mono" aria-hidden="true">${mono}</div></div><p class="brand-note">${esc(data.note)}</p>${callButtons(`team-${id}`, `${data.city} ${data.nickname}`, code, `${data.city} ${data.nickname}`, esc)}</article>`;
+  return `<article class="brand-card" id="team-${id}" data-testid="team-${id}"><h3>${esc(data.city)} ${esc(data.nickname)} <span>${esc(genre(data.genre))}</span></h3><div class="brand-art" data-look="${theme}"><div class="big">${big}</div><div class="small" aria-hidden="true">${small}</div><div class="mono" aria-hidden="true">${mono}</div></div><p class="brand-note">${esc(note(id, data.note))}</p>${callButtons(`team-${id}`, `${data.city} ${data.nickname}`, code, `${data.city} ${data.nickname}`, esc)}</article>`;
 }
 
 function balls(): string {
   const id = state.maker;
   const layouts: B.LogoLayout[] = ["mark", "horizontal"];
-  const pictures = layouts.map((layout) => `<figure>${B.renderMakerBall(state.ball, id, { layout, theme: "light" }, { size: 200, title: `${B.MAKERS[id].name}${layout === "mark" ? "" : " with its name"} on a ball` })}<figcaption>${layout === "mark" ? "Mark" : "Mark and name"}</figcaption></figure>`).join("");
-  const spread = B.MAKER_IDS.map((other) => `<figure>${B.renderMakerBall(state.ball, other, {}, { size: 96, title: `${B.MAKERS[other].name} on a ball` })}<figcaption>${esc(B.MAKERS[other].name)}</figcaption></figure>`).join("");
+  const pictures = layouts.map((layout) => `<figure>${B.renderMakerBall(state.ball, id, { layout, theme: "light" }, { size: 200, title: fill(layout === "mark" ? words().ballMark : words().ballMarkName, { name: B.MAKERS[id].name }) })}<figcaption>${layout === "mark" ? words().justMark : words().markAndName}</figcaption></figure>`).join("");
+  const spread = B.MAKER_IDS.map((other) => `<figure>${B.renderMakerBall(state.ball, other, {}, { size: 96, title: fill(words().ballMark, { name: B.MAKERS[other].name }) })}<figcaption>${esc(B.MAKERS[other].name)}</figcaption></figure>`).join("");
   const code = `import { renderMakerBall, makerBall } from "@johnmorrisdotca/dougu-sports/brands";\nimport { renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";\n\nconst ball = renderMakerBall("${state.ball}", "${id}", { layout: "mark" }, { size: 320 });\n// or spread the print into any other call:\nconst same = renderEmblem("${state.ball}", { size: 320, ...makerBall("${id}") });\n`;
-  return `<div class="compose-card"><div class="brand-ball-row">${pictures}</div><div class="brand-ball-row small">${spread}</div>${callButtons("ball", "A maker on a ball", code, "the maker on a ball", esc)}</div>`;
+  return `<div class="compose-card"><div class="brand-ball-row">${pictures}</div><div class="brand-ball-row small">${spread}</div>${callButtons("ball", words().makerOnBall, code, words().makerOnBallLabel, esc)}</div>`;
 }
 
 const TEE = "M62 18 L88 10 Q100 30 112 10 L138 18 L186 44 L168 82 L142 70 L142 188 L58 188 L58 70 L32 82 L14 44 Z";
@@ -63,8 +67,8 @@ function shirts(): string {
       const shirt = colours[index];
       const onDark = dark || index === 2;
       const theme = onDark ? "dark" : "light";
-      const art = `<svg viewBox="0 0 200 200" width="240" height="240" role="img" aria-label="A T-shirt with ${esc(B.MAKERS[maker].name)} on the chest and ${esc(B.TEAMS[team].city)} ${esc(B.TEAMS[team].nickname)} on the sleeve"><path d="${TEE}" fill="${shirt}" stroke="${dark ? "#4a525c" : "#b9b2a0"}" stroke-width="1.5" stroke-linejoin="round"/>${B.makerLogoGroup(maker, { x: 73, y: 58, size: 82 }, { theme, layout: "stacked" })}${B.teamLogoGroup(team, { x: 22, y: 46, size: 22 }, { theme })}</svg>`;
-      return `<figure>${art}<figcaption>${esc(B.MAKERS[maker].name)} and ${esc(B.TEAMS[team].nickname)}</figcaption></figure>`;
+      const art = `<svg viewBox="0 0 200 200" width="240" height="240" role="img" aria-label="${esc(fill(words().shirtLabel, { maker: B.MAKERS[maker].name, team: `${B.TEAMS[team].city} ${B.TEAMS[team].nickname}` }))}"><path d="${TEE}" fill="${shirt}" stroke="${dark ? "#4a525c" : "#b9b2a0"}" stroke-width="1.5" stroke-linejoin="round"/>${B.makerLogoGroup(maker, { x: 73, y: 58, size: 82 }, { theme, layout: "stacked" })}${B.teamLogoGroup(team, { x: 22, y: 46, size: 22 }, { theme })}</svg>`;
+      return `<figure>${art}<figcaption>${esc(fill(words().shirtCaption, { maker: B.MAKERS[maker].name, team: B.TEAMS[team].nickname }))}</figcaption></figure>`;
     })
     .join("");
 }
@@ -84,6 +88,7 @@ $("ball-maker").innerHTML = B.MAKER_IDS.map((id) => `<option value="${id}">${esc
 ($("ball-maker") as HTMLSelectElement).value = state.maker;
 ($("ball-kind") as HTMLSelectElement).value = state.ball;
 showCalls();
+onLanguage(render);
 $("look").addEventListener("click", (event) => { const b = (event.target as Element).closest("button"); if (b) { state.look = b.dataset.value as Look; render(); } });
 $("layout").addEventListener("click", (event) => { const b = (event.target as Element).closest("button"); if (b) { state.layout = b.dataset.value as B.LogoLayout; render(); } });
 $("ball-maker").addEventListener("change", (event) => { state.maker = (event.target as HTMLSelectElement).value as B.MakerId; render(); });
@@ -116,6 +121,6 @@ document.addEventListener("click", async (event) => {
   if (!button) return;
   const label = button.textContent;
   await copy(button.dataset.code ?? "");
-  button.textContent = "Copied";
+  button.textContent = words().copied;
   setTimeout(() => { button.textContent = label; }, 1400);
 });

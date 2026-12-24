@@ -114,7 +114,7 @@ section.play { display: flex; flex-direction: column; overflow: clip; }
   .play .stagebox > .note { order: 0; }
   .play .stage { min-height: 340px; padding: 16px; }
   .play .stage svg { max-height: none; }
-  .play .controls { border-left: 1px solid var(--rule); }
+  .play .controls { border-left: 1px solid var(--rule); align-content: start; }
 }
 .play .stagepin .fam-button.play { flex: 0 0 auto; }
 /* The button that starts the auto-turn is also called `play`: it is an ordinary button, never the section's flex column. */
