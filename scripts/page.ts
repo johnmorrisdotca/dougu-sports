@@ -135,7 +135,7 @@ export async function renderGallery() {
   const japan = new Set<string>(D.JAPANESE_IDS);
   const nav = [...Object.entries(D.EMBLEM_GROUPS).map(([group, ids]) => [group, group, ids.filter((id) => !japan.has(id)).length] as const), ["japan", "Japanese sports", D.JAPANESE_IDS.length] as const]
     .filter(([, , count]) => count > 0)
-    .map(([key, title, count]) => `<a href="#g-${key}"><b data-group="${key}">${title}</b> <span>${count}</span></a>`)
+    .map(([key, title, count]) => `<a href="#g-${key}"><bdi data-group="${key}">${title}</bdi> <span>${count}</span></a>`)
     .join(" ");
   const body = `<main>
 <!--family:header-->
