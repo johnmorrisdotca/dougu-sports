@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "Every emblem is drawn for this package (MIT). No league's, team's or maker's mark is in any emblem. The demo's flags are from Hata (public domain).",
+    "ja": "エンブレムはすべてこのパッケージで描いたものです（MIT）。リーグ、チーム、メーカーのマークは入っていません。デモの国旗はHataのものです（パブリックドメイン）。",
+    "href": "https://github.com/johnmorrisdotca/dougu-sports/blob/main/NOTICE.md"
+  },
   "job": "Sports emblems as SVG for JavaScript",
   "pitch": {
     "en": "Trophies, medals, crests, sport icons, and the ball and gear of every sport, as SVG strings you can turn in 3D, with a tag for any page.",

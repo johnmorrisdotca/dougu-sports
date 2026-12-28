@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import type { Plugin } from "esbuild";
 
-import { pageCreditsHtml, pageHeadHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeadHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 import { WORDS as PLAYGROUND } from "../demo/words.ts";
 
@@ -49,6 +49,7 @@ const WORDS = {
     pitch: "Sports emblems as SVG: trophies, medals, crests, balls and gear.",
     name: "Dougu (道具, どうぐ) is Japanese for equipment: the things a task is done with.",
     nameLink: "The name",
+    homePage: "Playground",
     pageDocs: "Docs",
     pageApi: "API",
     foot: "Sports emblems as SVG, with no dependencies.",
@@ -72,6 +73,7 @@ const WORDS = {
     pitch: "トロフィー、メダル、紋章、ボールや用具など、スポーツのエンブレムをSVGで描きます。",
     name: "道具（どうぐ）は、何かをするために使うものです。",
     nameLink: "名前について",
+    homePage: "試してみる",
     pageDocs: "ドキュメント",
     pageApi: "API",
     foot: "スポーツのエンブレムをSVGで描きます。依存パッケージはありません。",
@@ -94,13 +96,21 @@ const WORDS = {
 
 /** A page's text with the family's blocks put in where its comments say. */
 function withFamily(html: string, texts: (typeof FRAME_TEXTS)[keyof typeof FRAME_TEXTS], credits: { en: string; ja: string }) {
+  const links = [
+    ...(texts === FRAME_TEXTS.index ? [] : [{ href: "index.html", say: "homePage" }]),
+    { href: "docs/index.html", say: "pageDocs" },
+    { href: "api.html", say: "pageApi" },
+  ];
+  const header = familyHeader({ id, links });
+  const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: NOTICE });
+  const title = pageTitle(texts.en);
+  const head = familyHead({ id, title, description: texts.en.description })
+    .replace("<title>", `<title data-text-en="${title}" data-text-ja="${pageTitle(texts.ja, "ja")}">`);
   return html
-    .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
-    .replace("<!--frame:credits-->", pageCreditsHtml(credits, { href: NOTICE }))
-    .replace("<!--family:head-->", familyHead({ id, title: pageTitle(texts.en), description: texts.en.description }))
-    .replace("<!--family:header-->", familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
+    .replace("<!--family:head-->", head)
+    .replace("<!--family:header-->", header)
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
-    .replace("<!--family:footer-->", familyFooter({ id }))
+    .replace("<!--family:footer-->", footer)
     .replace(
       /<!--family:scripts ([\w.-]+)-->/,
       (_: string, script: string) => `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module">import "./kazoku-ui/menu/define.js"; import "./kazoku-ui/language-picker/define.js"; import "./kazoku-ui/theme-switch/define.js"; import "./kazoku-ui/page-frame/define.js";</script>${script === "none" ? "" : `\n<script type="module" src="${script}"></script>`}`,
@@ -109,16 +119,20 @@ function withFamily(html: string, texts: (typeof FRAME_TEXTS)[keyof typeof FRAME
 
 /** demo/index.html, the playground. */
 export function renderIndex() {
-  return withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), FRAME_TEXTS.index, ART_AND_FLAGS);
+  const page = withFamily(readFileSync(new URL("../demo/index.html", import.meta.url), "utf8"), FRAME_TEXTS.index, ART_AND_FLAGS);
+  return withFamilyTabs(page, {
+    id, docs: "docs/index.html", api: "api.html",
+    own: [{ id: "make", en: "Make", ja: "作る" }],
+  });
 }
 
 /** demo/builder.html with its head, header line and credits. */
 export function renderBuilder() {
   return readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8")
-    .replace("<!--frame:head-->", pageHeadHtml(FRAME_TEXTS.builder))
-    .replace("<!--frame:header-->", pageHeaderHtml(FRAME_TEXTS.builder, { meta: true }))
-    .replace("<!--frame:credits-->", pageCreditsHtml(ART, { href: NOTICE }))
-    .replace("<!--family:language-->", `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>`);
+    .replace("<!--frame:head-->", pageHeadHtml(FRAME_TEXTS.builder).replace("<title>", `<title data-text-en="${pageTitle(FRAME_TEXTS.builder.en)}" data-text-ja="${pageTitle(FRAME_TEXTS.builder.ja, "ja")}">`))
+    .replace("<!--frame:header-->", familyHeader({ id, links: [{ href: "index.html", say: "homePage" }, { href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }))
+    .replace("<!--frame:credits-->", familyFooter({ id, credits: ART.en, creditsJa: ART.ja, creditsHref: NOTICE }))
+    .replace("<!--family:language-->", `<script>${FAMILY_SCRIPT}</script>\n<script>var familyPage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)} });</script>\n<script type="module" src="kazoku-parts.js"></script>`);
 }
 
 /** demo/embed.html with its small credit line. */
@@ -135,11 +149,10 @@ export async function renderGallery() {
   const japan = new Set<string>(D.JAPANESE_IDS);
   const nav = [...Object.entries(D.EMBLEM_GROUPS).map(([group, ids]) => [group, group, ids.filter((id) => !japan.has(id)).length] as const), ["japan", "Japanese sports", D.JAPANESE_IDS.length] as const]
     .filter(([, , count]) => count > 0)
-    .map(([key, title, count]) => `<a href="#g-${key}"><bdi data-group="${key}">${title}</bdi> <span>${count}</span></a>`)
+    .map(([key, title, count]) => `<a class="fam-chip" href="#g-${key}"><bdi data-group="${key}">${title}</bdi> <span>${count}</span></a>`)
     .join(" ");
   const body = `<main>
 <!--family:header-->
-<!--frame:header-->
 <p class="note"><span data-say="galNote">Every emblem in the package, in each style and turned, with its id and a button that copies it. The pictures are drawn in your browser from</span> <code>dist/index.js</code><span data-say="galNoteList">; the same list as text is</span> <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a><span data-say="galNoteEnd">.</span></p>
 <div class="finder">
   <label class="fam-label" for="find" data-say="find">Find</label>
@@ -149,7 +162,6 @@ export async function renderGallery() {
 <nav class="chips" aria-label="Groups" data-say-label="groups">${nav}</nav>
 <div id="sections"><noscript><p>The gallery is drawn by a script. The list of every id, as text, is <a href="https://github.com/johnmorrisdotca/dougu-sports/blob/main/docs/gallery.md">docs/gallery.md</a>.</p></noscript></div>
 <!--family:unreviewed-->
-<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts gallery.js-->`;
@@ -161,7 +173,6 @@ export async function renderGallery() {
 export function renderCompose() {
   const body = `<main>
 <!--family:header-->
-<!--frame:header-->
 <p class="note"><span data-say="composeNote">The podium, the award case, sprite sheets, data addresses and a sport's equipment, each drawn in your browser from</span> <code>dist/index.js</code><span data-say="composeNoteEnd">, with the call that made it and a button that copies it.</span></p>
 <div class="fam-panel controls">
   <div class="fam-row"><span class="fam-label" data-say="look">Look</span>
@@ -171,7 +182,6 @@ export function renderCompose() {
 </div>
 <div class="compose-grid" id="cards"></div>
 <!--family:unreviewed-->
-<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts compose.js-->`;
@@ -183,7 +193,6 @@ export function renderCompose() {
 export function renderBrands() {
   const body = `<main>
 <!--family:header-->
-<!--frame:header-->
 <p class="note"><strong data-testid="draft" data-say="draft">Draft designs</strong><span data-say="draftNote">: experimental and temporary, the logos will change. Twelve made-up makers of balls and gear and ten made-up teams, as SVG. Each mark stands alone; the name is optional. Every one is drawn here from</span> <code>dist/brands-entry.js</code><span data-say="draftNoteEnd">, with the call that made it. Nothing on this page is a real company's or club's mark.</span></p>
 <div class="fam-panel controls" id="brand-controls">
   <div class="fam-row"><span class="fam-label" data-say="look">Look</span>
@@ -206,7 +215,6 @@ export function renderBrands() {
 <p class="fam-fine" data-say="ownDrawingNote">The logo as a group to place inside another SVG: here a plain T-shirt shape, drawn by this page, with a maker on the chest and a team on the sleeve.</p>
 <div class="brand-shirts" id="shirts" data-testid="shirts"></div>
 <!--family:unreviewed-->
-<!--frame:credits-->
 <!--family:footer-->
 </main>
 <!--family:scripts brands.js-->`;

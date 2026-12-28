@@ -16,7 +16,7 @@ const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n")
 const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 const pkg = JSON.parse(read("package.json")) as { description: string; scripts: Record<string, string>; devDependencies?: Record<string, string>; dependencies?: Record<string, string> };
 
-const DEMO_TEST_SHA256 = "61f2e435e8b8f3a99133bd710c375388597b64631a6cebe7c016bd1d3c9387ba";
+const DEMO_TEST_SHA256 = "080a8db25a3d3f42e787fcf42c3123230237f30a2a324dd677612f4c8c5fbb21";
 
 test("the generator's browser test is the recorded file, byte for byte", () => {
   assert.equal(sha("e2e/docs-site.demo.mjs"), DEMO_TEST_SHA256);

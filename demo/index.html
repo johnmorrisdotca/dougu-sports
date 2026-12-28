@@ -9,7 +9,8 @@
 <body>
 <main>
   <!--family:header-->
-  <!--frame:header-->
+  <!--family:tabs-->
+  <!--tab:browse-->
 
   <section class="fam-panels play" aria-label="Playground" data-say-label="playground">
     <div class="stagebox">
@@ -60,8 +61,18 @@
     </div>
   </section>
 
-  <details id="code-box"><summary data-say="callThat">The call that draws it</summary><pre id="code"><code></code></pre></details>
+  <div class="drawing-code"><h3 data-say="callThat">The call that draws it</h3><pre id="code"><code></code></pre></div>
 
+  <section class="more" aria-labelledby="code-h">
+    <h2 id="code-h" data-say="morePages">More pages</h2>
+    <div class="fam-actions"><a class="fam-button" href="gallery.html" data-say="toGallery">Every emblem in the gallery</a> <a class="fam-button" href="compose.html" data-say="toCompose">Podium, award case and sprites</a> <a class="fam-button" href="brands.html" data-say="toBrands">Made-up maker and team logos</a></div>
+  </section>
+  <!--tab:make-->
+  <div class="fam-actions" id="make-choices">
+    <button type="button" class="fam-chip" data-make="case" data-say="caseHeading" aria-pressed="true"></button>
+    <button type="button" class="fam-chip" data-make="puck" data-say="puckHeading" aria-pressed="false"></button>
+    <button type="button" class="fam-chip" data-make="ball" data-say="ballHeading" aria-pressed="false"></button>
+  </div>
   <section class="more" aria-labelledby="case-h">
     <h2 id="case-h" data-say="caseHeading">A trophy case</h2>
     <p class="fam-fine" data-say="caseNote">Each one turns while the pointer is over it, or when you tap it. Press its button to keep it turning, or drag it.</p>
@@ -69,7 +80,7 @@
     <ul class="case" id="case" data-testid="case"></ul>
   </section>
 
-  <section class="more" aria-labelledby="puck-h">
+  <section class="more" aria-labelledby="puck-h" hidden>
     <h2 id="puck-h" data-say="puckHeading">Print a puck</h2>
     <p class="fam-fine" data-say="puckNote">A puck with a print on its top face: pick a design, change the words, the name and number, or sign it. The print turns with the puck, and is gone when the top turns away. Drag the puck to turn it.</p>
     <div class="fam-panels">
@@ -85,10 +96,10 @@
       </div>
       <div class="stage" id="puck-stage" data-testid="puck-stage" role="region" data-say-label="printedPuck" aria-label="The printed puck"></div>
     </div>
-    <details><summary data-say="callThat">The call that draws it</summary><pre id="puck-code"><code></code></pre></details>
+    <div class="drawing-code"><h3 data-say="callThat">The call that draws it</h3><pre id="puck-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="ball-h">
+  <section class="more" aria-labelledby="ball-h" hidden>
     <h2 id="ball-h" data-say="ballHeading">Custom ball</h2>
     <p class="fam-fine" data-say="ballNote">A baseball, a softball or a soccer ball in your colours, with a stamp, a cursive word, a small mark and your own logo printed on its side. Everything is drawn on the ball, so it curves with it and turns with it: drag it to see the lettering on the far side of a ball that has a logo.</p>
     <div class="fam-panels">
@@ -111,15 +122,17 @@
       </div>
       <div class="stage" id="ball-stage" data-testid="ball-stage" role="region" data-say-label="customBall" aria-label="The custom ball"></div>
     </div>
-    <details><summary data-say="callThat">The call that draws it</summary><pre id="ball-code"><code></code></pre></details>
+    <div class="drawing-code"><h3 data-say="callThat">The call that draws it</h3><pre id="ball-code"><code></code></pre></div>
   </section>
 
-  <section class="more" aria-labelledby="code-h">
-    <h2 id="code-h" data-say="morePages">More pages</h2>
-    <p><a class="fam-button" href="gallery.html" data-say="toGallery">Every emblem in the gallery</a> <a class="fam-button" href="compose.html" data-say="toCompose">Podium, award case and sprites</a> <a class="fam-button" href="brands.html" data-say="toBrands">Made-up maker and team logos</a></p>
-  </section>
+  <!--tab:use-->
+  <pre tabindex="0"><code>import { renderEmblem } from "@johnmorrisdotca/dougu-sports/emblems";
 
-  <!--frame:credits-->
+const svg = renderEmblem("trophy:cup");</code></pre>
+  <a class="fam-button" href="builder.html" data-say="buildHeading">Build an emblem, copy the code</a>
+
+
+  <!--/family:tabs-->
   <!--family:unreviewed-->
   <!--family:footer-->
 </main>

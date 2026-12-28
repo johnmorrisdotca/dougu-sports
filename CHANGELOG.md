@@ -6,7 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
 - Each demo page says at the top what it is, with a way home, and shows its credits at the foot; the embed page shows a small credit line.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1.
 
 ## [1.3.0] - 2026-12-23
 
@@ -694,7 +697,8 @@ First preview: the name, the API and two sample emblems. The full set of trophie
 - Tests for the drawing, the ids, the turns and the bundle size of one item; a package check that installs the packed tarball and bundles one item from it.
 - The demo (a playground with a turn slider, and a gallery page), `docs/layout.md`, `docs/turning.md`, `docs/gallery.md`, the family header and footer, the CI, Pages and Release workflows, and `LICENSES/` and `NOTICE.md` ready for third-party art.
 
-[Unreleased]: https://github.com/johnmorrisdotca/dougu-sports/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/dougu-sports/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/johnmorrisdotca/dougu-sports/compare/v1.3.0...v1.3.1
 [0.5.0]: https://github.com/johnmorrisdotca/dougu-sports/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/johnmorrisdotca/dougu-sports/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/johnmorrisdotca/dougu-sports/compare/v0.3.2...v0.4.0

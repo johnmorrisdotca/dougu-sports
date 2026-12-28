@@ -1,14 +1,4 @@
 /* Dougu's own part of the demo: the stage, the sliders and the gallery. family.css is the shared look. */
-:root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
-}
-/* The links sit beside the title in both languages, or on a narrow window in a row of their own in both. */
-header .intro { flex: 1 1 0; }
-header .name a { white-space: nowrap; }
-@media (max-width: 1079px) { header .intro { flex-basis: 100%; } }
-@media (max-width: 480px) { header nav a { padding: 0 2px; } }
-@media (max-width: 389px) { header .intro { min-height: 9.5rem; } }
 .controls { padding-bottom: 10px; }
 .note { color: var(--ink); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 12px; }
 .stage { border-top: 1px solid var(--rule); padding: 24px 12px; display: grid; justify-items: center; align-items: center; min-height: 320px; overflow-x: auto; color: var(--ink); }
@@ -23,9 +13,11 @@ select.fam-field { max-width: 100%; min-width: 14rem; -webkit-appearance: none; 
 .range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--felt); border: 2px solid var(--surface); }
 .range:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 output { min-width: 3.5rem; font-variant-numeric: tabular-nums; color: var(--muted); }
-details { margin: 10px 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
-summary { cursor: pointer; padding: 12px 14px; min-height: 44px; font-weight: 600; }
-details > pre { margin: 0; padding: 0 14px 14px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; }
+.drawing-code { margin: 12px 0; }
+.drawing-code h3 { font-size: 1rem; margin: 0 0 8px; }
+.drawing-code pre { font-size: .8rem; }
+#make > section[hidden] { display: none; }
+.picks .fam-chip { flex: none; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .cards li { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 12px; }
 .cards h3 { margin: 0 0 2px; font-size: 1rem; }
@@ -41,14 +33,11 @@ details > pre { margin: 0; padding: 0 14px 14px; overflow-x: auto; font-family: 
 .finder .fam-field { flex: 1 1 14rem; }
 .finder .count { margin: 0; color: var(--ink); font-size: .85rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; color: var(--ink); text-decoration: none; background: var(--surface); }
-.chips a span { color: var(--muted); margin-left: 6px; font-size: .8rem; }
 .cards .copies { display: flex; gap: 8px; margin: 10px 0 0; }
 .cards li[hidden], #sections section[hidden] { display: none; }
 .stage:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .stage { cursor: grab; }
 .hint { margin-top: 0; }
-kazoku-page-header + .play { margin-top: 12px; }
 .play .when-on, .play .when-off, .case-play .when-on, .case-play .when-off { display: none; }
 .play[aria-pressed="false"] .when-off, .play[aria-pressed="true"] .when-on, .case-play[aria-pressed="false"] .when-off, .case-play[aria-pressed="true"] .when-on { display: inline; }
 .case { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -98,11 +87,9 @@ section.play { display: flex; flex-direction: column; overflow: clip; }
 .play .stagepin { order: -3; position: sticky; top: 0; z-index: 4; display: grid; gap: 4px; padding: 4px 12px 8px; background: var(--surface); border-bottom: 1px solid var(--rule); }
 .play .stagebox > .note { order: -2; margin: 0; }
 .play .stage { border-top: 0; border-radius: 12px; min-height: 0; padding: 6px 12px; }
-.play .stage svg { max-height: 24vh; }
+.play .stage svg { max-width: min(100%, 21.5svh); max-height: 21.5svh; }
 .play .stagepin .fam-row { gap: 6px 8px; }
 .picks { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: thin; }
-.picks button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
-.picks button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 @media (max-width: 899px) {
   main { padding-top: 12px; }
   .stagepin #spin-row .fam-label, .stagepin #turn-row .fam-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -114,8 +101,8 @@ section.play { display: flex; flex-direction: column; overflow: clip; }
   .play .stagebox { display: grid; align-content: start; }
   .play .stagepin { order: 0; top: 8px; padding: 12px 14px 10px; border-bottom: 0; gap: 8px; }
   .play .stagebox > .note { order: 0; }
-  .play .stage { min-height: 340px; padding: 16px; }
-  .play .stage svg { max-height: none; }
+  .play .stage { min-height: clamp(240px, calc(100svh - 540px), 340px); padding: 16px; }
+  .play .stage svg { max-width: 100%; max-height: none; }
   .play .controls { border-left: 1px solid var(--rule); align-content: start; }
 }
 .play .stagepin .fam-button.play { flex: 0 0 auto; }
