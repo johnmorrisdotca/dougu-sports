@@ -240,6 +240,7 @@ function drawPicks() {
   $("picks").replaceChildren(...PICKS.map((id) => {
     const b = document.createElement("button");
     b.type = "button";
+    b.className = "fam-chip";
     b.dataset.id = id;
     b.textContent = D.emblemName(id, locale());
     b.setAttribute("aria-pressed", String(id === state.id));
@@ -425,3 +426,14 @@ $("ball-logo").addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 drawBall();
+
+const makeChoices = $("make-choices").querySelectorAll<HTMLButtonElement>("button");
+function showWorkshop(key: string) {
+  for (const button of makeChoices) {
+    const active = button.dataset.make === key;
+    button.setAttribute("aria-pressed", String(active));
+    document.querySelector<HTMLElement>(`[aria-labelledby="${button.dataset.make}-h"]`)!.hidden = !active;
+  }
+}
+for (const button of makeChoices) button.addEventListener("click", () => showWorkshop(button.dataset.make!));
+if (params.has("casepace") && !location.hash) $("tab-make").click();

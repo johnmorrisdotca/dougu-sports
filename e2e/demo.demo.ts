@@ -39,7 +39,7 @@ test("the address itself draws one of each kind of emblem, and the controls writ
   // The address itself, for one of each kind of emblem.
   for (const id of ["trophy:hockey-cup", "medal:gold", "ball:rugby", "gear:hurley", "sport:nhl", "crest:shield"]) {
     for (const style of ["metal", "line", "color"]) {
-      await page.goto(`/?id=${id}&style=${style}`);
+      await page.goto(`/?id=${id}&style=${style}`, { waitUntil: "domcontentloaded" });
       await expect(page.locator("#stage-view > svg")).toBeVisible();
       expect(await noSideways(page)).toBe(true);
     }
@@ -104,6 +104,8 @@ test("the puck workshop prints the words, the name and number and a signature, a
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  await page.locator("#tab-make").click();
+  await page.locator('[data-make="puck"]').click();
   const stage = page.locator("#puck-stage");
   await expect(stage.locator("svg")).toBeVisible();
   await expect(stage.locator("svg title")).toHaveText("Canada flag puck");
@@ -132,6 +134,8 @@ test("the custom ball paints, stamps, scripts, takes a logo from a file as a dat
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  await page.locator("#tab-make").click();
+  await page.locator('[data-make="ball"]').click();
   const stage = page.locator("#ball-stage");
   await expect(stage.locator("svg")).toBeVisible();
   await expect(stage.locator("svg title")).toHaveText("Baseball");
@@ -212,9 +216,18 @@ test("a finger gets 44 pixels at least; with a mouse the family's controls are 3
   await expect(page.locator(".cards li").first()).toBeVisible();
   for (const control of await page.locator(".copy").all().then((all) => all.slice(0, 4))) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(await least(control));
   await page.goto("/");
-  for (const control of await page.locator("#style button, #theme button, #size button, #tint button, #emblem, #engrave, #puck-design, #puck-ring, #puck-text, #puck-name, #puck-number, #puck-sign button, #puck-seed").all()) {
-    const box = (await control.boundingBox())!;
-    expect(box.height).toBeGreaterThanOrEqual(await least(control));
+  for (const selector of [
+    "#style button, #theme button, #size button, #tint button, #emblem, #engrave",
+    "#puck-design, #puck-ring, #puck-text, #puck-name, #puck-number, #puck-sign button, #puck-seed",
+  ]) {
+    if (selector.startsWith("#puck")) {
+      await page.locator("#tab-make").click();
+      await page.locator('[data-make="puck"]').click();
+    }
+    for (const control of await page.locator(selector).all()) {
+      const box = (await control.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(await least(control));
+    }
   }
 });
 
@@ -265,13 +278,26 @@ test("the header's language picker and theme switch answer, and keep their choic
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
 
-// Each demo has one code fold beside it, closed by default so the next demo stays easy to reach (MODULES-112).
-test("the playground page has one closed fold for the call beside each demo, and none open", async ({ page }) => {
+test("each drawing shows its own call beside the picture, without a fold", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#stage-view > svg")).toBeVisible();
-  expect(await page.locator("details").count()).toBe(3);
-  expect(await page.locator("details[open]").count()).toBe(0);
-  // The playground's own fold is right under the playground, not at the foot of the page.
-  const where = await page.evaluate(() => ({ fold: document.getElementById("code-box")!.getBoundingClientRect().top, puck: document.getElementById("puck-h")!.getBoundingClientRect().top }));
-  expect(where.fold).toBeLessThan(where.puck);
+  await expect(page.locator(".drawing-code")).toHaveCount(3);
+  await expect(page.locator("details, summary")).toHaveCount(0);
+  await expect(page.locator("#code")).toBeVisible();
+  await expect(page.locator("#code")).toContainText("renderEmblem");
+  const where = await page.evaluate(() => ({
+    picture: document.querySelector(".play")!.getBoundingClientRect().bottom,
+    code: document.getElementById("code")!.getBoundingClientRect().top,
+    links: document.getElementById("code-h")!.getBoundingClientRect().top,
+  }));
+  expect(where.picture).toBeLessThan(where.code);
+  expect(where.code).toBeLessThan(where.links);
+  await page.locator("#tab-make").click();
+  for (const key of ["puck", "ball"]) {
+    await page.locator(`[data-make="${key}"]`).click();
+    await expect(page.locator(`#${key}-stage`)).toBeVisible();
+    await expect(page.locator(`#${key}-code`)).toBeVisible();
+    await expect(page.locator(`#${key}-code`)).toContainText("renderEmblem");
+    await expect(page.locator("#make > section:visible")).toHaveCount(1);
+  }
 });

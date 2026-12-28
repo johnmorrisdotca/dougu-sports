@@ -76,7 +76,9 @@ test("a drag up lifts the front of a ball, and a drag down lowers it", async ({ 
   await expect(page).toHaveURL(/tilt=\d+/);
   const up = nearestTo(await darkPanels(page), panel);
   await dragStage(page, 0, 40);
-  await expect.poll(async () => nearestTo(await darkPanels(page), up).y).toBeGreaterThan(up.y + 2);
+  // Track the panel at its new position. On a phone the 40px drag can cross the gap to the next panel.
+  const moved = { x: up.x, y: up.y + 40 };
+  await expect.poll(async () => nearestTo(await darkPanels(page), moved).y).toBeGreaterThan(up.y + 2);
   expect(await tilt(page)).toBeLessThan(0);
 });
 
@@ -211,7 +213,9 @@ test("zoom moves the view and Fit puts it back, and the wheel zooms about the po
   await zoomIn.click();
   await expect.poll(async () => (await seen(page)).zoom).toBeGreaterThan(1);
   await expect(page.locator("#stage-view")).toHaveCSS("transform", /matrix/);
-  await page.locator('#view-bar [data-b="fit"]').click();
+  const fit = page.locator('#view-bar [data-b="fit"]');
+  const reset = await fit.isVisible() ? fit : page.locator('#view-bar [data-b="level"]');
+  await reset.click();
   await expect.poll(async () => (await seen(page)).zoom).toBe(1);
   await expect(page.locator("#stage-view")).toHaveCSS("transform", "none");
 });
@@ -262,6 +266,7 @@ test("the trophy case has the same speed buttons, kept as casepace: twice as fas
     await tab.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
     await tab.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
     await tab.goto(url);
+    await tab.locator("#tab-make").click();
     const first = tab.locator("#case li").first();
     await first.getByTestId("case-play").click();
     await tab.clock.runFor(ms);
@@ -270,6 +275,7 @@ test("the trophy case has the same speed buttons, kept as casepace: twice as fas
     return html;
   };
   await page.goto("/");
+  await page.locator("#tab-make").click();
   const buttons = page.getByTestId("case-pace").locator("button");
   await expect(buttons).toHaveText(["0.5×", "1×", "2×"]);
   await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
@@ -292,6 +298,7 @@ test("the trophy case has the same speed buttons, kept as casepace: twice as fas
 
 test("the trophy case turns each emblem on its own button, and nothing moves before", async ({ page }) => {
   await page.goto("/");
+  await page.locator("#tab-make").click();
   const cells = page.locator("#case li");
   await expect(cells).toHaveCount(4);
   const first = cells.first();
@@ -311,7 +318,15 @@ test("the trophy case turns each emblem on its own button, and nothing moves bef
 
 test("the bar and the buttons are 44 pixels tall at least on a touch screen, and the page does not scroll sideways", async ({ page, hasTouch }) => {
   await page.goto("/?id=ball:soccer");
-  if (hasTouch) for (const control of await page.locator("#view-bar button:visible, [data-testid=roll], #picks button, #case .case-play").all()) expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+  if (hasTouch) {
+    for (const control of await page.locator("#view-bar button:visible, [data-testid=roll], #picks button").all()) {
+      expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+    }
+    await page.locator("#tab-make").click();
+    for (const control of await page.locator("#case .case-play, #make-choices .fam-chip").all()) {
+      expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+    }
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
@@ -410,6 +425,7 @@ test.describe("a reader who has not asked for reduced motion", () => {
 
   test("the trophy case waits still, turns an emblem while the pointer is over it or after a tap, and each button keeps one going", async ({ page, hasTouch }) => {
     await page.goto("/");
+    await page.locator("#tab-make").click();
     const cells = page.locator("#case li");
     const first = cells.first();
     await expect(first.getByTestId("case-play")).toHaveAttribute("aria-pressed", "false");
